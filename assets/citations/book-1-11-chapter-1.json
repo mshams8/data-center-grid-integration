@@ -15,7 +15,7 @@
         [
           2026,
           12,
-          6
+          7
         ]
       ]
     },
@@ -23,6 +23,7 @@
     "language": "en",
     "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
     "chapter-number": "1",
-    "note": "Chapter 1"
+    "note": "Chapter 1. Book DOI 10.5281/zenodo.24952483",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/chapter-01.html"
   }
 ]

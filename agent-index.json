@@ -6,9 +6,9 @@
     "name": "Mohamed Shamseldein",
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
-  "status": "edition archive",
-  "edition_doi": null,
-  "base_url": null,
+  "status": "published",
+  "edition_doi": "10.5281/zenodo.24952483",
+  "base_url": "https://mshams8.github.io/data-center-grid-integration/",
   "citation": "Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.",
   "home": "index.html",
   "resources": "index.html#research",
@@ -1380,5 +1380,8 @@
     "assets/research/observations.json",
     "assets/research/readme.txt"
   ],
-  "zenodo_record": "24952483"
+  "zenodo_record": "24952483",
+  "datePublished": "2026-12-07",
+  "reader_pdf": "https://mshams8.github.io/data-center-grid-integration/Data-Center-Grid-Integration.pdf",
+  "companion_course": "https://mshams8.github.io/data-center-grid-integration/course/"
 }

@@ -1,6 +1,8 @@
 # Data Center Grid Integration
 
-> Mohamed Shamseldein · Course 1.9 · edition archive
+> Mohamed Shamseldein · Course 1.9 · https://mshams8.github.io/data-center-grid-integration/course/
+
+Published December 7, 2026. Cite this course separately from the book.
 
 Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.
 

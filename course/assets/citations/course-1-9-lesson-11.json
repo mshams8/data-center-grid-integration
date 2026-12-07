@@ -15,7 +15,7 @@
         [
           2026,
           12,
-          6
+          7
         ]
       ]
     },
@@ -23,6 +23,7 @@
     "language": "en",
     "container-title": "Data Center Grid Integration",
     "chapter-number": "11",
-    "note": "Lesson 11"
+    "note": "Lesson 11",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/rates-and-recovery.html"
   }
 ]

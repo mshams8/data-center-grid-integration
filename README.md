@@ -6,6 +6,8 @@ Mohamed Shamseldein · Illustrated web edition 1.11 · December 2026
 
 How can a utility connect a data center reliably and affordably? Start with the equipment behind the meter, trace what happens during a disturbance, then decide what the connection can safely support and who pays for it.
 
+[Read the interactive book](https://mshams8.github.io/data-center-grid-integration/) · [Take the companion course](https://mshams8.github.io/data-center-grid-integration/course/) · [Cite the Zenodo edition](https://doi.org/10.5281/zenodo.24952483)
+
 ## Read and practice
 
 - [Read the 101-page book](Data-Center-Grid-Integration.pdf). The reader includes the 40 MW case on pages 86–87, field evidence on pages 89–94 and seven worked decisions on pages 95–101.
@@ -15,7 +17,9 @@ How can a utility connect a data center reliably and affordably? Start with the 
 
 ## Citation and corrections
 
-Cite the book edition and the chapter you consulted. The companion course is a separate work. See [CITATION.cff](CITATION.cff) and the citation tools in the book. For corrections, use the feedback link in the reader and include the chapter or figure number.
+Mohamed Shamseldein (2026). *Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks*. Illustrated web edition 1.11. https://doi.org/10.5281/zenodo.24952483
+
+Cite the chapter you consulted when applicable. The companion course is a separate work. See [CITATION.cff](CITATION.cff) and the citation tools in the book. For corrections, use the feedback link in the reader and include the chapter or figure number.
 
 ## Rights
 

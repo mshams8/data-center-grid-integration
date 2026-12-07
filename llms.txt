@@ -1,6 +1,8 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-> Mohamed Shamseldein · Book 1.11 · edition archive · Zenodo record 24952483
+> Mohamed Shamseldein · Book 1.11 · https://doi.org/10.5281/zenodo.24952483 · https://mshams8.github.io/data-center-grid-integration/
+
+Published December 7, 2026. Cite the book DOI with the chapter title. [Reader PDF](https://mshams8.github.io/data-center-grid-integration/Data-Center-Grid-Integration.pdf)
 
 Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.
 

@@ -15,7 +15,7 @@
         [
           2026,
           12,
-          6
+          7
         ]
       ]
     },
@@ -23,6 +23,7 @@
     "language": "en",
     "container-title": "Data Center Grid Integration",
     "chapter-number": "8",
-    "note": "Lesson 8"
+    "note": "Lesson 8",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/models-and-validation.html"
   }
 ]
