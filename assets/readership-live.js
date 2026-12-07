@@ -1,0 +1,38 @@
+// Count one online page view. Use the published canonical URL, never a reader's input.
+(() => {
+  'use strict';
+  const host = 'mshams8.github.io';
+  const root = '/data-center-grid-integration/';
+  if (location.protocol !== 'https:' || location.hostname !== host ||
+      !location.pathname.startsWith(root) || navigator.webdriver ||
+      [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(x => x === 'yes' || x === '1' || x === 1) ||
+      navigator.globalPrivacyControl || /bot\b|crawler|spider|headless/i.test(navigator.userAgent)) return;
+  const canonical = document.querySelector('link[rel="canonical"]')?.href;
+  if (!canonical || !canonical.startsWith('https://' + host + root)) return;
+  const page = new URL(canonical);
+  page.hash = '';
+  page.search = '';
+  // Allow one fixed campaign label. Discard all other query data.
+  if (new URLSearchParams(location.search).get('utm_source') === 'linkedin') page.search = '?utm_source=linkedin';
+  let source = '';
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.protocol === 'https:' && ref.hostname !== host) source = ref.origin + '/';
+  } catch {}
+  const title = document.title;
+  window.bookViewOnly = (type, p) => type === 'event' && !p.name ? {
+    website: p.website, hostname: host, url: page.href, title, referrer: source,
+    screen: p.screen, language: p.language
+  } : null;
+  const tag = document.createElement('script');
+  tag.src = 'https://cloud.umami.is/script.js';
+  tag.async = true;
+  tag.referrerPolicy = 'no-referrer';
+  Object.assign(tag.dataset, {
+    websiteId: 'df36b220-bfd1-4695-94ee-a1aec11bcead', domains: host,
+    autoTrack: 'false', beforeSend: 'bookViewOnly', doNotTrack: 'true',
+    excludeHash: 'true', excludeSearch: 'true', errors: 'false', performance: 'false'
+  });
+  tag.onload = () => window.umami?.track();
+  document.head.appendChild(tag);
+})();
