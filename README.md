@@ -15,6 +15,10 @@ How can a utility connect a data center reliably and affordably? Start with the 
 - [Download the nine Python experiments](assets/Python-experiments.zip). The book also runs the calculations in the browser. External sources and optional videos need an internet connection.
 - [Work through the 40 MW connection decision](assets/research/connection-40mw.py). The project is an illustrative planning exercise. The field records are credited separately.
 
+## Adjustable connection lab
+
+[Open the planner](index.html#connection-lab) or [use the course version](course/index.html#connection-lab). Test a different request without changing the four-step teaching case. The two copies work offline. A CSV export contains the inputs and pre-upgrade results. To reproduce a scenario, edit the five inputs in [the Python model](assets/research/connection-planner.py). The PDF and Zenodo deposit retain the original worked example.
+
 ## Citation and corrections
 
 Mohamed Shamseldein (2026). *Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks*. Illustrated web edition 1.11. https://doi.org/10.5281/zenodo.24952483

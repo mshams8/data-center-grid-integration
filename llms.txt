@@ -6,6 +6,10 @@ Published December 7, 2026. Cite the book DOI with the chapter title. [Reader PD
 
 Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.
 
+## Interactive connection lab
+
+Assess a new connection at https://mshams8.github.io/data-center-grid-integration/#connection-lab. The illustrative inputs are editable. The four-step worked case uses the original 40 MW baseline.
+
 ## Reading sequence
 
 - [Appendix A · Worked quantities and assumptions](appendix-a.html)

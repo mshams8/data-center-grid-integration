@@ -6,3 +6,4 @@ Auction prices: market outcomes by delivery year. UCAP means unforced capacity. 
 Model selection: an author synthesis for assessment scoping. Local requirements govern. The four model types can complement one another.
 Connection case: attributes ending in MW are active power. Opening is Year 0. Uncovered MW is the remaining gap after guaranteed relief. The monthly charge is illustrative and distinct from the physical path limit.
 Reproduce the decision with Python 3 by running python connection-40mw.py. No packages or network required.
+Run connection-planner.py with Python 3 to test custom inputs. Edit the five values at the top. The CSV and JSON named connection-40mw are the fixed book baseline.
