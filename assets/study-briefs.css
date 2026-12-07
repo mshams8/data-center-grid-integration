@@ -1,0 +1,23 @@
+.prose .book-extra{margin:2.1rem 0 2.6rem;border-top:4px solid #11685f;border-bottom:1px solid #b0c5be;padding:1.15rem 0 1.25rem;scroll-margin-top:6rem;clear:both}
+.book-extra .be-cat,.be-sources,.be-adjust,.be-note{font-family:system-ui,sans-serif}
+.book-extra .be-cat{font-size:.78rem;text-transform:uppercase;letter-spacing:.065em;font-weight:720;color:#155e53}
+.prose .book-extra h2{margin:.4rem 0 1rem;line-height:1.25;scroll-margin-top:6rem}
+.book-extra .be-plot{max-width:670px;margin:1.3rem auto}
+.book-extra .be-plot svg{width:100%;display:block;height:auto}
+.book-extra details{margin:1.1rem 0;background:#e6f1eb;color:#173c36;padding:1rem 1.15rem;border-radius:4px}
+.book-extra summary{font:650 1rem/1.55 system-ui,sans-serif;cursor:pointer;color:#084e47}
+.book-extra .be-sources{font-size:.85rem;line-height:1.65;overflow-wrap:anywhere}
+.prose .be-note{font-size:.95rem;line-height:1.6;padding-left:1rem;border-left:3px solid #a06b30}
+.book-extra .be-adjust{margin:1.4rem 0;padding:1rem;border:1px solid #91b1a6;border-radius:5px;background:#fff;font-size:.96rem;color:#173c36}
+.book-extra .be-adjust label{font-weight:650}.book-extra .be-adjust input{display:block;accent-color:#00685f;width:100%;margin:.8rem 0;cursor:pointer;min-height:24px}
+.book-extra .be-adjust output{font-weight:650;font-variant-numeric:tabular-nums;display:block;line-height:1.6}
+.book-extra .be-adjust small{display:block;line-height:1.5;margin:.45rem 0}
+.book-extra .be-adjust button{font:inherit;font-size:.9rem;color:#08574c;background:#fff;border:1px solid #619488;border-radius:4px;min-height:40px;padding:.35rem .75rem;cursor:pointer}
+.book-extra :focus-visible{outline-offset:4px;outline:3px solid #9e501b}.book-extra .be-adjust[hidden]{display:none}
+@media(max-width:580px){.book-extra .be-plot{margin-inline:0}.book-extra .be-plot svg{min-width:0}.prose .book-extra h2{font-size:1.47rem}.book-extra .be-cat{letter-spacing:.025em;font-size:.75rem}}
+@media print{.be-adjust{display:none}.be-plot{break-inside:avoid}.book-extra details>*{display:block}}
+
+.book-extra .be-compare{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.45rem .7rem;font:600 .9rem/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0 0 .9rem}
+.be-compare i,.be-compare b{display:block;height:.8rem;background:#e5eeeb}
+.be-compare i b{background:#00685f}
+.be-compare i:last-of-type b{background:#9b451c}

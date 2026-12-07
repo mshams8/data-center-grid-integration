@@ -1,0 +1,72 @@
+{
+  "title": "Decide whether to defer construction",
+  "scope": "Illustrative default settings. This lab starts with 35 MW of guaranteed relief. The integrated case uses 25 MW.",
+  "method": "The US$60 million build is paid now or at t = 4, with any common deposit deducted from the balance. The alternative adds US$0.70 million at t = 0 and service payments at t = 1 through 4. A 40 MW campus shares a 105 MW path with 70 MW of initial background demand. Only the campus can reduce its draw here, with a 40 MW ceiling and no export. The service must cover each critical interval in Years 0–3. A gap requires another resource or earlier construction. Savings assume equivalent reliability, constant real construction cost and full performance.",
+  "controls": [
+    {
+      "key": "growth_MW_year",
+      "label": "Annual background growth",
+      "unit": "MW/yr",
+      "default": 10,
+      "low": 0,
+      "high": 20,
+      "step": 1
+    },
+    {
+      "key": "relief_MW",
+      "label": "Campus relief available",
+      "unit": "MW",
+      "default": 35,
+      "low": 0,
+      "high": 40,
+      "step": 5
+    },
+    {
+      "key": "discount_pct",
+      "label": "Real discount rate",
+      "unit": "%",
+      "default": 6,
+      "low": 0,
+      "high": 12,
+      "step": 0.5
+    },
+    {
+      "key": "fee_million",
+      "label": "Annual service payment",
+      "unit": "US$ m",
+      "default": 3,
+      "low": 0,
+      "high": 6,
+      "step": 0.1
+    },
+    {
+      "key": "deposit_million",
+      "label": "Deposit due today",
+      "unit": "US$ m",
+      "default": 0,
+      "low": 0,
+      "high": 60,
+      "step": 0.1
+    }
+  ],
+  "inputs": {
+    "growth_MW_year": 10,
+    "relief_MW": 35,
+    "discount_pct": 6,
+    "fee_million": 3,
+    "deposit_million": 0
+  },
+  "results": {
+    "peak_need_MW": 35,
+    "gap_MW": 0,
+    "campus_credit_MW": 35,
+    "covered_years": 4,
+    "background_excess_MW": 0,
+    "build_PV_million": 47.525619794281226,
+    "service_PV_million": 10.39531683809897,
+    "saving_million": 1.3790633676197999,
+    "total_PV_million": 58.6209366323802,
+    "max_fee_million": 3.397985955338712
+  },
+  "source_file": "12-deferral.py"
+}

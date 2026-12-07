@@ -1,0 +1,98 @@
+{
+  "title": "Follow PERC1 cessation and reconnection",
+  "scope": "Illustrative default settings.",
+  "method": "The initial settings reproduce the ordinary return in Figure 8.3. The longer setting reproduces the timing of its second trace by changing two timers manually. PERC2 can select a response by voltage zone. This PERC1 timing exercise uses one filtered rectangular dip, a strict voltage threshold, an inclusive qualifying duration and zero extra cessation delay. Here qualification wins a tie with clearance. A sampled model that clears its timer first can give a different result at equality. Recovery to 1 pu clears a 0.90 pu reset threshold. The returning share ramps linearly over Tramp. MW after clearance assumes 80 MW at full participation plus 20 MW cooling. During the dip, actual MW also depends on converter current and voltage. The full network and current controls are outside this timing exercise.",
+  "controls": [
+    {
+      "key": "voltage_pu",
+      "label": "Filtered dip voltage",
+      "unit": "pu",
+      "default": 0.7,
+      "low": 0.4,
+      "high": 0.9,
+      "step": 0.05
+    },
+    {
+      "key": "duration_ms",
+      "label": "Time at dip voltage",
+      "unit": "ms",
+      "default": 150,
+      "low": 25,
+      "high": 400,
+      "step": 25
+    },
+    {
+      "key": "Vcease_pu",
+      "label": "Cessation threshold · Vcease",
+      "unit": "pu",
+      "default": 0.8,
+      "low": 0.5,
+      "high": 0.9,
+      "step": 0.05
+    },
+    {
+      "key": "Tcease_ms",
+      "label": "Qualifying time · Tcease",
+      "unit": "ms",
+      "default": 50,
+      "low": 10,
+      "high": 300,
+      "step": 10
+    },
+    {
+      "key": "Fcease_pct",
+      "label": "Share ceasing · Fcease",
+      "unit": "%",
+      "default": 60,
+      "low": 0,
+      "high": 100,
+      "step": 5
+    },
+    {
+      "key": "Frecon_pct",
+      "label": "Ceased share returning · Frecon",
+      "unit": "%",
+      "default": 75,
+      "low": 0,
+      "high": 100,
+      "step": 5
+    },
+    {
+      "key": "Trecon_ms",
+      "label": "Restart wait · Trecon",
+      "unit": "ms",
+      "default": 50,
+      "low": 0,
+      "high": 600,
+      "step": 25
+    },
+    {
+      "key": "Tramp_ms",
+      "label": "Return ramp · Tramp",
+      "unit": "ms",
+      "default": 150,
+      "low": 50,
+      "high": 1200,
+      "step": 50
+    }
+  ],
+  "inputs": {
+    "voltage_pu": 0.7,
+    "duration_ms": 150,
+    "Vcease_pu": 0.8,
+    "Tcease_ms": 50,
+    "Fcease_pct": 60,
+    "Frecon_pct": 75,
+    "Trecon_ms": 50,
+    "Tramp_ms": 150
+  },
+  "results": {
+    "ceased_pct": 60.0,
+    "final_online_pct": 85.00000000000001,
+    "post_clear_MW": 52.0,
+    "settled_MW": 88.0,
+    "restart_ms": 200,
+    "end_ms": 350
+  },
+  "source_file": "08-perc1.py"
+}

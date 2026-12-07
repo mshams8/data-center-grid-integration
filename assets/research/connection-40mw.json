@@ -1,0 +1,54 @@
+[
+  {
+    "year": 0,
+    "path_limit_MW": 105,
+    "other_demand_MW": 70,
+    "requested_MW": 40,
+    "firm_generator_credit_MW": 0,
+    "guaranteed_reduction_MW": 25,
+    "headroom_MW": 35,
+    "required_relief_MW": 5,
+    "uncovered_MW": 0,
+    "evidence": "Teaching assumptions. A 1 MW increase in import raises path flow by 1 MW. Upgrade due at start of Year 4.",
+    "section": "chapter-10.html#project"
+  },
+  {
+    "year": 1,
+    "path_limit_MW": 105,
+    "other_demand_MW": 80,
+    "requested_MW": 40,
+    "firm_generator_credit_MW": 0,
+    "guaranteed_reduction_MW": 25,
+    "headroom_MW": 25,
+    "required_relief_MW": 15,
+    "uncovered_MW": 0,
+    "evidence": "Teaching assumptions. A 1 MW increase in import raises path flow by 1 MW. Upgrade due at start of Year 4.",
+    "section": "chapter-10.html#project"
+  },
+  {
+    "year": 2,
+    "path_limit_MW": 105,
+    "other_demand_MW": 90,
+    "requested_MW": 40,
+    "firm_generator_credit_MW": 0,
+    "guaranteed_reduction_MW": 25,
+    "headroom_MW": 15,
+    "required_relief_MW": 25,
+    "uncovered_MW": 0,
+    "evidence": "Teaching assumptions. A 1 MW increase in import raises path flow by 1 MW. Upgrade due at start of Year 4.",
+    "section": "chapter-10.html#project"
+  },
+  {
+    "year": 3,
+    "path_limit_MW": 105,
+    "other_demand_MW": 100,
+    "requested_MW": 40,
+    "firm_generator_credit_MW": 0,
+    "guaranteed_reduction_MW": 25,
+    "headroom_MW": 5,
+    "required_relief_MW": 35,
+    "uncovered_MW": 10,
+    "evidence": "Teaching assumptions. A 1 MW increase in import raises path flow by 1 MW. Upgrade due at start of Year 4.",
+    "section": "chapter-10.html#project"
+  }
+]

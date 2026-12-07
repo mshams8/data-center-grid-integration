@@ -1,0 +1,5 @@
+﻿model,question,representation,validation,limit,section
+CMLD,Which loads remain on the grid?,Composite load branches and equivalent feeder.,"Check branch MW, MVAr, cooling feeds and voltage against the meter.",A composite allocation alone cannot establish UPS thresholds.,chapter-08.html
+PERC1,How much electronic demand ceases and returns?,"Aggregate cessation, delays and ramp.","Use synchronized UPS input, voltage, current, fraction lost and recovery records.",Do not infer subcycle switching from the aggregate.,chapter-08.html
+PERC2,Does severity change the recovery regime?,Additional voltage and time zones and total current limiting.,Test on both sides of each relevant threshold and verify current saturation.,Use only if distinct regimes are supported by evidence.,chapter-08.html
+EMT,Do phase-specific or fast controls govern the outcome?,Electromagnetic transients with the required converter and protection detail.,"Compare synchronized voltage and current waveforms, trip logic and controller states.","For shaft exposure, couple a validated machine and shaft model. Model detail alone cannot guarantee validity.",chapter-08.html

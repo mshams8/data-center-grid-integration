@@ -1,0 +1,69 @@
+{
+  "title": "Trace the power path",
+  "scope": "Illustrative default settings.",
+  "method": "Each train can supply the full 80 MW. Available trains share equally. During a dip, each online rectifier stops drawing and each standby switch transfers successfully. Static bypass stays on an acceptable grid source in this scenario. Isolation removes the whole train, including bypass. Cooling remains grid-fed. The snapshot ignores losses, switching gaps and battery duration.",
+  "controls": [
+    {
+      "key": "mode",
+      "label": "UPS path",
+      "default": 0,
+      "options": [
+        "Double conversion",
+        "Standby",
+        "Static bypass"
+      ]
+    },
+    {
+      "key": "dual",
+      "label": "Installed paths",
+      "default": 1,
+      "options": [
+        "One train",
+        "Two full trains (2N)"
+      ]
+    },
+    {
+      "key": "outage",
+      "label": "Train availability",
+      "default": 0,
+      "options": [
+        "All available",
+        "Train A isolated"
+      ]
+    },
+    {
+      "key": "dip",
+      "label": "Grid condition",
+      "default": 0,
+      "options": [
+        "Normal supply",
+        "Common voltage dip"
+      ]
+    },
+    {
+      "key": "cooling",
+      "label": "Grid-fed cooling",
+      "unit": "MW",
+      "default": 20,
+      "low": 0,
+      "high": 40,
+      "step": 5
+    }
+  ],
+  "inputs": {
+    "mode": 0,
+    "dual": 1,
+    "outage": 0,
+    "dip": 0,
+    "cooling": 20
+  },
+  "results": {
+    "grid_MW": 100,
+    "battery_MW": 0,
+    "IT_served_MW": 80,
+    "IT_unserved_MW": 0,
+    "IT_per_live_train_MW": 40.0,
+    "live_trains": 2
+  },
+  "source_file": "02-campus.py"
+}

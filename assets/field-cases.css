@@ -1,0 +1,40 @@
+.ev-panel{--ev-blue:#143d54;--ev-ink:#193447;--ev-grn:#00665c;--ev-line:#b4cfcc;color:var(--ev-ink);font:normal 1rem/1.6 system-ui,sans-serif;max-width:100%;border-block:3px solid var(--ev-grn);margin:2.2rem 0;padding:1.45rem 0 1.2rem;scroll-margin-top:95px;overflow-wrap:anywhere}
+.ev-panel *{box-sizing:border-box}
+.ev-panel .ev-tag{color:var(--ev-grn);text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:750}
+.ev-panel h2#ev-head{font:700 clamp(1.52rem,2.3vw,2rem)/1.19 system-ui,sans-serif;letter-spacing:-.032em;color:var(--ev-blue);margin:.42rem 0 1.2rem;padding:0;border:0}
+.ev-panel h3{font:700 1.16rem/1.34 system-ui,sans-serif;letter-spacing:-.015em;color:var(--ev-grn);margin:1.3rem 0 .65rem}
+.ev-panel p,.ev-panel .ev-seq li{font:inherit;color:inherit;max-width:none;margin:.87rem 0}
+.ev-panel ol.ev-seq{list-style:none;padding:0 0 0 .5rem;margin:1.35rem 0}
+.ev-panel .ev-seq li{position:relative;margin:0;padding:0 0 1.1em 1.42em;border-left:2px solid var(--ev-line)}
+.ev-panel .ev-seq li:last-child{padding-bottom:0;border-color:transparent}
+.ev-panel .ev-seq li::before{content:"";position:absolute;left:-.42em;top:.35em;width:.75em;height:.75em;border-radius:50%;background:var(--ev-grn);outline:3px solid white}
+.ev-seq li strong,.ev-seq li span{display:block}
+.ev-seq li strong{color:var(--ev-blue);line-height:1.45}
+.ev-panel .ev-choose{margin-top:1.35rem;padding:1.05rem 1.15rem;background:#eef6f5;border-left:4px solid #14867c}
+.ev-panel h4{margin:0 0 .8rem;font:700 1.02rem/1.45 system-ui,sans-serif;color:var(--ev-blue);letter-spacing:0;text-transform:none}
+.ev-choose button{display:block;text-align:left;border:1px solid #91b7b3;padding:.74rem .85rem;margin:.48rem 0;border-radius:6px;background:white;color:var(--ev-blue);font:600 .945rem/1.43 system-ui,sans-serif;white-space:normal;width:100%;cursor:pointer;min-height:44px}
+.ev-choose button:hover,.ev-choose button:focus-visible{border-color:var(--ev-grn);outline:2px solid var(--ev-grn);outline-offset:1px}
+.ev-choose button[aria-pressed=true]{background:var(--ev-grn);color:white}
+.ev-choose[data-answer=retry] button[aria-pressed=true]{background:#8c421e}
+.ev-panel .ev-result{margin:.7em 0 0;font-size:.94rem}
+.ev-panel .ev-src{margin:1rem 0 .35rem;font-size:.84rem;line-height:1.7}
+.ev-panel .ev-src+h3{border-top:1px solid var(--ev-line);padding-top:1.4rem;margin-top:1.6rem}
+.ev-panel a{color:#075f68;text-underline-offset:3px;text-decoration:underline}
+.ev-trace img{display:block;width:100%;height:auto;margin:1.2rem 0 .4rem}
+.ev-panel .ev-trace p,.ev-panel .ev-trace a{font-size:.86rem;line-height:1.5}
+.ev-count,.ev-strip,.ev-math{display:flex;align-items:stretch;gap:3px;text-align:center;font:500 .92rem/1.4 system-ui,sans-serif;margin:1.1rem 0;font-variant-numeric:tabular-nums}
+.ev-count span,.ev-strip span,.ev-math span{display:block;flex:1;padding:.9rem .45rem;color:var(--ev-blue);background:#eaf3f1}
+.ev-strip span:nth-child(2){background:#fde9d9;color:#8c421e}
+.ev-strip b,.ev-count b{display:block;font-size:1.18rem;line-height:1.2;margin-bottom:.3rem}
+.ev-count b{font-size:1.65rem}
+.ev-math i{align-self:center;font:600 1.3rem system-ui;color:#527680}
+.ev-math b{white-space:nowrap}
+.ev-math span:last-child{background:#114952;color:white}
+.ev-bars{margin:1.4rem 0 1.25rem;font:500 .9rem system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ev-bars>div{display:grid;grid-template-columns:4.6rem minmax(0,1fr) 3.7rem;gap:.5rem;align-items:center;margin:.7rem 0}
+.ev-bars strong{text-align:right}
+.ev-bars i{display:block;background:#e1efee}
+.ev-bars b{display:block;background:#176d71;height:1.05rem}
+.ev-bars>div:last-child b{background:#133e58}
+@media(max-width:630px){.ev-panel .ev-choose{padding:.85rem}.ev-math,.ev-count,.ev-strip{flex-direction:column}.ev-math i{line-height:1}.ev-count span,.ev-strip span,.ev-math span{padding:.57rem}.ev-count b,.ev-strip b{display:inline-block;margin:0 .48rem 0 0;font-size:1rem}}
+@media print{.ev-panel .ev-choose,.ev-panel .ev-trace,.ev-bars,.ev-panel .ev-seq li{break-inside:avoid}}

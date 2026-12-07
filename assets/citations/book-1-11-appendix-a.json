@@ -1,0 +1,28 @@
+[
+  {
+    "id": "book-1-11-appendix-a",
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Worked quantities and assumptions",
+    "edition": "Illustrated web edition 1.11",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          6
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "A",
+    "note": "Appendix A"
+  }
+]

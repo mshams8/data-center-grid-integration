@@ -1,0 +1,89 @@
+{
+  "title": "Allocate converter current",
+  "scope": "Illustrative default settings.",
+  "method": "At 1 pu rated current, available MVA equals nominal MVA times terminal voltage. Active power has priority after a pure delay. The circle shows the operating limit while delivering power. A conventional STATCOM here supplies reactive current only. The battery has the indicated usable AC energy. Reactive margin is available capability, not a commanded output. Check the requested service from the instant the event starts. The source voltage is fixed. Network voltage improvement and closed-loop stability require a separate study.",
+  "controls": [
+    {
+      "key": "device",
+      "label": "Device",
+      "default": 0,
+      "options": [
+        "Battery converter (BESS)",
+        "STATCOM"
+      ]
+    },
+    {
+      "key": "rating_MVA",
+      "label": "Nominal rating",
+      "unit": "MVA",
+      "default": 100,
+      "low": 20,
+      "high": 150,
+      "step": 10
+    },
+    {
+      "key": "voltage_pu",
+      "label": "Terminal voltage",
+      "unit": "pu",
+      "default": 0.5,
+      "low": 0.2,
+      "high": 1,
+      "step": 0.05
+    },
+    {
+      "key": "request_MW",
+      "label": "Requested active power",
+      "unit": "MW",
+      "default": 40,
+      "low": 0,
+      "high": 100,
+      "step": 5
+    },
+    {
+      "key": "usable_MWh",
+      "label": "Usable AC energy",
+      "unit": "MWh",
+      "default": 5,
+      "low": 0,
+      "high": 20,
+      "step": 0.5
+    },
+    {
+      "key": "window_s",
+      "label": "Service duration",
+      "unit": "s",
+      "default": 60,
+      "low": 10,
+      "high": 900,
+      "step": 10
+    },
+    {
+      "key": "delay_ms",
+      "label": "Response delay",
+      "unit": "ms",
+      "default": 100,
+      "low": 0,
+      "high": 2000,
+      "step": 50
+    }
+  ],
+  "inputs": {
+    "device": 0,
+    "rating_MVA": 100,
+    "voltage_pu": 0.5,
+    "request_MW": 40,
+    "usable_MWh": 5,
+    "window_s": 60,
+    "delay_ms": 100
+  },
+  "results": {
+    "active_MW": 40,
+    "reactive_MVAr": 30.0,
+    "capability_MVA": 50.0,
+    "delivered_MWh": 0.6655555555555556,
+    "average_MW": 39.93333333333333,
+    "supply_s": 59.9,
+    "required_MWh": 0.6666666666666666
+  },
+  "source_file": "06-converter.py"
+}

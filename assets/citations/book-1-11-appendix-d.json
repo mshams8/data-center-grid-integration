@@ -1,0 +1,28 @@
+[
+  {
+    "id": "book-1-11-appendix-d",
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Connection rules and cost recovery by jurisdiction",
+    "edition": "Illustrated web edition 1.11",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          6
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "D",
+    "note": "Appendix D"
+  }
+]

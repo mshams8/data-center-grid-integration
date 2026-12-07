@@ -1,0 +1,28 @@
+[
+  {
+    "id": "book-1-11-chapter-8",
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Modeling and verifying campus performance",
+    "edition": "Illustrated web edition 1.11",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          6
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "8",
+    "note": "Chapter 8"
+  }
+]

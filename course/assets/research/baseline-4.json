@@ -1,0 +1,70 @@
+{
+  "title": "Find the frequency hidden by sampling",
+  "scope": "Illustrative default settings.",
+  "method": "This synthetic sinusoid illustrates ideal uniform sampling of real power. Peak amplitude is half the peak-to-peak swing. The selected gain scales the peak before reporting. At zero and the Nyquist frequency, possible magnitudes range from zero to the filtered peak, depending on sampling phase. It is independent of reporting rate and has no phase shift here. The lower graph assumes pure amplitude modulation of 60 Hz current. The two Texas records are from different dates and do not establish a filter gain.",
+  "controls": [
+    {
+      "key": "signal_Hz",
+      "label": "Real-power oscillation",
+      "unit": "Hz",
+      "default": 23,
+      "low": 1,
+      "high": 55,
+      "step": 1
+    },
+    {
+      "key": "peak_MW",
+      "label": "Peak amplitude",
+      "unit": "MW",
+      "default": 25,
+      "low": 1,
+      "high": 50,
+      "step": 1
+    },
+    {
+      "key": "reports_s",
+      "label": "PMU reporting rate",
+      "default": 30,
+      "options": [
+        [
+          30,
+          "30 reports/s"
+        ],
+        [
+          60,
+          "60 reports/s"
+        ],
+        [
+          120,
+          "120 reports/s"
+        ]
+      ]
+    },
+    {
+      "key": "gain_pct",
+      "label": "Filter gain at this frequency",
+      "unit": "%",
+      "default": 100,
+      "low": 0,
+      "high": 100,
+      "step": 5
+    }
+  ],
+  "inputs": {
+    "signal_Hz": 23,
+    "peak_MW": 25,
+    "reports_s": 30,
+    "gain_pct": 100
+  },
+  "results": {
+    "apparent_Hz": 7.0,
+    "nyquist_Hz": 15.0,
+    "filtered_peak_MW": 25.0,
+    "physical_peak_MW": 25,
+    "sampled_tone_min_MW": 25.0,
+    "sampled_tone_max_MW": 25.0,
+    "lower_Hz": 37,
+    "upper_Hz": 83
+  },
+  "source_file": "04-spectrum.py"
+}

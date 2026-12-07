@@ -1,0 +1,625 @@
+{
+  "title": "Data Center Grid Integration",
+  "edition": "1.9",
+  "type": "Course",
+  "author": {
+    "name": "Mohamed Shamseldein",
+    "orcid": "https://orcid.org/0000-0001-9062-2329"
+  },
+  "status": "edition archive",
+  "edition_doi": null,
+  "base_url": null,
+  "citation": "Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.",
+  "home": "index.html",
+  "resources": "index.html#research",
+  "citation_record": "CITATION.cff",
+  "entries": [
+    {
+      "label": "Lesson 2",
+      "title": "Follow grid power to the rack",
+      "url": "campus-power-paths.html",
+      "sections": [
+        {
+          "heading": "Interactive experiment",
+          "url": "campus-power-paths.html#experiment"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "campus-power-paths.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "campus-power-paths.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-2.json",
+      "sources": [
+        "https://uptimeinstitute.com/tiers",
+        "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf",
+        "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/whitepaper-characteristics-and-risks-of-emerging-large-loads.pdf",
+        "https://www.se.com/sg/en/download/document/SPD_SADE-5TNM3Y_EN/"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-2.1",
+          "description": "Positive import crosses the utility meter towards the transformer. Cooling branches upstream of the UPS."
+        },
+        {
+          "id": "figure-2.2",
+          "description": "Two closed circuits meet thermally at a heat exchanger. One circulates between the rack and the exchanger. The other circulates between the exchanger and the heat-rejection system."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-2.json"
+    },
+    {
+      "label": "Lesson 10",
+      "title": "Identify what the new connection causes the system to build",
+      "url": "capacity-and-investment.html",
+      "sections": [
+        {
+          "heading": "Interactive experiment",
+          "url": "capacity-and-investment.html#experiment"
+        },
+        {
+          "heading": "40 MW connection case",
+          "url": "capacity-and-investment.html#project"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "capacity-and-investment.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "capacity-and-investment.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-10.json",
+      "sources": [
+        "https://www.epa.gov/green-power-markets/green-power-pricing",
+        "https://www.esig.energy/report-quantifies-how-large-loads-affect-electricity-rates-for-existing-customers/",
+        "https://www.esig.energy/wp-content/uploads/2026/08/ESIG-Large-Loads-Transmission-Planning-report-2026a.pdf",
+        "https://www.osti.gov/biblio/3409217"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-10.1",
+          "description": "Two illustrative planning comparisons. Local peak is 70 MW and the contingency limit is 105 MW. Of a 40 MW campus increment, 35 MW fits and 5 MW exceeds the limit. With other load growing by 10 MW a year, the project moves the need for relief from Year 4 to Year 0. Separately, a portfolio study needs no additional accredited capacity without a campus and 25 MW with it in Year 1."
+        },
+        {
+          "id": "figure-10.2",
+          "description": "Single-line diagram with 70 MW of other customers upstream of the campus meter and a 5 MW generator behind the meter. With generation the meter reads 35 MW and path flow is 105 MW. Following a trip, 40 MW import gives 110 MW path flow. Shedding 5 MW returns both to 35 and 105 MW."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-10.json"
+    },
+    {
+      "label": "Lesson 5",
+      "title": "Choose the assessment that answers the question",
+      "url": "connection-assessment.html",
+      "sections": [
+        {
+          "heading": "Knowledge checks",
+          "url": "connection-assessment.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "connection-assessment.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-5.json",
+      "sources": [
+        "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
+        "https://prod.nerc.com/initiatives/large-loads-action-plan",
+        "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
+        "https://www.ercot.com/mktrules/guides/noperating/library",
+        "https://www.esig.energy/reports-briefs/large-load-interconnection-performance-requirements/",
+        "https://www.esig.energy/wp-content/uploads/2026/08/ESIG-Large-Loads-Transmission-Planning-report-2026a.pdf",
+        "https://www.ieso.ca/-/media/Files/IESO/Document-Library/engage/large-computational-loads/Large-computational-loads-proposal.pdf",
+        "https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf",
+        "https://www.ola.org/en/legislative-business/bills/parliament-44/session-1/bill-158",
+        "https://www.ontario.ca/files/2026-11/medjct-data-centre-playbook-en-2026-11-30.pdf#page=10"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-5.1",
+          "description": "Three signed bars show eight MW of relief from site A, minus six from site B, and two MW combined."
+        }
+      ],
+      "source_anchors": []
+    },
+    {
+      "label": "Lesson 13",
+      "title": "Write the connection decision",
+      "url": "connection-decision.html",
+      "sections": [
+        {
+          "heading": "40 MW connection case",
+          "url": "connection-decision.html#project"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "connection-decision.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "connection-decision.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-13.json",
+      "sources": [
+        "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
+        "https://www.esig.energy/wp-content/uploads/2026/08/ESIG-Large-Loads-Transmission-Planning-report-2026a.pdf",
+        "https://www.osti.gov/biblio/3409217"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-13.1",
+          "description": "Apply reliability and affordability tests to each offer. If the full request passes for firm service, approve it. Otherwise offer a smaller firm phase if it passes. Test the remaining MW, or the whole request if no firm block qualifies, for permitted conditional service with verified controls and fallback. Hold unsupported MW until the network or supply upgrade is ready, evidence is accepted or cost terms are resolved."
+        }
+      ],
+      "source_anchors": []
+    },
+    {
+      "label": "Lesson 7",
+      "title": "Qualify flexibility for the full dispatch window",
+      "url": "dispatch-and-recovery.html",
+      "sections": [
+        {
+          "heading": "Interactive experiment",
+          "url": "dispatch-and-recovery.html#experiment"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "dispatch-and-recovery.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "dispatch-and-recovery.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-7.json",
+      "sources": [
+        "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
+        "https://www.osti.gov/servlets/purl/1174175"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-7.1",
+          "description": "The initial dispatch delivers 50 MW until 3.8 hours, then 20 MW. The revised dispatch delivers 50 MW for four hours by combining 21.5 MW of workload relief and 28.5 MW from storage."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-7.json"
+    },
+    {
+      "label": "Lesson 12",
+      "title": "Prove when flexibility defers a grid investment",
+      "url": "investment-deferral.html",
+      "sections": [
+        {
+          "heading": "Interactive experiment",
+          "url": "investment-deferral.html#experiment"
+        },
+        {
+          "heading": "40 MW connection case",
+          "url": "investment-deferral.html#project"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "investment-deferral.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "investment-deferral.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-12.json",
+      "sources": [
+        "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B405F849E-0000-C449-97A0-2EC5B2475A0F%7D",
+        "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B809F1F9C-0000-C535-9ED3-8FC0D97EE293%7D",
+        "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B83594C1C-51E2-4A1A-9DBB-5F15BCA613A2%7D",
+        "https://www.oregon.gov/energy/get-involved/Documents/06-John-McFarland-PGE-DCAC-05-29-2026.pdf"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-12.1",
+          "description": "Brownsville feeders faced a forecast 69 MW overload. A portfolio of 52 MW of resources and 17 MW of grid measures addressed peak hours. Plans shifted the new substation’s need from summer 2017 to 2019 and then 2026 or later with further grid work. Con Edison funded the program and recovered costs from electric customers. Local customers gained peak relief. Net bill savings require a comparable investment and service cost."
+        },
+        {
+          "id": "figure-12.2",
+          "description": "Net advantage of deferral falls from positive 1.38 million dollars at zero deposit to negative 2.78 million at a deposit of 20 million dollars."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-12.json"
+    },
+    {
+      "label": "Lesson 8",
+      "title": "Select and validate a campus model",
+      "url": "models-and-validation.html",
+      "sections": [
+        {
+          "heading": "Interactive experiment",
+          "url": "models-and-validation.html#experiment"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "models-and-validation.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "models-and-validation.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-8.json",
+      "sources": [
+        "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
+        "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf",
+        "https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20PERC2.htm",
+        "https://www.powerworld.com/files/Power-Electronic-Reconnecting-and-Ceasing-PERC1-Load-Model.pdf",
+        "https://www.powerworld.com/files/Power-Electronic-Reconnecting-and-Ceasing-PERC1-Load-Model.pdf#page=21"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-8.1",
+          "description": "A campus meter and transformer feed UPS A, UPS B and cooling. The equivalent groups compatible UPS inputs in an electronic branch and represents other load separately."
+        },
+        {
+          "id": "figure-8.2",
+          "description": "Measurements of voltage and frequency feed active and reactive current commands and limits. Voltage and timers determine the online fraction. An output lag passes the aggregate load current to the solver."
+        },
+        {
+          "id": "figure-8.3",
+          "description": "Four panels align a balanced voltage dip, the fraction of UPS inputs online and campus import. Both illustrative returns reach 88 MW. A fourth panel magnifies the phase voltage at dip onset and names the signals needed to check transfer timing."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-8.json"
+    },
+    {
+      "label": "Lesson 9",
+      "title": "Give the operating desk an enforceable limit",
+      "url": "operating-handover.html",
+      "sections": [
+        {
+          "heading": "PJM’s operating response",
+          "url": "operating-handover.html#ev-head"
+        },
+        {
+          "heading": "July 22, 2026 · Three clocks in the control room",
+          "url": "operating-handover.html#pjm-2026-response"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "operating-handover.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "operating-handover.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-9.json",
+      "sources": [
+        "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
+        "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
+        "https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf#page=33",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260910/20260910-item-06---primary-frequency-response-update---presentation.pdf#page=8"
+      ],
+      "event_decisions": [
+        {
+          "question": "The balancing limit has recovered. Should the desk release all sites to recharge together?",
+          "answer": "Check the local margin and agree on a return sequence.",
+          "reason": "Ask for the next MW step, ramp, charger limit and available backup. Recheck voltage and loading after each step. This is an operating recommendation. The event report does not document each site’s charging sequence.",
+          "url": "operating-handover.html#pjm-2026-response"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-9.1",
+          "description": "Parallel operating timeline. Before planned maintenance the site reduces 92 MW to 80 MW and the desk verifies the limit. During a dip local controls act while the desk checks the grid response. Both coordinate pickup within the 80 MW limit and confirm reserve before the next call."
+        },
+        {
+          "id": "figure-9.2",
+          "description": "A 78 MW campus can charge its battery at 2 MW under an 80 MW fallback limit. Charging at 5 MW raises import to 83 MW, three MW above that limit."
+        }
+      ],
+      "source_anchors": []
+    },
+    {
+      "label": "Lesson 4",
+      "title": "Interpret an oscillation before selecting a remedy",
+      "url": "oscillations-and-shafts.html",
+      "sections": [
+        {
+          "heading": "Two oscillation investigations",
+          "url": "oscillations-and-shafts.html#ev-head"
+        },
+        {
+          "heading": "June 2022 · A voltage oscillation in Dominion",
+          "url": "oscillations-and-shafts.html#dominion-d3-2022"
+        },
+        {
+          "heading": "Texas, 2024 · Which frequency should drive the study?",
+          "url": "oscillations-and-shafts.html#texas-2024-pmu"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "oscillations-and-shafts.html#experiment"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "oscillations-and-shafts.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "oscillations-and-shafts.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-4.json",
+      "sources": [
+        "https://arxiv.org/abs/2605.17190",
+        "https://doi.org/10.1016/j.segan.2025.101735",
+        "https://standards.ieee.org/ieee/1453/10459/",
+        "https://www.pnnl.gov/publications/measurement-adequacy-monitoring-data-center-oscillations"
+      ],
+      "event_decisions": [
+        {
+          "question": "What would you investigate before changing the STATCOM controls?",
+          "answer": "Compare the UPS response across both grid operating points.",
+          "reason": "Mishra and colleagues attributed onset to a UPS-related 10–11 Hz mode interacting with grid conditions. The sustained oscillation can differ from the small-signal mode. Test the mechanism over the expected operating range.",
+          "url": "oscillations-and-shafts.html#dominion-d3-2022"
+        },
+        {
+          "question": "Can a gain of two recover the physical oscillation from the PMU record?",
+          "answer": "No. Check reporting rate and filtering against synchronized waveforms.",
+          "reason": "Ideal sampling gives |23 − 30| = 7 Hz. A gain changes amplitude and leaves that alias in place. The rounded 7.5 Hz field value came from a different run, so 50 ÷ 25 cannot calibrate the filter.",
+          "url": "oscillations-and-shafts.html#texas-2024-pmu"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-4.2",
+          "description": "October 25 PMU at 30 reports per second: about 7.5 Hz and 25 MW peak-to-peak. November 1 waveform recorder: about 23 Hz and 50 MW peak-to-peak. The records cover different dates."
+        },
+        {
+          "id": "figure-4.3",
+          "description": "Simplified turbine and generator rotors joined by one elastic shaft. The twist is the difference between their angular displacements from a common rotating reference."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-4.json"
+    },
+    {
+      "label": "Lesson 11",
+      "title": "Trace who pays when demand falls short",
+      "url": "rates-and-recovery.html",
+      "sections": [
+        {
+          "heading": "Five PJM capacity auctions",
+          "url": "rates-and-recovery.html#ev-head"
+        },
+        {
+          "heading": "What would a buyer actually pay?",
+          "url": "rates-and-recovery.html#pjm-auction-history"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "rates-and-recovery.html#experiment"
+        },
+        {
+          "heading": "40 MW connection case",
+          "url": "rates-and-recovery.html#project"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "rates-and-recovery.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "rates-and-recovery.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-11.json",
+      "sources": [
+        "https://www.aepohio.com/company/about/rates/data-center-tariff/",
+        "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf",
+        "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf#page=113",
+        "https://www.esig.energy/report-quantifies-how-large-loads-affect-electricity-rates-for-existing-customers/",
+        "https://www.osti.gov/biblio/3409217",
+        "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf#page=8"
+      ],
+      "event_decisions": [
+        {
+          "question": "A buyer owes 50 MW of UCAP. A fixed contract covers 40 MW on the same basis. How much is exposed to US$325 per MW-day for 365 days?",
+          "answer": "US$1,186,250 for the remaining 10 MW.",
+          "reason": "(50 − 40) × 325 × 365 = US$1,186,250. Add the separate fixed contract cost to estimate total capacity expense. These illustrative quantities are unrelated to the 40 MW campus exercise.",
+          "url": "rates-and-recovery.html#pjm-auction-history"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-11.1",
+          "description": "With an 80-million-dollar annual campus contribution, annual costs of 60, 80 and 100 million dollars change the rate for existing customers by minus two, zero and plus two dollars per MWh."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-11.json"
+    },
+    {
+      "label": "Lesson 3",
+      "title": "Distinguish IT ride-through from grid load retention",
+      "url": "ride-through-and-return.html",
+      "sections": [
+        {
+          "heading": "Virginia’s two transfer events",
+          "url": "ride-through-and-return.html#ev-head"
+        },
+        {
+          "heading": "July 10, 2024 · What changed on the third dip?",
+          "url": "ride-through-and-return.html#virginia-2024-dips"
+        },
+        {
+          "heading": "July 22, 2026 · Why did more load leave after the fault?",
+          "url": "ride-through-and-return.html#pjm-2026-transfer"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "ride-through-and-return.html#experiment"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "ride-through-and-return.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "ride-through-and-return.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-3.json",
+      "sources": [
+        "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
+        "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf#page=27",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf#page=29",
+        "https://www.wbdg.org/FFC/ARMYCOE/COETM/tm_5_689.pdf"
+      ],
+      "event_decisions": [
+        {
+          "question": "A site passed a single-dip test. What should the next test preserve?",
+          "answer": "Replay the dips in sequence with the original spacing.",
+          "reason": "Keep the counters and timers running. Check which dip triggers transfer and whether the return needs an operator. Confirm the site settings before attributing the event to one control.",
+          "url": "ride-through-and-return.html#virginia-2024-dips"
+        },
+        {
+          "question": "Does the zonal recovery prove that every UPS returned automatically?",
+          "answer": "No. Obtain the site transfer logs and battery power.",
+          "reason": "The zonal meter combines many sites. Time-stamped switch states and charge records can distinguish automatic return, operator action and battery recharge.",
+          "url": "ride-through-and-return.html#pjm-2026-transfer"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-3.1",
+          "description": "At the utility meter, 80 MW of UPS input and 20 MW of cooling become 40 and 20 MW in the dip. At the UPS output, IT receives 80 MW throughout. Battery discharge replaces 40 MW of grid supply."
+        },
+        {
+          "id": "figure-3.2",
+          "description": "Six vertical markers show successive voltage dips from nearly simultaneous opening events through about 82 seconds. Their heights do not encode sag depth."
+        },
+        {
+          "id": "figure-3.3",
+          "description": "Following voltage restoration, campus import ramps from 60 to 100 MW in four seconds while battery output falls from 40 MW to zero. The area represents 22.2 kWh."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-3.json"
+    },
+    {
+      "label": "Lesson 6",
+      "title": "Match the mitigation to the limiting mechanism",
+      "url": "select-mitigation.html",
+      "sections": [
+        {
+          "heading": "The Tesla smoothing test",
+          "url": "select-mitigation.html#ev-head"
+        },
+        {
+          "heading": "What did the battery change?",
+          "url": "select-mitigation.html#tesla-smoothing"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "select-mitigation.html#experiment"
+        },
+        {
+          "heading": "Knowledge checks",
+          "url": "select-mitigation.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "select-mitigation.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-6.json",
+      "sources": [
+        "https://www.ercot.com/files/docs/2025/05/15/11-Megapack-at-Data-Centers-_-ERCOT-LLWG_5.16.25_vShare.pdf#page=8",
+        "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
+        "https://www.esig.energy/wp-content/uploads/2026/07/ESIG-Large-Loads-Behaviors-Capabilities-Limitations-report-2026.pdf",
+        "https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf",
+        "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/llwg/lltf_april_meeting__technical_workshop_presentations_.pdf#page=78"
+      ],
+      "event_decisions": [
+        {
+          "question": "Would you close the shaft-risk review on this evidence?",
+          "answer": "Keep the forcing and damping checks separate.",
+          "reason": "Measure residual MW by frequency with storage available, limited and bypassed. Check modal damping and calculate shaft torque for the units exposed. Compare with limits from the machine owner before closing the review.",
+          "url": "select-mitigation.html#tesla-smoothing"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-6.1",
+          "description": "A quarter-circle current envelope of radius one per unit. The point at active current 0.8 and reactive current 0.6 lies on the boundary."
+        }
+      ],
+      "source_anchors": [],
+      "reproduction_inputs": "assets/research/baseline-6.json"
+    },
+    {
+      "label": "Lesson 1",
+      "title": "Read the demand behind a connection request",
+      "url": "workload-and-demand.html",
+      "sections": [
+        {
+          "heading": "Knowledge checks",
+          "url": "workload-and-demand.html#knowledge"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "workload-and-demand.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/course-1-9-lesson-1.json",
+      "sources": [
+        "https://www.esig.energy/wp-content/uploads/2026/07/ESIG-Large-Loads-Behaviors-Capabilities-Limitations-report-2026.pdf",
+        "https://www.esig.energy/wp-content/uploads/2026/08/ESIG-Large-Loads-Transmission-Planning-report-2026a.pdf",
+        "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-1.2",
+          "description": "Three traces over the same time interval: a gently varying enterprise workload, repeated plateaus for AI training, and irregular bursts for AI inference. All are illustrative IT power."
+        },
+        {
+          "id": "figure-1.3",
+          "description": "Daily demand profiles. The steady trace is 75 MW throughout. The second trace rises from 70 to 100 MW between hours 16 and 20 and then returns to 70 MW."
+        }
+      ],
+      "source_anchors": []
+    }
+  ],
+  "files": [
+    "assets/research/auction-prices.csv",
+    "assets/research/auction-prices.json",
+    "assets/research/connection-40mw.csv",
+    "assets/research/connection-40mw.json",
+    "assets/research/connection-40mw.py",
+    "assets/research/model-selection.csv",
+    "assets/research/model-selection.json",
+    "assets/research/observations.csv",
+    "assets/research/observations.json",
+    "assets/research/readme.txt"
+  ]
+}

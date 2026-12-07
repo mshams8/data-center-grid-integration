@@ -1,0 +1,1384 @@
+{
+  "title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+  "edition": "1.11",
+  "type": "Book",
+  "author": {
+    "name": "Mohamed Shamseldein",
+    "orcid": "https://orcid.org/0000-0001-9062-2329"
+  },
+  "status": "edition archive",
+  "edition_doi": null,
+  "base_url": null,
+  "citation": "Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.",
+  "home": "index.html",
+  "resources": "index.html#research",
+  "citation_record": "CITATION.cff",
+  "entries": [
+    {
+      "label": "Appendix A",
+      "title": "Worked quantities and assumptions",
+      "url": "appendix-a.html",
+      "sections": [
+        {
+          "heading": "Reproducing the decision",
+          "url": "appendix-a.html#reproducing-the-decision"
+        },
+        {
+          "heading": "Less usable energy and a shorter deferral",
+          "url": "appendix-a.html#less-usable-energy-and-a-shorter-deferral"
+        },
+        {
+          "heading": "Checking the 5 MW standby example",
+          "url": "appendix-a.html#checking-the-5-mw-standby-example"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-appendix-a.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": []
+    },
+    {
+      "label": "Appendix B",
+      "title": "Commissioning and change record",
+      "url": "appendix-b.html",
+      "sections": [
+        {
+          "heading": "A handover question for each owner",
+          "url": "appendix-b.html#a-handover-question-for-each-owner"
+        },
+        {
+          "heading": "Example entry P1-R  |  Phase-one recharge",
+          "url": "appendix-b.html#example-entry-p1-r-phase-one-recharge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-appendix-b.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": [
+        "references.html#Source_19",
+        "references.html#Source_9"
+      ]
+    },
+    {
+      "label": "Appendix C",
+      "title": "Terms and units",
+      "url": "appendix-c.html",
+      "sections": [],
+      "csl": "assets/citations/book-1-11-appendix-c.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": []
+    },
+    {
+      "label": "Appendix D",
+      "title": "Connection rules and cost recovery by jurisdiction",
+      "url": "appendix-d.html",
+      "sections": [
+        {
+          "heading": "NERC  |  Bulk power system reliability",
+          "url": "appendix-d.html#nerc-bulk-power-system-reliability"
+        },
+        {
+          "heading": "ERCOT and the Public Utility Commission of Texas",
+          "url": "appendix-d.html#ercot-and-the-public-utility-commission-of-texas"
+        },
+        {
+          "heading": "Ontario  |  IESO, the transmitter and the regulator",
+          "url": "appendix-d.html#ontario-ieso-the-transmitter-and-the-regulator"
+        },
+        {
+          "heading": "PJM and its serving utilities  |  Regional planning and retail service",
+          "url": "appendix-d.html#pjm-and-its-serving-utilities-regional-planning-and-retail-service"
+        },
+        {
+          "heading": "European Union  |  The network code and national charging rules",
+          "url": "appendix-d.html#european-union-the-network-code-and-national-charging-rules"
+        },
+        {
+          "heading": "Ireland  |  A national decision for data centers",
+          "url": "appendix-d.html#ireland-a-national-decision-for-data-centers"
+        },
+        {
+          "heading": "Irish disturbance performance.",
+          "url": "appendix-d.html#irish-return"
+        },
+        {
+          "heading": "Singapore  |  Transmission Code and SP Group connection agreement",
+          "url": "appendix-d.html#singapore-transmission-code-and-sp-group-connection-agreement"
+        },
+        {
+          "heading": "Saudi Arabia  |  Transmission connection and service charges",
+          "url": "appendix-d.html#saudi-arabia-transmission-connection-and-service-charges"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-appendix-d.json",
+      "sources": [
+        "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
+        "https://prod.nerc.com/initiatives/large-loads-action-plan",
+        "https://www.cru.ie/en-ie/publications/29222/",
+        "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/grid-code-modifications",
+        "https://www.eirgrid.ie/sites/default/files/publications/FRT-APR-Study-Assessment-Guide-for-Demand-Facilities.pdf#page=10",
+        "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
+        "https://www.ieso.ca/-/media/Files/IESO/Document-Library/engage/large-computational-loads/Large-computational-loads-proposal.pdf",
+        "https://www.ola.org/en/legislative-business/bills/parliament-44/session-1/bill-158",
+        "https://www.ontario.ca/files/2026-11/medjct-data-centre-playbook-en-2026-11-30.pdf#page=10"
+      ],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": [
+        "references.html#Source_27",
+        "references.html#Source_28",
+        "references.html#Source_35",
+        "references.html#Source_36",
+        "references.html#Source_37",
+        "references.html#Source_38",
+        "references.html#Source_49",
+        "references.html#Source_50",
+        "references.html#Source_51",
+        "references.html#Source_52",
+        "references.html#Source_53",
+        "references.html#Source_54",
+        "references.html#Source_55",
+        "references.html#Source_56",
+        "references.html#Source_57",
+        "references.html#Source_58",
+        "references.html#Source_59",
+        "references.html#Source_60",
+        "references.html#Source_61",
+        "references.html#Source_62",
+        "references.html#Source_63",
+        "references.html#Source_64",
+        "references.html#Source_65",
+        "references.html#Source_66",
+        "references.html#Source_67",
+        "references.html#Source_74"
+      ]
+    },
+    {
+      "label": "Chapter 1",
+      "title": "Data centers, workloads and demand growth",
+      "url": "chapter-01.html",
+      "sections": [
+        {
+          "heading": "The workload and the owner are different descriptions",
+          "url": "chapter-01.html#the-workload-and-the-owner-are-different-descriptions"
+        },
+        {
+          "heading": "Training, inference and the pattern at the meter",
+          "url": "chapter-01.html#training-inference-and-the-pattern-at-the-meter"
+        },
+        {
+          "heading": "From scheduled work to an unscheduled transfer",
+          "url": "chapter-01.html#from-scheduled-work-to-an-unscheduled-transfer"
+        },
+        {
+          "heading": "Establish the boundary before adding megawatts",
+          "url": "chapter-01.html#establish-the-boundary-before-adding-megawatts"
+        },
+        {
+          "heading": "Keep energy, coincident peak and disturbance response apart",
+          "url": "chapter-01.html#keep-energy-coincident-peak-and-disturbance-response-apart"
+        },
+        {
+          "heading": "Separate committed and contingent phases",
+          "url": "chapter-01.html#separate-committed-and-contingent-phases"
+        },
+        {
+          "heading": "Requested MW in the connection queue",
+          "url": "chapter-01.html#requested-mw-in-the-connection-queue"
+        },
+        {
+          "heading": "Make the first decision reversible",
+          "url": "chapter-01.html#make-the-first-decision-reversible"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-01.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-1.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-1.1",
+          "description": "Numbered cutaway of a data center showing the outdoor grid intake and backup generators, and the indoor UPS, server racks and cooling equipment."
+        },
+        {
+          "id": "figure-1.2",
+          "description": "Three traces over the same time interval: a gently varying enterprise workload, repeated plateaus for AI training, and irregular bursts for AI inference. All are illustrative IT power."
+        },
+        {
+          "id": "figure-1.3",
+          "description": "Daily demand profiles. The steady trace is 75 MW throughout. The second trace rises from 70 to 100 MW between hours 16 and 20 and then returns to 70 MW."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_1",
+        "references.html#Source_10",
+        "references.html#Source_12",
+        "references.html#Source_2",
+        "references.html#Source_3",
+        "references.html#Source_30",
+        "references.html#Source_31",
+        "references.html#Source_39",
+        "references.html#Source_8"
+      ]
+    },
+    {
+      "label": "Chapter 2",
+      "title": "Inside the campus",
+      "url": "chapter-02.html",
+      "sections": [
+        {
+          "heading": "Trace three paths to the same rack",
+          "url": "chapter-02.html#trace-three-paths-to-the-same-rack"
+        },
+        {
+          "heading": "Cooling can stay on the grid",
+          "url": "chapter-02.html#cooling-can-stay-on-the-grid"
+        },
+        {
+          "heading": "Where cooling water goes",
+          "url": "chapter-02.html#where-cooling-water-goes"
+        },
+        {
+          "heading": "Reading a cooling-water meter",
+          "url": "chapter-02.html#reading-a-cooling-water-meter"
+        },
+        {
+          "heading": "Cooling choices at the grid peak",
+          "url": "chapter-02.html#cooling-choices-at-the-grid-peak"
+        },
+        {
+          "heading": "Why a steady rack can be a difficult grid load",
+          "url": "chapter-02.html#why-a-steady-rack-can-be-a-difficult-grid-load"
+        },
+        {
+          "heading": "Ask for evidence an operator can use",
+          "url": "chapter-02.html#ask-for-evidence-an-operator-can-use"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-02.html#experiment"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-02.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-2.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-2.1",
+          "description": "Positive import crosses the utility meter towards the transformer. Cooling branches upstream of the UPS."
+        },
+        {
+          "id": "figure-2.2",
+          "description": "Two closed circuits meet thermally at a heat exchanger. One circulates between the rack and the exchanger. The other circulates between the exchanger and the heat-rejection system."
+        },
+        {
+          "id": "figure-2.3",
+          "description": "Same annual IT energy of 200 GWh. Evaporative versus dry designs use 240 versus 250 GWh of facility electricity, consume 200 versus 10 million litres onsite and draw 35 versus 40 MW during the same hot hour."
+        },
+        {
+          "id": "figure-2.4",
+          "description": "Open PSU chassis showing the AC input, rectifier, capacitor bank and DC/DC converter feeding the external server load. Two operating states explain current limiting and capacitor discharge."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_3",
+        "references.html#Source_34",
+        "references.html#Source_4",
+        "references.html#Source_46",
+        "references.html#Source_5",
+        "references.html#Source_6",
+        "references.html#Source_68",
+        "references.html#Source_7",
+        "references.html#Source_8",
+        "references.html#Source_9"
+      ],
+      "reproduction_inputs": "assets/research/baseline-2.json"
+    },
+    {
+      "label": "Chapter 3",
+      "title": "When the servers stay online but grid demand falls",
+      "url": "chapter-03.html",
+      "sections": [
+        {
+          "heading": "Two measurements of one facility",
+          "url": "chapter-03.html#two-measurements-of-one-facility"
+        },
+        {
+          "heading": "July 2024 in Virginia: six voltage depressions",
+          "url": "chapter-03.html#july-2024-in-virginia-six-voltage-depressions"
+        },
+        {
+          "heading": "What the grid operator saw",
+          "url": "chapter-03.html#what-the-grid-operator-saw"
+        },
+        {
+          "heading": "July 2026 in Virginia: a second transfer on high voltage",
+          "url": "chapter-03.html#july-2026-in-virginia-a-second-transfer-on-high-voltage"
+        },
+        {
+          "heading": "Virginia’s two transfer events",
+          "url": "chapter-03.html#ev-head"
+        },
+        {
+          "heading": "July 10, 2024 · What changed on the third dip?",
+          "url": "chapter-03.html#virginia-2024-dips"
+        },
+        {
+          "heading": "July 22, 2026 · Why did more load leave after the fault?",
+          "url": "chapter-03.html#pjm-2026-transfer"
+        },
+        {
+          "heading": "What can be inferred at a single site",
+          "url": "chapter-03.html#what-can-be-inferred-at-a-single-site"
+        },
+        {
+          "heading": "A ride-through test at the campus meter",
+          "url": "chapter-03.html#a-ride-through-test-at-the-campus-meter"
+        },
+        {
+          "heading": "Energy supplied by the battery during the return ramp",
+          "url": "chapter-03.html#energy-supplied-by-the-battery-during-the-return-ramp"
+        },
+        {
+          "heading": "Which clock governs the return?",
+          "url": "chapter-03.html#recovery-clock-heading"
+        },
+        {
+          "heading": "What to put in the acceptance test",
+          "url": "chapter-03.html#what-to-put-in-the-acceptance-test"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-03.html#experiment"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-03.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-3.json",
+      "sources": [
+        "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
+        "https://www.cru.ie/en-ie/publications/29222/",
+        "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/grid-code-modifications",
+        "https://www.eirgrid.ie/sites/default/files/publications/FRT-APR-Study-Assessment-Guide-for-Demand-Facilities.pdf#page=10",
+        "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf#page=27"
+      ],
+      "event_decisions": [
+        {
+          "question": "A site passed a single-dip test. What should the next test preserve?",
+          "answer": "Replay the dips in sequence with the original spacing.",
+          "reason": "Keep the counters and timers running. Check which dip triggers transfer and whether the return needs an operator. Confirm the site settings before attributing the event to one control.",
+          "url": "chapter-03.html#virginia-2024-dips"
+        },
+        {
+          "question": "Does the zonal recovery prove that every UPS returned automatically?",
+          "answer": "No. Obtain the site transfer logs and battery power.",
+          "reason": "The zonal meter combines many sites. Time-stamped switch states and charge records can distinguish automatic return, operator action and battery recharge.",
+          "url": "chapter-03.html#pjm-2026-transfer"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-3.1",
+          "description": "At the utility meter, 80 MW of UPS input and 20 MW of cooling become 40 and 20 MW in the dip. At the UPS output, IT receives 80 MW throughout. Battery discharge replaces 40 MW of grid supply."
+        },
+        {
+          "id": "figure-3.2",
+          "description": "Six vertical markers show successive voltage dips from nearly simultaneous opening events through about 82 seconds. Their heights do not encode sag depth."
+        },
+        {
+          "id": "dominion-return",
+          "description": "Dominion’s upper zonal MW trace drops sharply near 07:56 and climbs back in stages. The lower local traces show different changes."
+        },
+        {
+          "id": "figure-3.3",
+          "description": "Following voltage restoration, campus import ramps from 60 to 100 MW in four seconds while battery output falls from 40 MW to zero. The area represents 22.2 kWh."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_10",
+        "references.html#Source_11",
+        "references.html#Source_12",
+        "references.html#Source_13",
+        "references.html#Source_14",
+        "references.html#Source_5",
+        "references.html#Source_9"
+      ],
+      "reproduction_inputs": "assets/research/baseline-3.json"
+    },
+    {
+      "label": "Chapter 4",
+      "title": "Ramps, oscillations and generator exposure",
+      "url": "chapter-04.html",
+      "sections": [
+        {
+          "heading": "One step, one sustained ramp and a repeated swing",
+          "url": "chapter-04.html#one-step-one-sustained-ramp-and-a-repeated-swing"
+        },
+        {
+          "heading": "Forcing and damping answer different questions",
+          "url": "chapter-04.html#forcing-and-damping-answer-different-questions"
+        },
+        {
+          "heading": "What frequency will the meter report?",
+          "url": "chapter-04.html#what-frequency-will-the-meter-report"
+        },
+        {
+          "heading": "Two oscillation investigations",
+          "url": "chapter-04.html#ev-head"
+        },
+        {
+          "heading": "June 2022 · A voltage oscillation in Dominion",
+          "url": "chapter-04.html#dominion-d3-2022"
+        },
+        {
+          "heading": "Texas, 2024 · Which frequency should drive the study?",
+          "url": "chapter-04.html#texas-2024-pmu"
+        },
+        {
+          "heading": "When to ask for a shaft study",
+          "url": "chapter-04.html#when-to-ask-for-a-shaft-study"
+        },
+        {
+          "heading": "When does a shaft study take priority?",
+          "url": "chapter-04.html#shaft-screen-heading"
+        },
+        {
+          "heading": "From a spectral peak to a machine-owner decision",
+          "url": "chapter-04.html#from-a-spectral-peak-to-a-machine-owner-decision"
+        },
+        {
+          "heading": "Voltage fluctuations at the connection point",
+          "url": "chapter-04.html#voltage-fluctuations-at-the-connection-point"
+        },
+        {
+          "heading": "When the voltage waveform itself is distorted",
+          "url": "chapter-04.html#when-the-voltage-waveform-itself-is-distorted"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-04.html#experiment"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-04.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-4.json",
+      "sources": [
+        "https://arxiv.org/abs/2605.17190",
+        "https://doi.org/10.1016/j.segan.2025.101735",
+        "https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/Network%20codes%20documents/NC%20RfG/IGD-Interactions_between_HVDC_Controllers_final.pdf#page=13",
+        "https://electra.cigre.org/329-august-2023/technical-brochures/guidelines-for-subsynchronous-oscillation-studies-in-power-electronics-dominated-power-systems.html",
+        "https://www.aemo.com.au/-/media/files/stakeholder_consultation/consultations/nem-consultations/2024/ssiag/system-strength-impact-assessment-guidelines-v22.pdf?la=en#page=50",
+        "https://www.esig.energy/wp-content/uploads/2026/03/ESIG-Large-Loads-Performance-Requirements-report-2026c.pdf#page=35",
+        "https://www.pnnl.gov/publications/electromagnetic-transient-modeling-large-data-centers-grid-level-studies-beta-release",
+        "https://www.pnnl.gov/publications/measurement-adequacy-monitoring-data-center-oscillations"
+      ],
+      "event_decisions": [
+        {
+          "question": "What would you investigate before changing the STATCOM controls?",
+          "answer": "Compare the UPS response across both grid operating points.",
+          "reason": "Mishra and colleagues attributed onset to a UPS-related 10–11 Hz mode interacting with grid conditions. The sustained oscillation can differ from the small-signal mode. Test the mechanism over the expected operating range.",
+          "url": "chapter-04.html#dominion-d3-2022"
+        },
+        {
+          "question": "Can a gain of two recover the physical oscillation from the PMU record?",
+          "answer": "No. Check reporting rate and filtering against synchronized waveforms.",
+          "reason": "Ideal sampling gives |23 − 30| = 7 Hz. A gain changes amplitude and leaves that alias in place. The rounded 7.5 Hz field value came from a different run, so 50 ÷ 25 cannot calibrate the filter.",
+          "url": "chapter-04.html#texas-2024-pmu"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-4.1",
+          "description": "A sustained periodic signal continues with forcing applied. A separate normalized ringdown decays after forcing is removed, illustrating how to examine damping."
+        },
+        {
+          "id": "figure-4.2",
+          "description": "October 25 PMU at 30 reports per second: about 7.5 Hz and 25 MW peak-to-peak. November 1 waveform recorder: about 23 Hz and 50 MW peak-to-peak. The records cover different dates."
+        },
+        {
+          "id": "figure-4.3",
+          "description": "Simplified turbine and generator rotors joined by one elastic shaft. The twist is the difference between their angular displacements from a common rotating reference."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_15",
+        "references.html#Source_16",
+        "references.html#Source_17",
+        "references.html#Source_47",
+        "references.html#Source_7",
+        "references.html#Source_71",
+        "references.html#Source_72"
+      ],
+      "reproduction_inputs": "assets/research/baseline-4.json"
+    },
+    {
+      "label": "Chapter 5",
+      "title": "Connection requirements and assessment",
+      "url": "chapter-05.html",
+      "sections": [
+        {
+          "heading": "Connection route and evidence at each stage",
+          "url": "chapter-05.html#connection-route-and-evidence-at-each-stage"
+        },
+        {
+          "heading": "Ontario and North American requirements",
+          "url": "chapter-05.html#ontario-and-north-american-requirements"
+        },
+        {
+          "heading": "How connection requirements differ by jurisdiction",
+          "url": "chapter-05.html#how-connection-requirements-differ-by-jurisdiction"
+        },
+        {
+          "heading": "What passed the ride-through test?",
+          "url": "chapter-05.html#batch-zero-screen-heading"
+        },
+        {
+          "heading": "Steady-state feasibility",
+          "url": "chapter-05.html#steady-state-feasibility"
+        },
+        {
+          "heading": "Can protection clear faults in every permitted supply mode?",
+          "url": "chapter-05.html#can-protection-clear-faults-in-every-permitted-supply-mode"
+        },
+        {
+          "heading": "Can heavy load look like a fault?",
+          "url": "chapter-05.html#relay-loadability-heading"
+        },
+        {
+          "heading": "Can supply cover the new peak?",
+          "url": "chapter-05.html#can-supply-cover-the-new-peak"
+        },
+        {
+          "heading": "When a second campus takes the work",
+          "url": "chapter-05.html#when-a-second-campus-takes-the-work"
+        },
+        {
+          "heading": "From a finding to a design decision",
+          "url": "chapter-05.html#from-a-finding-to-a-design-decision"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-05.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-5.json",
+      "sources": [
+        "https://www.e-cigre.org/publications/detail/coll-cal-2026-colloquium-calgary-2026.html",
+        "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf#page=3"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-5.1",
+          "description": "Three signed bars show eight MW of relief from site A, minus six from site B, and two MW combined."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_14",
+        "references.html#Source_2",
+        "references.html#Source_20",
+        "references.html#Source_23",
+        "references.html#Source_27",
+        "references.html#Source_28",
+        "references.html#Source_35",
+        "references.html#Source_36",
+        "references.html#Source_50",
+        "references.html#Source_51",
+        "references.html#Source_53",
+        "references.html#Source_55",
+        "references.html#Source_58",
+        "references.html#Source_59"
+      ]
+    },
+    {
+      "label": "Chapter 6",
+      "title": "Selecting mitigation for the limiting risk",
+      "url": "chapter-06.html",
+      "sections": [
+        {
+          "heading": "Start with the mechanism",
+          "url": "chapter-06.html#start-with-the-mechanism"
+        },
+        {
+          "heading": "Choose active power, reactive current or both",
+          "url": "chapter-06.html#choose-active-power-reactive-current-or-both"
+        },
+        {
+          "heading": "Reduce forcing and verify damping separately",
+          "url": "chapter-06.html#reduce-forcing-and-verify-damping-separately"
+        },
+        {
+          "heading": "The Tesla smoothing test",
+          "url": "chapter-06.html#ev-head"
+        },
+        {
+          "heading": "What did the battery change?",
+          "url": "chapter-06.html#tesla-smoothing"
+        },
+        {
+          "heading": "Energy capacity, power rating and converter bandwidth",
+          "url": "chapter-06.html#energy-capacity-power-rating-and-converter-bandwidth"
+        },
+        {
+          "heading": "Who has priority when two controls act?",
+          "url": "chapter-06.html#who-has-priority-when-two-controls-act"
+        },
+        {
+          "heading": "What would count as a successful mitigation test?",
+          "url": "chapter-06.html#what-would-count-as-a-successful-mitigation-test"
+        },
+        {
+          "heading": "Commission the chain and maintain it",
+          "url": "chapter-06.html#commission-the-chain-and-maintain-it"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-06.html#experiment"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-06.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-6.json",
+      "sources": [
+        "https://www.ercot.com/files/docs/2025/05/15/11-Megapack-at-Data-Centers-_-ERCOT-LLWG_5.16.25_vShare.pdf#page=8",
+        "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/llwg/lltf_april_meeting__technical_workshop_presentations_.pdf#page=78"
+      ],
+      "event_decisions": [
+        {
+          "question": "Would you close the shaft-risk review on this evidence?",
+          "answer": "Keep the forcing and damping checks separate.",
+          "reason": "Measure residual MW by frequency with storage available, limited and bypassed. Check modal damping and calculate shaft torque for the units exposed. Compare with limits from the machine owner before closing the review.",
+          "url": "chapter-06.html#tesla-smoothing"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-6.1",
+          "description": "A quarter-circle current envelope of radius one per unit. The point at active current 0.8 and reactive current 0.6 lies on the boundary."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_14",
+        "references.html#Source_15",
+        "references.html#Source_19",
+        "references.html#Source_21",
+        "references.html#Source_22",
+        "references.html#Source_3",
+        "references.html#Source_73",
+        "references.html#Source_9"
+      ],
+      "reproduction_inputs": "assets/research/baseline-6.json"
+    },
+    {
+      "label": "Chapter 7",
+      "title": "Flexibility, grid services and recovery",
+      "url": "chapter-07.html",
+      "sections": [
+        {
+          "heading": "Define the product at the meter",
+          "url": "chapter-07.html#define-the-product-at-the-meter"
+        },
+        {
+          "heading": "Divide the offer by source and duration",
+          "url": "chapter-07.html#divide-the-offer-by-source-and-duration"
+        },
+        {
+          "heading": "Recovery is part of delivery",
+          "url": "chapter-07.html#recovery-is-part-of-delivery"
+        },
+        {
+          "heading": "Will the campus be ready for tomorrow’s call?",
+          "url": "chapter-07.html#will-the-campus-be-ready-for-tomorrow-s-call"
+        },
+        {
+          "heading": "A dispatch test can pass and its settlement can fail",
+          "url": "chapter-07.html#a-dispatch-test-can-pass-and-its-settlement-can-fail"
+        },
+        {
+          "heading": "Which equipment can supply the service?",
+          "url": "chapter-07.html#which-equipment-can-supply-the-service"
+        },
+        {
+          "heading": "Who can commit the response?",
+          "url": "chapter-07.html#who-can-commit-the-response"
+        },
+        {
+          "heading": "Which computing services can move?",
+          "url": "chapter-07.html#which-computing-services-can-move"
+        },
+        {
+          "heading": "A field dispatch at NetApp’s Java-1 building",
+          "url": "chapter-07.html#a-field-dispatch-at-netapp-s-java-1-building"
+        },
+        {
+          "heading": "What happened when San Diego sent work to Berkeley?",
+          "url": "chapter-07.html#what-happened-when-san-diego-sent-work-to-berkeley"
+        },
+        {
+          "heading": "How to compare carbon and water over the dispatch hours",
+          "url": "chapter-07.html#how-to-compare-carbon-and-water-over-the-dispatch-hours"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-07.html#experiment"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-07.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-7.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-7.1",
+          "description": "The initial dispatch delivers 50 MW until 3.8 hours, then 20 MW. The revised dispatch delivers 50 MW for four hours by combining 21.5 MW of workload relief and 28.5 MW from storage."
+        },
+        {
+          "id": "figure-7.2",
+          "description": "The Mako cluster fell by 8.7 kW and the Thresher cluster rose by 6 kW in the April benchmark transfer. Source: Berkeley Lab, section 5.3."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_23",
+        "references.html#Source_30",
+        "references.html#Source_31",
+        "references.html#Source_32",
+        "references.html#Source_33",
+        "references.html#Source_34",
+        "references.html#Source_46"
+      ],
+      "reproduction_inputs": "assets/research/baseline-7.json"
+    },
+    {
+      "label": "Chapter 8",
+      "title": "Modeling and verifying campus performance",
+      "url": "chapter-08.html",
+      "sections": [
+        {
+          "heading": "One voltage dip at the campus meter",
+          "url": "chapter-08.html#one-voltage-dip-at-the-campus-meter"
+        },
+        {
+          "heading": "Aggregate what behaves alike",
+          "url": "chapter-08.html#aggregate-what-behaves-alike"
+        },
+        {
+          "heading": "Read the PERC1 blocks from input to output",
+          "url": "chapter-08.html#read-the-perc1-blocks-from-input-to-output"
+        },
+        {
+          "heading": "From the UPS response to the meter",
+          "url": "chapter-08.html#from-the-ups-response-to-the-meter"
+        },
+        {
+          "heading": "When PERC2 changes the assessment",
+          "url": "chapter-08.html#when-perc2-changes-the-assessment"
+        },
+        {
+          "heading": "Where electromagnetic transient assessment earns its cost",
+          "url": "chapter-08.html#where-electromagnetic-transient-assessment-earns-its-cost"
+        },
+        {
+          "heading": "Match the starting point and the disturbance",
+          "url": "chapter-08.html#match-the-starting-point-and-the-disturbance"
+        },
+        {
+          "heading": "One dip can fit two settings",
+          "url": "chapter-08.html#two-slopes-heading"
+        },
+        {
+          "heading": "Validate against an independent event",
+          "url": "chapter-08.html#validate-against-an-independent-event"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-08.html#experiment"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-08.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-8.json",
+      "sources": [
+        "https://arxiv.org/html/2611.21144v1",
+        "https://www.pnnl.gov/publications/electromagnetic-transient-modeling-large-data-centers-grid-level-studies-beta-release",
+        "https://www.powerworld.com/files/Power-Electronic-Reconnecting-and-Ceasing-PERC1-Load-Model.pdf#page=21"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-8.1",
+          "description": "A campus meter and transformer feed UPS A, UPS B and cooling. The equivalent groups compatible UPS inputs in an electronic branch and represents other load separately."
+        },
+        {
+          "id": "figure-8.2",
+          "description": "Measurements of voltage and frequency feed active and reactive current commands and limits. Voltage and timers determine the online fraction. An output lag passes the aggregate load current to the solver."
+        },
+        {
+          "id": "figure-8.3",
+          "description": "Four panels align a balanced voltage dip, the fraction of UPS inputs online and campus import. Both illustrative returns reach 88 MW. A fourth panel magnifies the phase voltage at dip onset and names the signals needed to check transfer timing."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_15",
+        "references.html#Source_18",
+        "references.html#Source_19",
+        "references.html#Source_20",
+        "references.html#Source_48",
+        "references.html#Source_5"
+      ],
+      "reproduction_inputs": "assets/research/baseline-8.json"
+    },
+    {
+      "label": "Chapter 9",
+      "title": "Operating the grid with large data centers",
+      "url": "chapter-09.html",
+      "sections": [
+        {
+          "heading": "Which limit applies at the start of the shift?",
+          "url": "chapter-09.html#which-limit-applies-at-the-start-of-the-shift"
+        },
+        {
+          "heading": "What can the desk see in real time?",
+          "url": "chapter-09.html#what-can-the-desk-see-in-real-time"
+        },
+        {
+          "heading": "What changed during the disturbance?",
+          "url": "chapter-09.html#what-changed-during-the-disturbance"
+        },
+        {
+          "heading": "PJM’s operating response",
+          "url": "chapter-09.html#ev-head"
+        },
+        {
+          "heading": "July 22, 2026 · Three clocks in the control room",
+          "url": "chapter-09.html#pjm-2026-response"
+        },
+        {
+          "heading": "When can load return, and when is the next call possible?",
+          "url": "chapter-09.html#when-can-load-return-and-when-is-the-next-call-possible"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-09.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-9.json",
+      "sources": [
+        "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf#page=33",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260910/20260910-item-06---primary-frequency-response-update---presentation.pdf#page=8"
+      ],
+      "event_decisions": [
+        {
+          "question": "The balancing limit has recovered. Should the desk release all sites to recharge together?",
+          "answer": "Check the local margin and agree on a return sequence.",
+          "reason": "Ask for the next MW step, ramp, charger limit and available backup. Recheck voltage and loading after each step. This is an operating recommendation. The event report does not document each site’s charging sequence.",
+          "url": "chapter-09.html#pjm-2026-response"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-9.1",
+          "description": "Parallel operating timeline. Before planned maintenance the site reduces 92 MW to 80 MW and the desk verifies the limit. During a dip local controls act while the desk checks the grid response. Both coordinate pickup within the 80 MW limit and confirm reserve before the next call."
+        },
+        {
+          "id": "figure-9.2",
+          "description": "A 78 MW campus can charge its battery at 2 MW under an 80 MW fallback limit. Charging at 5 MW raises import to 83 MW, three MW above that limit."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_10",
+        "references.html#Source_11",
+        "references.html#Source_12",
+        "references.html#Source_23",
+        "references.html#Source_9"
+      ]
+    },
+    {
+      "label": "Chapter 10",
+      "title": "What a new connection causes the system to build",
+      "url": "chapter-10.html",
+      "sections": [
+        {
+          "heading": "Build a defensible counterfactual",
+          "url": "chapter-10.html#build-a-defensible-counterfactual"
+        },
+        {
+          "heading": "Separate the three cost accounts",
+          "url": "chapter-10.html#separate-the-three-cost-accounts"
+        },
+        {
+          "heading": "The distinction between headroom and a free service",
+          "url": "chapter-10.html#the-distinction-between-headroom-and-a-free-service"
+        },
+        {
+          "heading": "What a power purchase agreement delivers",
+          "url": "chapter-10.html#what-a-power-purchase-agreement-delivers"
+        },
+        {
+          "heading": "What happens when the campus generator trips",
+          "url": "chapter-10.html#what-happens-when-the-campus-generator-trips"
+        },
+        {
+          "heading": "Transmission service for co-located load",
+          "url": "chapter-10.html#transmission-service-for-co-located-load"
+        },
+        {
+          "heading": "A capacity reservation that outlives its opening date",
+          "url": "chapter-10.html#a-capacity-reservation-that-outlives-its-opening-date"
+        },
+        {
+          "heading": "Allocation across customers that share a reinforcement",
+          "url": "chapter-10.html#allocation-across-customers-that-share-a-reinforcement"
+        },
+        {
+          "heading": "How a capital amount becomes an annual cost",
+          "url": "chapter-10.html#how-a-capital-amount-becomes-an-annual-cost"
+        },
+        {
+          "heading": "When two customers cross the investment threshold",
+          "url": "chapter-10.html#when-two-customers-cross-the-investment-threshold"
+        },
+        {
+          "heading": "Record what can still be changed",
+          "url": "chapter-10.html#record-what-can-still-be-changed"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-10.html#experiment"
+        },
+        {
+          "heading": "40 MW connection case",
+          "url": "chapter-10.html#project"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-10.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-10.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-10.1",
+          "description": "Two illustrative planning comparisons. Local peak is 70 MW and the contingency limit is 105 MW. Of a 40 MW campus increment, 35 MW fits and 5 MW exceeds the limit. With other load growing by 10 MW a year, the project moves the need for relief from Year 4 to Year 0. Separately, a portfolio study needs no additional accredited capacity without a campus and 25 MW with it in Year 1."
+        },
+        {
+          "id": "figure-10.2",
+          "description": "Single-line diagram with 70 MW of other customers upstream of the campus meter and a 5 MW generator behind the meter. With generation the meter reads 35 MW and path flow is 105 MW. Following a trip, 40 MW import gives 110 MW path flow. Shedding 5 MW returns both to 35 and 105 MW."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_2",
+        "references.html#Source_23",
+        "references.html#Source_24",
+        "references.html#Source_25",
+        "references.html#Source_58",
+        "references.html#Source_61",
+        "references.html#Source_69",
+        "references.html#Source_74"
+      ],
+      "reproduction_inputs": "assets/research/baseline-10.json"
+    },
+    {
+      "label": "Chapter 11",
+      "title": "Who pays when demand grows or fails to arrive",
+      "url": "chapter-11.html",
+      "sections": [
+        {
+          "heading": "A small model of an existing customer’s bill",
+          "url": "chapter-11.html#a-small-model-of-an-existing-customer-s-bill"
+        },
+        {
+          "heading": "One project, different energy prices",
+          "url": "chapter-11.html#local-prices-heading"
+        },
+        {
+          "heading": "Price effects and construction costs are different mechanisms",
+          "url": "chapter-11.html#price-effects-and-construction-costs-are-different-mechanisms"
+        },
+        {
+          "heading": "Five PJM capacity auctions",
+          "url": "chapter-11.html#ev-head"
+        },
+        {
+          "heading": "What would a buyer actually pay?",
+          "url": "chapter-11.html#pjm-auction-history"
+        },
+        {
+          "heading": "Who pays when onsite generation stops",
+          "url": "chapter-11.html#who-pays-when-onsite-generation-stops"
+        },
+        {
+          "heading": "Growth, delay, cancellation and reuse",
+          "url": "chapter-11.html#growth-delay-cancellation-and-reuse"
+        },
+        {
+          "heading": "AEP Ohio and the cost of a late opening",
+          "url": "chapter-11.html#aep-ohio-and-the-cost-of-a-late-opening"
+        },
+        {
+          "heading": "Stress-test the source of payment",
+          "url": "chapter-11.html#stress-test-the-source-of-payment"
+        },
+        {
+          "heading": "When a revenue floor arrives too late",
+          "url": "chapter-11.html#when-a-revenue-floor-arrives-too-late"
+        },
+        {
+          "heading": "Which affordability indicator belongs on the decision page",
+          "url": "chapter-11.html#which-affordability-indicator-belongs-on-the-decision-page"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-11.html#experiment"
+        },
+        {
+          "heading": "40 MW connection case",
+          "url": "chapter-11.html#project"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-11.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-11.json",
+      "sources": [
+        "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf#page=113",
+        "https://www.e-cigre.org/publications/detail/coll-cal-2026-colloquium-calgary-2026.html",
+        "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf#page=8"
+      ],
+      "event_decisions": [
+        {
+          "question": "A buyer owes 50 MW of UCAP. A fixed contract covers 40 MW on the same basis. How much is exposed to US$325 per MW-day for 365 days?",
+          "answer": "US$1,186,250 for the remaining 10 MW.",
+          "reason": "(50 − 40) × 325 × 365 = US$1,186,250. Add the separate fixed contract cost to estimate total capacity expense. These illustrative quantities are unrelated to the 40 MW campus exercise.",
+          "url": "chapter-11.html#pjm-auction-history"
+        }
+      ],
+      "figures": [
+        {
+          "id": "figure-11.1",
+          "description": "With an 80-million-dollar annual campus contribution, annual costs of 60, 80 and 100 million dollars change the rate for existing customers by minus two, zero and plus two dollars per MWh."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_24",
+        "references.html#Source_25",
+        "references.html#Source_26",
+        "references.html#Source_27",
+        "references.html#Source_28",
+        "references.html#Source_70"
+      ],
+      "reproduction_inputs": "assets/research/baseline-11.json"
+    },
+    {
+      "label": "Chapter 12",
+      "title": "Cost recovery and investment deferral",
+      "url": "chapter-12.html",
+      "sections": [
+        {
+          "heading": "Match contract payments to utility commitments",
+          "url": "chapter-12.html#match-contract-payments-to-utility-commitments"
+        },
+        {
+          "heading": "How the Ohio billing floor changes after ramp-up",
+          "url": "chapter-12.html#how-the-ohio-billing-floor-changes-after-ramp-up"
+        },
+        {
+          "heading": "Measure stranded exposure at cancellation",
+          "url": "chapter-12.html#measure-stranded-exposure-at-cancellation"
+        },
+        {
+          "heading": "Who benefits from the upgrade?",
+          "url": "chapter-12.html#shared-benefit-heading"
+        },
+        {
+          "heading": "Contract milestones can avoid costs before they arise",
+          "url": "chapter-12.html#contract-milestones-can-avoid-costs-before-they-arise"
+        },
+        {
+          "heading": "Ontario policy and cost recovery",
+          "url": "chapter-12.html#ontario-policy-and-cost-recovery"
+        },
+        {
+          "heading": "An earlier connection in Hillsboro",
+          "url": "chapter-12.html#an-earlier-connection-in-hillsboro"
+        },
+        {
+          "heading": "When flexibility changes the investment date",
+          "url": "chapter-12.html#when-flexibility-changes-the-investment-date"
+        },
+        {
+          "heading": "Which payments can the utility postpone?",
+          "url": "chapter-12.html#which-payments-can-the-utility-postpone"
+        },
+        {
+          "heading": "What relief can the utility buy?",
+          "url": "chapter-12.html#what-relief-can-the-utility-buy"
+        },
+        {
+          "heading": "Net value after paying for flexible service",
+          "url": "chapter-12.html#net-value-after-paying-for-flexible-service"
+        },
+        {
+          "heading": "A decision can reverse with one procurement date",
+          "url": "chapter-12.html#a-decision-can-reverse-with-one-procurement-date"
+        },
+        {
+          "heading": "If the flexibility provider misses a call",
+          "url": "chapter-12.html#if-the-flexibility-provider-misses-a-call"
+        },
+        {
+          "heading": "Decide who holds the option",
+          "url": "chapter-12.html#decide-who-holds-the-option"
+        },
+        {
+          "heading": "Interactive experiment",
+          "url": "chapter-12.html#experiment"
+        },
+        {
+          "heading": "40 MW connection case",
+          "url": "chapter-12.html#project"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-12.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-12.json",
+      "sources": [
+        "https://secure.in.gov/iurc/files/ord_46322_061726.pdf#page=38",
+        "https://www.in.gov/iurc/files/ord_46442_111826.pdf#page=10"
+      ],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-12.1",
+          "description": "Brownsville feeders faced a forecast 69 MW overload. A portfolio of 52 MW of resources and 17 MW of grid measures addressed peak hours. Plans shifted the new substation’s need from summer 2017 to 2019 and then 2026 or later with further grid work. Con Edison funded the program and recovered costs from electric customers. Local customers gained peak relief. Net bill savings require a comparable investment and service cost."
+        },
+        {
+          "id": "figure-12.2",
+          "description": "Net advantage of deferral falls from positive 1.38 million dollars at zero deposit to negative 2.78 million at a deposit of 20 million dollars."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_2",
+        "references.html#Source_23",
+        "references.html#Source_25",
+        "references.html#Source_27",
+        "references.html#Source_28",
+        "references.html#Source_29",
+        "references.html#Source_37",
+        "references.html#Source_38",
+        "references.html#Source_40",
+        "references.html#Source_41",
+        "references.html#Source_42",
+        "references.html#Source_43",
+        "references.html#Source_44",
+        "references.html#Source_45",
+        "references.html#Source_75"
+      ],
+      "reproduction_inputs": "assets/research/baseline-12.json"
+    },
+    {
+      "label": "Chapter 13",
+      "title": "Connection decisions and open research questions",
+      "url": "chapter-13.html",
+      "sections": [
+        {
+          "heading": "Which service can the utility offer?",
+          "url": "chapter-13.html#which-service-can-the-utility-offer"
+        },
+        {
+          "heading": "Applying the decision to a campus request",
+          "url": "chapter-13.html#applying-the-decision-to-a-campus-request"
+        },
+        {
+          "heading": "Operating handover before release",
+          "url": "chapter-13.html#operating-handover-before-release"
+        },
+        {
+          "heading": "What finance and regulation receive",
+          "url": "chapter-13.html#what-finance-and-regulation-receive"
+        },
+        {
+          "heading": "When to reopen the decision",
+          "url": "chapter-13.html#when-to-reopen-the-decision"
+        },
+        {
+          "heading": "What does the field evidence authorize?",
+          "url": "chapter-13.html#what-does-the-field-evidence-authorize"
+        },
+        {
+          "heading": "Open questions with a measurable answer",
+          "url": "chapter-13.html#open-questions-with-a-measurable-answer"
+        },
+        {
+          "heading": "40 MW connection case",
+          "url": "chapter-13.html#project"
+        },
+        {
+          "heading": "Optional challenge",
+          "url": "chapter-13.html#challenge"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-chapter-13.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [
+        {
+          "id": "figure-13.1",
+          "description": "Apply reliability and affordability tests to each offer. If the full request passes for firm service, approve it. Otherwise offer a smaller firm phase if it passes. Test the remaining MW, or the whole request if no firm block qualifies, for permitted conditional service with verified controls and fallback. Hold unsupported MW until the network or supply upgrade is ready, evidence is accepted or cost terms are resolved."
+        }
+      ],
+      "source_anchors": [
+        "references.html#Source_2",
+        "references.html#Source_23",
+        "references.html#Source_25",
+        "references.html#Source_30",
+        "references.html#Source_9"
+      ]
+    },
+    {
+      "label": "Preface",
+      "title": "Reading a connection request",
+      "url": "preface.html",
+      "sections": [],
+      "csl": "assets/citations/book-1-11-preface.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": []
+    },
+    {
+      "label": "References",
+      "title": "References and topic finder",
+      "url": "references.html",
+      "sections": [
+        {
+          "heading": "Find a topic",
+          "url": "references.html#find-a-topic"
+        }
+      ],
+      "csl": "assets/citations/book-1-11-references.json",
+      "sources": [
+        "https://arxiv.org/abs/2106.11750",
+        "https://arxiv.org/abs/2508.14318v2",
+        "https://arxiv.org/abs/2605.17190",
+        "https://arxiv.org/abs/2609.33553",
+        "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf",
+        "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B405F849E-0000-C449-97A0-2EC5B2475A0F%7D",
+        "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B809F1F9C-0000-C535-9ED3-8FC0D97EE293%7D",
+        "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B83594C1C-51E2-4A1A-9DBB-5F15BCA613A2%7D",
+        "https://doi.org/10.1049/gtd2.70369",
+        "https://doi.org/10.1145/3710848.3710891",
+        "https://emp.lbl.gov/publications/electricity-rate-designs-large-0",
+        "https://ero.ontario.ca/notice/026-0853",
+        "https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf",
+        "https://eur-lex.europa.eu/eli/reg/2016/1388/oj",
+        "https://eur-lex.europa.eu/eli/reg/2019/943/2024-07-16/eng",
+        "https://ieso.ca/Sector-Participants/Connection-Process/Overview",
+        "https://journal.uptimeinstitute.com/survey-findings-link-higher-redundancy-to-lower-outage-risk/",
+        "https://mshams8.github.io/publications/cigre-2026-large-loads.html",
+        "https://prod.nerc.com/initiatives/large-loads-action-plan",
+        "https://scholars.duke.edu/publication/1665550",
+        "https://secure.in.gov/iurc/files/ord_46322_061726.pdf",
+        "https://sera.gov.sa/-/media/4a51a8ff4b5a45609033cfb7fea9d644.ashx",
+        "https://ssrn.com/abstract=7598920",
+        "https://standards.ieee.org/ieee/1159/6124/",
+        "https://standards.ieee.org/ieee/1453/10459/",
+        "https://standards.ieee.org/ieee/519/10677/",
+        "https://uptimeinstitute.com/tiers",
+        "https://www.aepohio.com/company/about/rates/data-center-tariff/",
+        "https://www.aepohio.com/company/news/view?releaseID=10326",
+        "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf",
+        "https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/dual-purpose-ups-technology.html",
+        "https://www.eirgrid.ie/industry/becoming-customer/demand-connections",
+        "https://www.eirgrid.ie/industry/customer-information/connection-charges-and-security",
+        "https://www.ema.gov.sg/regulations-licences/regulatory-publications?id=code-of-practice",
+        "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf",
+        "https://www.epa.gov/green-power-markets/green-power-pricing",
+        "https://www.ercot.com/files/docs/2026/10/27/October-29-2026-Planning-Guide.pdf",
+        "https://www.ercot.com/mktrules/guides/noperating/library",
+        "https://www.esig.energy/report-quantifies-how-large-loads-affect-electricity-rates-for-existing-customers/",
+        "https://www.esig.energy/reports-briefs/large-load-interconnection-performance-requirements/",
+        "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
+        "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
+        "https://www.esig.energy/wp-content/uploads/2026/07/ESIG-Large-Loads-Behaviors-Capabilities-Limitations-report-2026.pdf",
+        "https://www.esig.energy/wp-content/uploads/2026/08/ESIG-Large-Loads-Transmission-Planning-report-2026a.pdf",
+        "https://www.ferc.gov/sites/default/files/2026-06/EL25-49-002_0.pdf",
+        "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review24/2024-amr-08-systems-development-integration.pdf",
+        "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+        "https://www.ieso.ca/-/media/Files/IESO/Document-Library/engage/large-computational-loads/Large-computational-loads-proposal.pdf",
+        "https://www.ieso.ca/Sector-Participants/Planning-and-Forecasting/Annual-Planning-Outlook/2026-APO-Summary",
+        "https://www.lipower.org/wp-content/uploads/2026/01/LIPA-Tariff-January-2026.pdf",
+        "https://www.macquarie.com/assets/macq/mam/sustainability/fy26-sustainability-and-stewardship-in-action.pdf",
+        "https://www.misoenergy.org/engage/stakeholder-feedback/2026/llwg-flexible-large-load-interconnections-and-transmission-service-flits-proposal-llwg-2026-5-20260812/",
+        "https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf",
+        "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf",
+        "https://www.nerc.com/globalassets/our-work/webinars/large-loads-technical-conference-presenations-public.pdf",
+        "https://www.nerc.com/globalassets/who-we-are/legal--regulatory/filings--orders/nerc-filings-to-ferc/2026/petition-for-approval-of-foundational-large-load-standards_signed.pdf",
+        "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf",
+        "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/whitepaper-characteristics-and-risks-of-emerging-large-loads.pdf",
+        "https://www.nrel.gov/docs/fy21osti/79712.pdf",
+        "https://www.oeb.ca/regulatory-rules-and-documents/rules-codes-and-requirements/transmission-system-code-tsc",
+        "https://www.ontario.ca/laws/statute/s25022",
+        "https://www.oregon.gov/energy/get-involved/Documents/06-John-McFarland-PGE-DCAC-05-29-2026.pdf",
+        "https://www.osti.gov/servlets/purl/1174175",
+        "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf",
+        "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261116-er27-531-000.pdf",
+        "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf",
+        "https://www.pjm.com/library/manuals/manual-updates",
+        "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/8328/20240906-er24-2990-000.pdf",
+        "https://www.pnnl.gov/publications/measurement-adequacy-monitoring-data-center-oscillations",
+        "https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20PERC2.htm",
+        "https://www.powerworld.com/files/Power-Electronic-Reconnecting-and-Ceasing-PERC1-Load-Model.pdf",
+        "https://www.se.com.sa/-/media/sec/About-Us/National-Grid-SA/Saudi-Arabian-Grid-Code-Guide/English/SAGC-Grid-Code-May-2026.ashx",
+        "https://www.se.com/sg/en/download/document/SPD_SADE-5TNM3Y_EN/",
+        "https://www.sos.state.tx.us/texreg/pdf/backview/1002/1002is.pdf",
+        "https://www.spgroup.com.sg/dam/jcr%3A66289889-80d2-4559-a479-a804d5323f19/How%2520to%2520Apply%2520for%2520Electricity%2520Connection.pdf",
+        "https://www.wbdg.org/FFC/ARMYCOE/COETM/tm_5_689.pdf"
+      ],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": []
+    }
+  ],
+  "files": [
+    "assets/research/auction-prices.csv",
+    "assets/research/auction-prices.json",
+    "assets/research/connection-40mw.csv",
+    "assets/research/connection-40mw.json",
+    "assets/research/connection-40mw.py",
+    "assets/research/model-selection.csv",
+    "assets/research/model-selection.json",
+    "assets/research/observations.csv",
+    "assets/research/observations.json",
+    "assets/research/readme.txt"
+  ],
+  "zenodo_record": "24952483"
+}

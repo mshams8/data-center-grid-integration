@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the course edition you used."
+title: "Data Center Grid Integration"
+authors:
+  - &author
+    family-names: Shamseldein
+    given-names: Mohamed
+    orcid: "https://orcid.org/0000-0001-9062-2329"
+version: "1.9"
+preferred-citation:
+  type: generic
+  title: "Data Center Grid Integration"
+  authors:
+    - *author
+  year: 2026
+  edition: "Self-paced course 1.9"

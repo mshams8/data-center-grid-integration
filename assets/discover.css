@@ -1,0 +1,26 @@
+.ref-kit{--ocean:#0c615b;--text:#14394c;margin:2.3rem auto;padding:1.5rem 0 1.1rem;border-top:3px solid var(--ocean);color:var(--text);line-height:1.52;max-width:100%;font-family:system-ui,sans-serif}
+.ref-kit :is(h2,h3){font-family:inherit;letter-spacing:-.025em;color:var(--text);margin:0 0 .6rem;padding:0}
+.ref-kit h2{font-size:clamp(1.55rem,3vw,2.1rem)}
+.ref-kit h3{font-size:1.19rem;margin-top:1.4rem}
+.ref-kit p{font-size:.99rem;max-width:80ch;line-height:1.58;margin:.5rem 0 .9rem}
+.ref-kit .rq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.ref-kit .rq>section{box-sizing:border-box;padding:1.15rem;background:#f1f6f3;border-top:2px solid #97c3bb;min-width:0;margin:0}
+.ref-kit .rq h3{margin-top:0}
+.ref-kit a,.kit-open,.sec-tools a,.sec-copy,.lab-baseline a{color:#075d58;text-decoration:underline;text-underline-offset:3px}
+.ref-kit .srcs{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.4rem;font-size:.92rem;font-weight:650}
+.ref-kit .srcs a{padding:.23rem 0}
+.ref-kit details,.lab-baseline{margin:1.2rem 0;padding:1rem 1.15rem;border:1px solid #99bbb7;background:#fff;color:#163446;border-radius:6px;font:1rem/1.6 system-ui,sans-serif}
+.ref-kit summary,.lab-baseline summary{color:#164b53;font-weight:700;cursor:pointer}
+.ref-kit details>p{max-width:88ch}
+.ref-kit .event-route{padding-left:1.2rem;columns:2;column-gap:2rem}
+.ref-kit li{margin-top:0;margin-bottom:.5em;break-inside:avoid}
+.ref-kit :is(h3,details),.ev-panel h3[id],.ref-kit{scroll-margin-top:108px}
+.sec-tools{display:flex;gap:.55rem;align-items:center;margin:-.35rem 0 .6rem;font:500 .83rem/1.3 system-ui,sans-serif;max-width:100%}
+.sec-tools input{min-width:0;width:100%}
+.sec-tools a,.sec-tools button.sec-copy{display:inline-block;font:inherit;color:#27625f;padding:.24rem .15rem;background:transparent;border:0;cursor:pointer;border-radius:0}
+.sec-tools button.sec-copy:hover{background:#dcf1eb}
+.kit-open{display:inline-block;font:650 .98rem/1.4 system-ui,sans-serif;padding:.45rem 0}
+.lab-baseline dl{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,1fr);gap:.25rem .65rem;margin:.8rem 0;overflow-wrap:anywhere;font-size:.95rem}
+.lab-baseline dd{font-weight:650;margin:0}
+@media(max-width:660px){.ref-kit .event-route{columns:1}.ref-kit .rq{grid-template-columns:1fr}.ref-kit .srcs{gap:.6rem}.ref-kit .rq>section{padding:.85rem}}
+@media print{.sec-tools,.kit-open{display:none}}

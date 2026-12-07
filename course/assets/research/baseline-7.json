@@ -1,0 +1,75 @@
+{
+  "title": "Deliver a four-hour flexibility call",
+  "scope": "Illustrative default settings.",
+  "method": "The 100 MW campus offers 50 MW for four hours. The battery starts at its usable upper bound. It can withdraw 80% of nameplate with a 30 MW AC discharge limit. Charging and discharging are each 95% efficient. After the call, charging and any returning work share the spare import above 100 MW. Local work needs the same energy it would have used during the call. Assume the full spare capacity can be used continuously, with no other bottlenecks. The result is a minimum recovery time. Check job deadlines, tenant permission and the other site’s grid impact before relying on it.",
+  "controls": [
+    {
+      "key": "nameplate_MWh",
+      "label": "Battery nameplate",
+      "unit": "MWh",
+      "default": 150,
+      "low": 50,
+      "high": 250,
+      "step": 5
+    },
+    {
+      "key": "workload_MW",
+      "label": "Authorized workload relief",
+      "unit": "MW",
+      "default": 20,
+      "low": 0,
+      "high": 50,
+      "step": 0.5
+    },
+    {
+      "key": "charge_MW",
+      "label": "Spare grid import",
+      "unit": "MW",
+      "default": 10,
+      "low": 5,
+      "high": 40,
+      "step": 1
+    },
+    {
+      "key": "gap_h",
+      "label": "End of call to next start",
+      "unit": "h",
+      "default": 20,
+      "low": 1,
+      "high": 24,
+      "step": 1
+    },
+    {
+      "key": "catch_up",
+      "label": "Deferred work",
+      "default": 1,
+      "options": [
+        "Handled elsewhere",
+        "Returns to this site"
+      ]
+    }
+  ],
+  "inputs": {
+    "nameplate_MWh": 150,
+    "workload_MW": 20,
+    "charge_MW": 10,
+    "gap_h": 20,
+    "catch_up": 1
+  },
+  "results": {
+    "AC_budget_MWh": 114.0,
+    "delivered_MWh": 194.0,
+    "minimum_MW": 20,
+    "battery_MW": 30,
+    "run_h": 3.8,
+    "shortfall_MWh": 6.0,
+    "refill_h": 12.631578947368421,
+    "grid_recharge_MWh": 126.31578947368422,
+    "catch_up_MWh": 80,
+    "recovery_h": 20.63157894736842,
+    "recovery_gap_MWh": 6.3157894736842195,
+    "minimum_spare_MW": 10.31578947368421,
+    "recovery_import_MW": 110
+  },
+  "source_file": "07-dispatch.py"
+}

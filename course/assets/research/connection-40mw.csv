@@ -1,0 +1,5 @@
+﻿year,path_limit_MW,other_demand_MW,requested_MW,firm_generator_credit_MW,guaranteed_reduction_MW,headroom_MW,required_relief_MW,uncovered_MW,evidence,section
+0,105,70,40,0,25,35,5,0,Teaching assumptions. A 1 MW increase in import raises path flow by 1 MW. Upgrade due at start of Year 4.,capacity-and-investment.html#project
+1,105,80,40,0,25,25,15,0,Teaching assumptions. A 1 MW increase in import raises path flow by 1 MW. Upgrade due at start of Year 4.,capacity-and-investment.html#project
+2,105,90,40,0,25,15,25,0,Teaching assumptions. A 1 MW increase in import raises path flow by 1 MW. Upgrade due at start of Year 4.,capacity-and-investment.html#project
+3,105,100,40,0,25,5,35,10,Teaching assumptions. A 1 MW increase in import raises path flow by 1 MW. Upgrade due at start of Year 4.,capacity-and-investment.html#project

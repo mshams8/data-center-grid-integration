@@ -1,0 +1,61 @@
+/* The interactive panels use the book's existing palette and type scale. */
+.reader-page { max-width: 760px; }
+.reader-page h2 { margin-top: 1.5em; }
+.reader-page form { border-block: 1px solid var(--rule); padding: 1.2rem 0; margin: 1.4rem 0; }
+.reader-page label { display: block; font-weight: 650; margin: .8rem 0 .25rem; }
+.reader-page label span { font-weight: 400; }
+.context-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.context-fields label { min-width: 0; margin-top: 0; }
+.reader-page select, .reader-page textarea { display: block; font: inherit; border: 1px solid #81928a; background: #fff; color: var(--ink); border-radius: 3px; width: 100%; padding: 8px; }
+.reader-page select { margin-top: .25rem; }
+.reader-page textarea { resize: vertical; }
+.reader-page :is(textarea, select):focus-visible, .dip-panel input:focus-visible { outline: 3px solid #b96116; outline-offset: 2px; }
+.reader-actions, .dip-states { display: flex; flex-wrap: wrap; gap: .5rem; }
+.corrections-log { padding-left: 1.25rem; }
+.corrections-log li { border-top: 1px solid var(--rule); padding: 12px 0; }
+.corrections-log p { margin: .25rem 0; }
+.feedback-link { margin-inline-start: 1.1rem; }
+.chapter-feedback { margin: 1.25rem 0 0; }
+.dip-panel { margin: 1.5rem 0; padding: clamp(12px, 2.3vw, 27px); border: 1px solid #b6cabe; border-top: 3px solid var(--green); background: white; font: 1rem/1.5 var(--sans); }
+.dip-panel h2 { font: 550 clamp(1.55rem, 2.8vw, 2.15rem)/1.12 var(--serif); margin: 0 0 8px; }
+.prose .dip-panel p { margin: 8px 0 15px; }
+.dip-states button, .dip-playback button, .reader-page .secondary { font: 600 .93rem var(--sans); color: var(--green); background: #fff; border: 1px solid #799489; border-radius: 4px; padding: 8px 13px; cursor: pointer; }
+.dip-states button[aria-pressed="true"] { background: var(--green); color: #fff; }
+.dip-meters { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin: 16px 0 5px; }
+.dip-meters div { border-top: 1px solid var(--rule); padding-top: 5px; }
+.dip-meters span, .dip-meters strong { display: block; }
+.dip-meters span { font-size: .87rem; color: var(--dim); }
+.dip-meters strong { font-size: clamp(1.1rem, 2.1vw, 1.6rem); font-variant-numeric: tabular-nums; }
+.power-diagram { width: 100%; height: auto; display: block; margin: 8px 0; }
+.equipment-label { font: 650 21px var(--sans); fill: var(--ink); }
+.flow-label { font: 650 19px var(--sans); fill: var(--green); }
+#battery-output { fill: #92430f; }
+.diagram-note { font: 15px var(--sans); fill: var(--dim); }
+.dip-playback { background: var(--mint); padding: 12px; margin-bottom: 12px; }
+.dip-playback label { display: flex; justify-content: space-between; align-items: baseline; }
+.dip-playback input { display: block; width: 100%; margin: 10px 0; accent-color: var(--green); }
+.dip-playback output { font-weight: 700; }
+.dip-assumptions { color: var(--dim); font-size: .88rem; }
+p#feedback-status:empty { display: none; }
+footer .wrap { flex-wrap: wrap; }
+@media (max-width:620px) {
+  .context-fields { grid-template-columns: 1fr; }
+  .feedback-link { display: block; margin-left: 0; }
+  .dip-states { gap: 4px; }
+  .dip-states button { padding: 8px 10px; }
+  .equipment-label { font-size: 24px; }
+  .flow-label { font-size: 21px; }
+  .diagram-note { font-size: 18px; }
+}
+@media print { .dip-panel, .chapter-feedback { display: none; } }
+
+.handover-steps { padding: .7rem 1rem; margin: 1rem 0; border-left: 3px solid #20645b; background: #eef4ef; font: 1rem/1.55 var(--sans); }
+.handover-steps summary { cursor:pointer; color:#154e46; font-weight:650; }
+.handover-steps dt { margin-top:.65rem; font-weight:700; }
+.handover-steps dd { margin:0; }
+@media(max-width:620px) {
+  .table-scroll[aria-label^="Table C.1"] table { min-width:0; width:100%; table-layout:fixed; }
+  .table-scroll[aria-label^="Table C.1"] :is(th,td):first-child { width:33%; }
+  .table-scroll[aria-label^="Table C.1"] td { overflow-wrap:anywhere; }
+}
+@media print { .handover-steps { display:none; } }

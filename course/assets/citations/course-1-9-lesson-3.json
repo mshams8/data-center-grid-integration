@@ -1,0 +1,28 @@
+[
+  {
+    "id": "course-1-9-lesson-3",
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Distinguish IT ride-through from grid load retention",
+    "edition": "Self-paced course 1.9",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          6
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "3",
+    "note": "Lesson 3"
+  }
+]

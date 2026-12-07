@@ -1,0 +1,32 @@
+# Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
+
+> Mohamed Shamseldein · Book 1.11 · edition archive · Zenodo record 24952483
+
+Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.
+
+## Reading sequence
+
+- [Appendix A · Worked quantities and assumptions](appendix-a.html)
+- [Appendix B · Commissioning and change record](appendix-b.html)
+- [Appendix C · Terms and units](appendix-c.html)
+- [Appendix D · Connection rules and cost recovery by jurisdiction](appendix-d.html)
+- [Chapter 1 · Data centers, workloads and demand growth](chapter-01.html)
+- [Chapter 2 · Inside the campus](chapter-02.html)
+- [Chapter 3 · When the servers stay online but grid demand falls](chapter-03.html)
+- [Chapter 4 · Ramps, oscillations and generator exposure](chapter-04.html)
+- [Chapter 5 · Connection requirements and assessment](chapter-05.html)
+- [Chapter 6 · Selecting mitigation for the limiting risk](chapter-06.html)
+- [Chapter 7 · Flexibility, grid services and recovery](chapter-07.html)
+- [Chapter 8 · Modeling and verifying campus performance](chapter-08.html)
+- [Chapter 9 · Operating the grid with large data centers](chapter-09.html)
+- [Chapter 10 · What a new connection causes the system to build](chapter-10.html)
+- [Chapter 11 · Who pays when demand grows or fails to arrive](chapter-11.html)
+- [Chapter 12 · Cost recovery and investment deferral](chapter-12.html)
+- [Chapter 13 · Connection decisions and open research questions](chapter-13.html)
+- [Preface · Reading a connection request](preface.html)
+- [References · References and topic finder](references.html)
+
+## Research resources
+
+- [Source-linked records and guides](index.html#research)
+- [Chapter and case index](agent-index.json)

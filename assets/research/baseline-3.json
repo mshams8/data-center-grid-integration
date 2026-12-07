@@ -1,0 +1,69 @@
+{
+  "title": "Test a voltage dip and the return ramp",
+  "scope": "Illustrative default settings.",
+  "method": "The 80 MVA UPS feeds 80 MW of IT. At unity power factor the rectifier takes the lowest of the requested current, its ceiling and the current needed for 80 MW. Cooling adds 20 MW. The battery covers the balance without losses. Its energy is the area of the dip rectangle plus the ramp triangle. Later charging is excluded.",
+  "controls": [
+    {
+      "key": "voltage_pu",
+      "label": "Voltage during dip",
+      "unit": "pu",
+      "default": 0.5,
+      "low": 0.1,
+      "high": 1,
+      "step": 0.05
+    },
+    {
+      "key": "duration_ms",
+      "label": "Dip duration",
+      "unit": "ms",
+      "default": 150,
+      "low": 50,
+      "high": 500,
+      "step": 25
+    },
+    {
+      "key": "command_pu",
+      "label": "Active current request",
+      "unit": "pu",
+      "default": 1,
+      "low": 0,
+      "high": 2,
+      "step": 0.05
+    },
+    {
+      "key": "limit_pu",
+      "label": "Current ceiling",
+      "unit": "pu",
+      "default": 1.2,
+      "low": 1,
+      "high": 2,
+      "step": 0.05
+    },
+    {
+      "key": "ramp_MW_s",
+      "label": "Input recovery",
+      "unit": "MW/s",
+      "default": 10,
+      "low": 5,
+      "high": 40,
+      "step": 5
+    }
+  ],
+  "inputs": {
+    "voltage_pu": 0.5,
+    "duration_ms": 150,
+    "command_pu": 1,
+    "limit_pu": 1.2,
+    "ramp_MW_s": 10
+  },
+  "results": {
+    "grid_MW": 60.0,
+    "UPS_input_MW": 40.0,
+    "battery_MW": 40.0,
+    "ceiling_MW": 48.0,
+    "recovery_s": 4.0,
+    "ramp_kWh": 22.22222222222222,
+    "total_kWh": 23.88888888888889
+  },
+  "source_file": "03-dip.py"
+}

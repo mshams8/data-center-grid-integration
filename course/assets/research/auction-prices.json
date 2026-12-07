@@ -1,0 +1,42 @@
+[
+  {
+    "delivery_year": "2024/25",
+    "price_USD_per_MW_day_UCAP": 28.92,
+    "scope": "PJM RTO",
+    "source": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf",
+    "locator": "p. 8",
+    "qualification": "Auction clearing price. Actual customer obligations depend on quantity and contracts."
+  },
+  {
+    "delivery_year": "2025/26",
+    "price_USD_per_MW_day_UCAP": 269.92,
+    "scope": "PJM RTO",
+    "source": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf",
+    "locator": "p. 8",
+    "qualification": "Auction clearing price. Actual customer obligations depend on quantity and contracts."
+  },
+  {
+    "delivery_year": "2026/27",
+    "price_USD_per_MW_day_UCAP": 329.17,
+    "scope": "PJM RTO",
+    "source": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf",
+    "locator": "p. 8",
+    "qualification": "Auction clearing price. Actual customer obligations depend on quantity and contracts."
+  },
+  {
+    "delivery_year": "2027/28",
+    "price_USD_per_MW_day_UCAP": 333.44,
+    "scope": "PJM RTO",
+    "source": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf",
+    "locator": "p. 8",
+    "qualification": "Auction clearing price. Actual customer obligations depend on quantity and contracts."
+  },
+  {
+    "delivery_year": "2028/29",
+    "price_USD_per_MW_day_UCAP": 325.0,
+    "scope": "PJM RTO",
+    "source": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf",
+    "locator": "p. 8",
+    "qualification": "Auction clearing price. Actual customer obligations depend on quantity and contracts."
+  }
+]

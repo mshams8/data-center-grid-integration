@@ -1,0 +1,37 @@
+{
+  "title": "Calculate the demand charge",
+  "scope": "Illustrative default settings.",
+  "method": "AEP Ohio Schedule DCT, November 2026, sheets 223-1 to 223-4. This energized new-load site has a 40 MW final contract. Year 1 ramp capacity starts at 50% of that contract. Assume primary service and the highest 30-minute peak during a ramp month. A zero reading here is an idle month after energization. Failure to energize is a separate tariff provision. The 85% floor applies to the agreed ramp capacity. A peak above that commitment calls for a separate contract check. This isolates the US$8.08 per kW monthly distribution demand component. Customer charges, riders, excess reactive demand, contract remedies and the post-ramp calculation are excluded.",
+  "controls": [
+    {
+      "key": "commitment_MW",
+      "label": "Year 1 ramp capacity",
+      "unit": "MW",
+      "default": 20,
+      "low": 20,
+      "high": 39,
+      "step": 1
+    },
+    {
+      "key": "peak_MW",
+      "label": "Monthly metered peak",
+      "unit": "MW",
+      "default": 10,
+      "low": 0,
+      "high": 39.5,
+      "step": 0.5
+    }
+  ],
+  "inputs": {
+    "commitment_MW": 20,
+    "peak_MW": 10
+  },
+  "results": {
+    "floor_MW": 17.0,
+    "billing_MW": 17.0,
+    "measured_cost_USD": 80800.0,
+    "monthly_USD": 137360.0,
+    "extra_USD": 56560.0
+  },
+  "source_file": "11-billing.py"
+}

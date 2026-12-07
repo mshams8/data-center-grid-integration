@@ -1,0 +1,34 @@
+[
+  {
+    "model": "CMLD",
+    "question": "Which loads remain on the grid?",
+    "representation": "Composite load branches and equivalent feeder.",
+    "validation": "Check branch MW, MVAr, cooling feeds and voltage against the meter.",
+    "limit": "A composite allocation alone cannot establish UPS thresholds.",
+    "section": "models-and-validation.html"
+  },
+  {
+    "model": "PERC1",
+    "question": "How much electronic demand ceases and returns?",
+    "representation": "Aggregate cessation, delays and ramp.",
+    "validation": "Use synchronized UPS input, voltage, current, fraction lost and recovery records.",
+    "limit": "Do not infer subcycle switching from the aggregate.",
+    "section": "models-and-validation.html"
+  },
+  {
+    "model": "PERC2",
+    "question": "Does severity change the recovery regime?",
+    "representation": "Additional voltage and time zones and total current limiting.",
+    "validation": "Test on both sides of each relevant threshold and verify current saturation.",
+    "limit": "Use only if distinct regimes are supported by evidence.",
+    "section": "models-and-validation.html"
+  },
+  {
+    "model": "EMT",
+    "question": "Do phase-specific or fast controls govern the outcome?",
+    "representation": "Electromagnetic transients with the required converter and protection detail.",
+    "validation": "Compare synchronized voltage and current waveforms, trip logic and controller states.",
+    "limit": "For shaft exposure, couple a validated machine and shaft model. Model detail alone cannot guarantee validity.",
+    "section": "models-and-validation.html"
+  }
+]

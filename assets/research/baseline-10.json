@@ -1,0 +1,69 @@
+{
+  "title": "Test the loss of onsite generation",
+  "scope": "Illustrative default settings.",
+  "method": "A single path has the stated active transfer limit at the studied topology, voltage and reactive demand. Imports change loading one for one. The generator offsets campus load before the trip, with no export. Dependable relief acts only after a generator trips. With no generation online, both states are identical. This screen assumes timely relief and leaves transient response, other contingencies and supply adequacy for the connection study.",
+  "controls": [
+    {
+      "key": "limit_MW",
+      "label": "Studied path limit",
+      "unit": "MW",
+      "default": 105,
+      "low": 80,
+      "high": 140,
+      "step": 5
+    },
+    {
+      "key": "other_MW",
+      "label": "Other customers",
+      "unit": "MW",
+      "default": 70,
+      "low": 40,
+      "high": 110,
+      "step": 5
+    },
+    {
+      "key": "campus_MW",
+      "label": "Campus demand",
+      "unit": "MW",
+      "default": 40,
+      "low": 10,
+      "high": 70,
+      "step": 5
+    },
+    {
+      "key": "onsite_MW",
+      "label": "Onsite supply before trip",
+      "unit": "MW",
+      "default": 5,
+      "low": 0,
+      "high": 30,
+      "step": 5
+    },
+    {
+      "key": "secure_MW",
+      "label": "Firm relief after trip",
+      "unit": "MW",
+      "default": 0,
+      "low": 0,
+      "high": 30,
+      "step": 5
+    }
+  ],
+  "inputs": {
+    "limit_MW": 105,
+    "other_MW": 70,
+    "campus_MW": 40,
+    "onsite_MW": 5,
+    "secure_MW": 0
+  },
+  "results": {
+    "headroom_MW": 35,
+    "normal_import_MW": 35,
+    "post_trip_import_MW": 40,
+    "before_total_MW": 105.0,
+    "after_total_MW": 110.0,
+    "shortfall_MW": 5.0,
+    "base_shortfall_MW": 0
+  },
+  "source_file": "10-headroom.py"
+}
