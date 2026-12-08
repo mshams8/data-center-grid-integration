@@ -1,6 +1,6 @@
 # Data Center Grid Integration
 
-> Mohamed Shamseldein · Course 1.9 · https://mshams8.github.io/data-center-grid-integration/course/
+> Mohamed Shamseldein · Course 2.0 · https://mshams8.github.io/data-center-grid-integration/course/
 
 Published December 7, 2026. Cite this course separately from the book.
 
@@ -30,3 +30,5 @@ Assess a new connection at https://mshams8.github.io/data-center-grid-integratio
 
 - [Source-linked records and guides](index.html#research)
 - [Chapter and case index](agent-index.json)
+
+Interactive Engineering Edition · Nine animated Python experiments. The 40 MW case ends with a local assessment report in Lesson 13 at https://mshams8.github.io/data-center-grid-integration/course/connection-decision.html#project

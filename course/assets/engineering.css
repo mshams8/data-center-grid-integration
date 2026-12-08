@@ -1,0 +1,113 @@
+/* Interactive engineering edition • retain the course typography and paper palette. */
+#experiment.lab{overflow:clip}
+.lab .eng-station,.eng-modal,.reliability-file{font:1rem/1.48 var(--sans);min-width:0;overflow-wrap:anywhere}
+.lab .eng-station{margin:1.25rem 0 1rem;isolation:isolate}
+.eng-top,.eng-time{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.eng-top{padding:.85rem 0;border-top:1px solid var(--line-lab)}
+.eng-top>strong{font:600 clamp(1.1rem,3cqi,1.48rem)/1.2 var(--serif);color:#103e43}
+.lab .eng-top button.eng-expand,.lab button.eng-focus{background:white;color:#005b52;border:1px solid #8bc2b5;font-size:.85rem;flex:none}
+.lab .eng-station .lab-meters{position:sticky;top:0;z-index:3;background:#edf6f4;border-block:1px solid #c3d8d1;padding:.7rem .45rem;box-shadow:0 3px 8px #14363912;gap:4px;margin-bottom:1rem}
+.lab .eng-station .lab-meters div{min-width:0;padding:0 .5em}
+.eng-updating .eng-monitor,.eng-updating .lab-meters,.eng-updating .eng-insight{opacity:.55}
+.eng-work,.eng-detailed:has(.lab-code[open]){display:grid;grid-template-columns:minmax(215px,.8fr) minmax(0,1.42fr);gap:1.2rem;align-items:start}
+.eng-work>* ,.eng-detailed>*{min-width:0}
+.eng-station .step-name{margin:0 0 .5rem}
+.eng-station :is(p.step-instruction,p.observe-cue){font-size:.92rem;line-height:1.4;margin:.45rem 0 .7rem}
+.lab .eng-control .lab-inputs{display:grid;grid-template-columns:minmax(0,1fr);margin:.85rem 0;gap:.46rem}
+.lab .eng-control .lab-inputs div{grid-template-columns:minmax(0,1fr) auto;gap:0 .35rem;min-width:0}
+.lab .eng-control :is(select,input){min-width:0;max-width:100%}
+.lab .eng-control .lab-inputs select{grid-column:1/-1}
+.lab .eng-control :is(button,select){padding:.47rem .6rem;font-size:.84rem;line-height:1.3}
+.eng-tip,.eng-insight{padding:.85rem .95rem;background:#edf5f2;border-radius:6px;margin:.8rem 0 .2rem}
+.eng-tip{background:#f3f4ee;padding:.72rem}
+.eng-tip strong,.eng-insight strong{font-size:.85rem;color:#075e56}
+.lab .eng-line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#244056;background:transparent;font:500 .82rem/1.5 ui-monospace,Consolas,monospace;border-left:3px solid #ce8e3d;padding:.45rem .6rem;margin:.45rem 0 .65rem}
+.lab p.eng-fact{font-size:.95rem;line-height:1.48;margin:.28rem 0 0}
+.eng-monitor{background:#102a39;border-radius:10px;overflow:hidden;color:white}
+.eng-graphic svg{display:block;width:100%;height:auto;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.eng-graphic:empty:before{content:"Preparing the diagram…";display:block;padding:1rem}
+.eng-time{background:#163949;padding:.65rem .8rem;flex-wrap:wrap}
+.eng-now{font-size:.84rem;line-height:1.2;color:#e3f0f6;font-variant-numeric:tabular-nums}
+.lab .eng-time button.eng-play{min-width:70px;min-height:36px;padding:.4rem .6rem;border-color:#68debe;background:#68debe;color:#122c35;font-size:.88rem}
+.lab .eng-time input{width:auto;accent-color:#7fe5cb;min-width:64px;height:25px;flex:1 1 6rem}
+.lab .eng-time :focus-visible{outline:3px solid #ffcc70}
+.eng-detailed{margin-top:1rem}
+.eng-detailed .lab-code{margin:.65rem 0}
+.eng-detailed .lab-code[open]{background:#fafcfb;padding:.75rem;border:1px solid #d4e3dc;border-radius:6px}
+.lab .eng-detailed .lab-live{padding-block:.6rem;border:0}
+.lab .eng-detailed .lab-drawing{margin:0 auto;max-width:780px}
+.lab .eng-detailed .lab-code :is(pre,textarea){max-width:100%;box-sizing:border-box;font-size:.82rem}
+.lab #lab-source{line-height:1.5;scroll-margin-top:7rem}
+.eng-station :is(input,select,button,summary){scroll-margin-top:7rem}
+.lab .eng-detailed .lab-reading{font-size:.95rem}
+.eng-modal{padding:0;margin:0;background:#f7faf8;color:var(--ink);border:0;width:100%;height:100%;max-width:none;max-height:none;overscroll-behavior:contain;overflow-y:auto}
+body:has(.eng-modal[open]){overflow:hidden}
+.eng-modal #experiment{max-width:1350px;margin:0 auto;border-radius:0;border:0;min-height:100%}
+.eng-modal #experiment>summary,.eng-modal .lab-body>:not(.eng-station){display:none!important}
+.eng-modal #experiment .lab-body{padding-top:0}
+.eng-modal .eng-station{margin-top:0}
+.eng-modal .eng-top{position:sticky;top:0;background:white;z-index:4}
+.eng-modal .eng-station .lab-meters{top:67px}
+.eng-modal .eng-station :is(input,select,button,summary){scroll-margin-top:11rem}
+@container (min-width:1020px){
+ .lab .eng-control .lab-inputs{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+ .eng-detailed:has(.lab-code[open]){grid-template-columns:1fr 1fr}
+ .eng-work{grid-template-columns:minmax(380px,.92fr) minmax(0,1.25fr);gap:2rem}
+ .eng-station .eng-tip{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center}
+ .eng-tip>strong{grid-column:1/-1}
+}
+@container (max-width:880px){
+ .eng-detailed:has(.lab-code[open]){grid-template-columns:minmax(0,1fr);gap:.2rem}
+ .eng-station .eng-control .lab-actions{gap:.35rem}
+}
+@container (max-width:680px){
+ .eng-work{display:flex;flex-direction:column;gap:.85rem}
+ .eng-work>*{width:100%}
+ .lab .eng-control .lab-inputs{gap:.55rem .9rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab .eng-monitor{margin:0 -.3rem}
+ .eng-modal .eng-station .lab-meters{top:0}
+ .eng-modal .eng-top{position:static}
+ .eng-station .eng-top{align-items:center}
+ .lab .eng-control .lab-inputs div:has(select){grid-column:1/-1}
+ .lab .eng-control .lab-inputs div{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:.08rem}
+ .lab .eng-control .lab-inputs output{font-size:.82rem}
+ .lab .eng-station .lab-meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:-.44rem;padding:.52rem .12rem}
+ .lab .eng-station .lab-meters div{padding:0 .36rem}
+ .lab .eng-station .lab-meters span{font-size:.75rem}
+ .lab .eng-station .lab-meters strong{font-size:1.02rem;line-height:1.25;margin-top:.25em}
+ .lab .eng-station .lab-meters small{font-size:.72rem}
+ .lab .eng-time{padding:.5rem}
+ .lab .eng-time .eng-now{font-size:.76rem}
+ .lab .eng-top button.eng-expand{padding:.45rem .48rem}
+ .lab .eng-tip{margin:.4rem 0}
+ .lab .eng-control .lab-inputs label{font-size:.84rem}
+}
+@container (max-width:380px){
+ .lab .eng-time .eng-now{flex:1 1 100%;text-align:center}
+ .lab .eng-graphic svg text{font-weight:650}
+ .lab .eng-control .lab-inputs{gap:.45rem .6rem}
+ .lab .eng-station .lab-meters span{font-size:.72rem}
+ .lab .eng-station .lab-meters strong{font-size:.96rem}
+}
+@media print{
+ .eng-monitor{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .lab .eng-station .lab-meters{position:static}
+ .eng-top button,.eng-time,.eng-focus{display:none}
+}
+.eng-case,.eng-export{margin:1.5rem 0 1.2rem;border-block:1px solid #9ac8bf;padding:1.25rem 0;min-width:0;overflow-wrap:anywhere}
+#memo .eng-case h3,.eng-export h3{margin:.5rem 0;font-size:1.45rem;line-height:1.26}
+.eng-case .eng-tag,.eng-case .eng-count{font:700 .86rem/1.4 var(--sans);letter-spacing:.03em;color:#006057}
+.eng-case p,.eng-export p{font-size:1rem;line-height:1.55}
+.eng-case .eng-criteria{border-left:3px solid #12776a;padding:.75rem 1rem;background:#edf6f4}
+#memo .eng-case fieldset{display:grid;gap:.4rem;margin:1.2rem 0 1rem;padding:0 0 1rem;min-width:0;border:0;border-bottom:1px solid #c5ddd9}
+#memo .eng-case legend{font:650 1rem/1.44 var(--sans);padding:0 0 .6rem;max-width:100%}
+#memo .eng-case label{display:flex;align-items:flex-start;gap:.7rem;cursor:pointer;border:1px solid #cbdcd7;background:#fff;border-radius:.5rem;padding:.65rem .85rem;font:400 .97rem/1.42 var(--sans);color:#193b43}
+#memo .eng-case label:has(:checked){background:#e8f6f2;border-color:#19786e}
+#memo .eng-case input[type=radio]{width:1.1rem;height:1.1rem;flex-shrink:0;accent-color:#00665d;margin:.14rem 0 0}
+.eng-explain{padding:.65rem .8rem;font:normal .94rem/1.55 var(--sans);background:#fff2dd;border-radius:.5rem;color:#743e08}
+.eng-explain[data-ok=true]{background:#e4f4ee;color:#0b5147}
+#memo .eng-explain strong{display:inline}
+.eng-export small{display:block;margin-top:.65rem;line-height:1.5}
+#project .eng-export button{background:#005d55;color:white;padding:.75rem 1rem;white-space:normal}
+#project .eng-export button:hover{background:#003f3b}
+@media (max-width:520px){#memo .eng-case label{padding:.55rem}.eng-case .eng-criteria{padding:.55rem .65rem}}

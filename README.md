@@ -11,7 +11,7 @@ How can a utility connect a data center reliably and affordably? Start with the 
 ## Read and practice
 
 - [Read the 101-page book](Data-Center-Grid-Integration.pdf). The reader includes the 40 MW case on pages 86–87, field evidence on pages 89–94 and seven worked decisions on pages 95–101.
-- For the interactive edition, download and extract the full archive, then open **index.html** in a modern browser. Keep the folders together. Open **course/index.html** for the companion course, edition 1.9.
+- For the interactive edition, download and extract the full archive, then open **index.html** in a modern browser. Keep the folders together. Open **course/index.html** for the companion course, edition 2.0.
 - [Download the nine Python experiments](assets/Python-experiments.zip). The book also runs the calculations in the browser. External sources and optional videos need an internet connection.
 - [Work through the 40 MW connection decision](assets/research/connection-40mw.py). The project is an illustrative planning exercise. The field records are credited separately.
 

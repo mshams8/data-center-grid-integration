@@ -273,6 +273,7 @@
    reviews.forEach((el,i)=>{el.disabled=!both();el.checked=both() && record.rubric?.[i]===true});
    $(".memo-review").textContent=draftState()+" · "+(both()?reviews.filter(b=>b.checked).length+" of 4 points reviewed.":"Write both offers to start your self-review.")+(missing.length?" "+missing.length+" numerical step"+(missing.length===1?"":"s")+" outstanding.":" All three calculations checked.");
   }
+  document.dispatchEvent(new Event("case-record-changed"));
  }
  function storeCase(change){
   record={...record,...(local?read(projectKey):{}),...change};
@@ -321,11 +322,11 @@
   download("40-MW-decision-record.txt",["Data Center Grid Integration · 40 MW teaching case","105 MW path · 70 MW other demand at opening · 10 MW annual growth","No firm generator credit · up to 25 MW of curtailment from 40 MW","",...lines,"","Decision · "+draftState()+" (self-assessment only)",...["Opening and future limits","Meter, deadline and fallback","Security before the order","Delay with and without campus"].map((t,i)=>(record.rubric?.[i]?"[x] ":"[ ] ")+t),"","Original offer · Upgrade at start of Year 4",record.first||"No draft yet","","Revised offer · Upgrade at start of Year 5",record.revised||"No draft yet"].join("\n"));
  };
  $("#retry-case").onclick=()=>{
-  if(!confirm("Clear all four steps and both offers for this case on this device? Download your decision record first if you want to keep a copy."))return;
+  if(!confirm("Clear all four steps, reliability findings and both offers for this case on this device? Download your assessment report first if you want to keep a copy."))return;
   record={first:"",revised:""};save(projectKey,record);hydrate();$(".stage-key").open=false;
   status.textContent=local?"Case restarted.":warning;
  };
  window.addEventListener("storage",e=>{if(e.key===projectKey){record=read(projectKey);hydrate()}});
  window.addEventListener("pageshow",e=>{if(e.persisted&&local){record=read(projectKey);hydrate()}});
+ if(original && window.mountAssessment)window.mountAssessment({read:()=>record,write:storeCase,ledgerRows,draftState});
 })();
-

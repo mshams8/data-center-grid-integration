@@ -1,4 +1,4 @@
-Data Center Grid Integration • Mohamed Shamseldein • course 1.9
+Data Center Grid Integration • Mohamed Shamseldein • course 2.0
 These files accompany the edition and have no independent DOI. Cite the edition, chapter, observation and underlying source. Third-party works retain their own rights.
 Each CSV includes the same records as its JSON counterpart. Section paths resolve relative to the edition home page.
 Observations: one reported or derived quantity per row. Use case_id to group observations. Do not count rows as incidents. The two PJM 2026 case IDs describe the same event. Texas records come from two dates. Tesla reports a test. Empty date or time means the source detail was unavailable or inapplicable. Source clock labels are preserved without timezone conversion. Do not combine the transfer estimates with the net zone change.
