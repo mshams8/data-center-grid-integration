@@ -1,8 +1,8 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-> Mohamed Shamseldein · Book 1.11 · https://doi.org/10.5281/zenodo.24952483 · https://mshams8.github.io/data-center-grid-integration/
+> Mohamed Shamseldein · Book 1.12 · https://mshams8.github.io/data-center-grid-integration/
 
-Published December 7, 2026. Cite the book DOI with the chapter title. [Reader PDF](https://mshams8.github.io/data-center-grid-integration/Data-Center-Grid-Integration.pdf)
+Published December 7, 2026. Cite the web edition, chapter title and URL. The DOI 10.5281/zenodo.24952483 identifies the 1.11 archive. [Reader PDF](https://mshams8.github.io/data-center-grid-integration/Data-Center-Grid-Integration.pdf)
 
 Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.
 
@@ -36,3 +36,11 @@ Assess a new connection at https://mshams8.github.io/data-center-grid-integratio
 
 - [Source-linked records and guides](index.html#research)
 - [Chapter and case index](agent-index.json)
+
+## Added engineering experiments
+
+- Stagger AI workloads and inspect the spectrum https://mshams8.github.io/data-center-grid-integration/chapter-04.html#cluster-timing
+- Sweep a shaft mode with and without a battery https://mshams8.github.io/data-center-grid-integration/chapter-04.html#shaft-response
+- Compare software smoothing and storage https://mshams8.github.io/data-center-grid-integration/chapter-06.html#smoothing-options
+
+These are teaching models. They do not establish compliance or a fatigue limit.

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "course-2-1",
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Data Center Grid Integration",
+    "edition": "Self-paced course 2.1",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/"
+  }
+]

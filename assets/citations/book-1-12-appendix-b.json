@@ -1,0 +1,29 @@
+[
+  {
+    "id": "book-1-12-appendix-b",
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Commissioning and change record",
+    "edition": "Illustrated web edition 1.12",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "B",
+    "note": "Appendix B.",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/appendix-b.html"
+  }
+]

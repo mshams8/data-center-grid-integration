@@ -1,0 +1,62 @@
+/* Additional engineering studies, shared by the book and the course */
+.grid-study,.sys-lab{scroll-margin-top:5rem;margin:2rem 0;color:#163b42;overflow-wrap:anywhere;min-width:0}
+.grid-study{border-top:2px solid #087565;padding-top:1.05rem}
+.grid-study .gs-kicker,.sys-lab summary small{font:700 .78rem/1.35 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#006957;display:block;margin-bottom:.36rem}
+.grid-study h2{font:650 clamp(1.5rem,3vw,2rem)/1.14 var(--serif);margin:.15rem 0 1rem;color:#133539}
+.grid-study p,.sys-lab .sys-lead{margin:.65rem 0 1rem;line-height:1.6}
+.gs-notes{font:normal .88rem/1.5 var(--sans);border-left:3px solid #d29341;padding:.35rem 0 .35rem .85rem;margin:1rem 0}
+.grid-study .gs-source{font:normal .88rem/1.6 var(--sans);color:#3c5e62}
+.grid-study .gs-source a,.grid-study a{color:#006358;text-decoration:underline;text-underline-offset:.16em}
+.gs-diagram{background:#edf6f3;padding:.85rem .95rem;border-radius:.7rem;margin:1rem 0;font:500 .93rem/1.5 var(--sans)}
+.gs-diagram div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.35rem .75rem;padding:.55rem 0;align-items:start}
+.gs-diagram div+div{border-top:1px solid #bedad3}
+.gs-diagram b{color:#076354}
+.sys-lab{border:1px solid #9ec8bf;border-radius:12px;background:white;box-shadow:0 5px 18px #0c4d4408}
+.sys-lab>summary{cursor:pointer;list-style:none;position:relative;padding:1.05rem 3.3rem 1.05rem 1.15rem;font:600 1.18rem/1.35 var(--sans);color:#073d39}
+.sys-lab>summary::-webkit-details-marker{display:none}
+.sys-lab>summary:after{content:'+';position:absolute;right:1.05rem;top:1.3rem;font-size:1.55rem;color:#087367}
+.sys-lab[open]>summary:after{content:'−'}
+.sys-panel,.sys-dialog{min-width:0;container-type:inline-size;font:400 1rem/1.48 var(--sans);color:#193942;text-align:left}
+.sys-panel{padding:0 1rem 1.1rem}
+.sys-dialog{max-width:98vw;width:80rem;max-height:96dvh;padding:0;border:0;border-radius:12px}
+.sys-dialog::backdrop{background:#102936c9}
+body:has(.sys-dialog[open]){overflow:hidden}
+.sys-dialog .sys-panel{padding-top:.8rem}
+.sys-panel *, .sys-lab *{box-sizing:border-box;min-width:0}
+.sys-readings{position:sticky;top:0;z-index:3;background:#e7f3ef;display:grid;grid-template-columns:repeat(3,1fr);padding:.7rem 0;border-radius:.55rem}
+.sys-readings span{font-size:.79rem;line-height:1.22;padding:0 .65rem;display:flex;flex-direction:column;justify-content:space-between;color:#235153}
+.sys-readings span+span{border-left:1px solid #aecbc9}
+.sys-readings b{font-size:1.12rem;color:#092f34;display:block;margin-top:.4rem;font-variant-numeric:tabular-nums}
+.sys-actions,.sys-player{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}
+.sys-panel button{font:600 .86rem/1.25 var(--sans);border-radius:.4rem;border:1px solid #89b7ac;color:#005948;background:#fff;padding:.58rem .75rem;cursor:pointer;white-space:normal;min-height:2.6rem}
+.sys-panel button:hover,.sys-panel .sys-run,.sys-panel .sys-expand{background:#006458;color:white}
+.sys-panel .sys-expand{margin-left:auto}
+.sys-panel :focus-visible,.sys-lab summary:focus-visible{outline:3px solid #d38924;outline-offset:3px}
+.sys-work{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.35fr);gap:1.05rem}
+.sys-params{display:grid;gap:.65rem;align-content:start}
+.sys-params label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem .4rem;font-size:.88rem;font-weight:620}
+.sys-params output{color:#006055;font-weight:700}
+.sys-panel input{accent-color:#047565}
+.sys-params input[type=range]{width:100%;margin:0;cursor:pointer;min-height:1.45rem}
+.sys-panel input[type=checkbox],.sys-panel input[type=radio]{width:1.1rem;min-width:1.1rem;height:1.1rem;margin:.1rem 0}
+.sys-panel .sys-eq,.sys-panel pre,.sys-panel textarea{font:normal .84rem/1.55 Consolas,monospace;color:#163a42;background:#f4f5f0;margin:.65rem 0;display:block;border-radius:.35rem;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;padding:.65rem}
+.sys-panel textarea{width:100%;height:19rem;border:1px solid #9cbcb7;resize:vertical;white-space:pre;overflow:auto}
+.sys-monitor{background:#102c3b;border-radius:.68rem;overflow:hidden;padding:.22rem}
+.sys-svg svg{width:100%;height:auto;display:block;font:550 18px var(--sans);font-variant-numeric:tabular-nums}
+.sys-player{margin:0;background:#173849;border-radius:.55rem;padding:.4rem .55rem;color:#eefaf9}
+.sys-panel .sys-play{color:#092d35;background:#77e4ce;min-width:4.35rem}
+.sys-player input{flex:1;min-width:5rem;accent-color:#77e4ce}
+.sys-time{font-size:.84rem;text-align:right;min-width:4rem}
+.sys-insight,.sys-feedback:not(:empty){background:#ecf6f2;padding:.85rem .95rem;margin:.7rem 0;border-radius:.5rem;line-height:1.5;font-size:.96rem}
+.sys-feedback:not(.yes):not(:empty){background:#fff2d8;color:#713e08}
+.sys-panel details,.sys-panel .sys-check{margin:.9rem 0 0;padding:.8rem 0 0;border:none;border-top:1px solid #c5ded9}
+.sys-panel summary,.sys-check legend{cursor:pointer;font-weight:670;color:#11434a;line-height:1.4}
+.sys-panel .sys-check{padding-top:.4rem}
+.sys-panel .sys-check label{display:flex;align-items:flex-start;gap:.65rem;font-size:.94rem;margin:.4rem 0;padding:.52rem .7rem;border:1px solid #bbd4cf;border-radius:.44rem;cursor:pointer}
+.sys-check legend{cursor:default;padding:0;max-width:100%}
+.sys-panel details p{font:400 .94rem/1.55 var(--sans)}
+.sys-result{margin-top:.7rem}
+@container(max-width:760px){.sys-work{grid-template-columns:minmax(0,1fr)}.sys-params{grid-template-columns:repeat(2,minmax(0,1fr))}.sys-panel .sys-eq{margin:.65rem 0}.sys-panel .sys-expand{margin-left:0}}
+@container(max-width:460px){.sys-readings span{font-size:.74rem;padding:0 .36rem}.sys-readings b{font-size:.95rem}.sys-params label{font-size:.83rem}.sys-panel button{font-size:.81rem;padding:.45rem .6rem}.sys-player{gap:.36rem}.sys-panel textarea{font-size:1rem}.sys-monitor{margin-inline:-.45rem}.sys-panel .sys-eq{font-size:.77rem}}
+@media(max-width:530px){.sys-panel{padding:0 .65rem .75rem}.gs-diagram div{grid-template-columns:1fr}.sys-dialog{width:99vw;max-width:99vw}}
+@media print{.sys-monitor{print-color-adjust:exact}.sys-panel button,.sys-player,.sys-python{display:none}}

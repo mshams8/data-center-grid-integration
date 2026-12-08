@@ -1,6 +1,6 @@
 # Data Center Grid Integration
 
-> Mohamed Shamseldein · Course 2.0 · https://mshams8.github.io/data-center-grid-integration/course/
+> Mohamed Shamseldein · Course 2.1 · https://mshams8.github.io/data-center-grid-integration/course/
 
 Published December 7, 2026. Cite this course separately from the book.
 
@@ -31,4 +31,12 @@ Assess a new connection at https://mshams8.github.io/data-center-grid-integratio
 - [Source-linked records and guides](index.html#research)
 - [Chapter and case index](agent-index.json)
 
-Interactive Engineering Edition · Nine animated Python experiments. The 40 MW case ends with a local assessment report in Lesson 13 at https://mshams8.github.io/data-center-grid-integration/course/connection-decision.html#project
+Interactive Engineering Edition · Twelve interactive Python experiments. The 40 MW case ends with a local assessment report in Lesson 13 at https://mshams8.github.io/data-center-grid-integration/course/connection-decision.html#project
+
+## Added engineering experiments
+
+- Stagger AI workloads and inspect the spectrum https://mshams8.github.io/data-center-grid-integration/course/oscillations-and-shafts.html#cluster-timing
+- Sweep a shaft mode with and without a battery https://mshams8.github.io/data-center-grid-integration/course/oscillations-and-shafts.html#shaft-response
+- Compare software smoothing and storage https://mshams8.github.io/data-center-grid-integration/course/select-mitigation.html#smoothing-options
+
+These are teaching models. They do not establish compliance or a fatigue limit.

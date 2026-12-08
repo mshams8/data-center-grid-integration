@@ -6,16 +6,14 @@ authors:
     family-names: Shamseldein
     given-names: Mohamed
     orcid: "https://orcid.org/0000-0001-9062-2329"
-version: "1.11"
+version: "1.12"
 url: "https://mshams8.github.io/data-center-grid-integration/"
 date-released: 2026-12-07
-doi: "10.5281/zenodo.24952483"
 preferred-citation:
   type: book
   title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
   authors:
     - *author
   year: 2026
-  edition: "Illustrated web edition 1.11"
+  edition: "Illustrated web edition 1.12"
   url: "https://mshams8.github.io/data-center-grid-integration/"
-  doi: "10.5281/zenodo.24952483"
