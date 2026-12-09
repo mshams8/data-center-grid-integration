@@ -1,0 +1,28 @@
+[
+  {
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "When the servers stay online but grid demand falls",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "3",
+    "id": "book-2-0-chapter-3",
+    "edition": "Illustrated web edition 2.0",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/chapter-03.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Cite this course with its edition and the shared archive using https://doi.org/10.5281/zenodo.25025821."
+message: "Cite this course with its edition and the shared archive using https://doi.org/10.5281/zenodo.25026207."
 title: "Data Center Grid Integration"
 authors:
   - &author
     family-names: Shamseldein
     given-names: Mohamed
     orcid: "https://orcid.org/0000-0001-9062-2329"
-version: "2.3-provisional.1"
+version: "2.3"
 url: "https://mshams8.github.io/data-center-grid-integration/course/"
 date-released: 2026-12-09
 preferred-citation:
@@ -14,7 +14,7 @@ preferred-citation:
   title: "Data Center Grid Integration"
   authors:
     - *author
-  edition: "Self-paced course 2.3-provisional.1"
+  edition: "Self-paced course 2.3"
   url: "https://mshams8.github.io/data-center-grid-integration/course/"
   year: 2026
 references:
@@ -22,6 +22,6 @@ references:
     title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
     authors:
       - *author
-    doi: "10.5281/zenodo.25025821"
-    edition: "2.0-provisional.1"
+    doi: "10.5281/zenodo.25026207"
+    edition: "2.0"
     year: 2026

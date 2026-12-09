@@ -1,0 +1,28 @@
+[
+  {
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Selecting mitigation for the limiting risk",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "6",
+    "id": "book-2-0-chapter-6",
+    "edition": "Illustrated web edition 2.0",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/chapter-06.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

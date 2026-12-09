@@ -1,10 +1,10 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-Provisional edition · independent human technical review pending · Book 2.0-provisional.1. Published online on December 9, 2026.
+Book 2.0. Published online on December 9, 2026.
 
-- [Provisional PDF · 128 pages](Data-Center-Grid-Integration.pdf)
-- [Cite this edition](assets/citations/book-2-0-provisional-1.json)
-- [Shared Zenodo archive for book 2.0-provisional.1 and course 2.3-provisional.1](https://doi.org/10.5281/zenodo.25025821)
+- [Book PDF · 128 pages](Data-Center-Grid-Integration.pdf)
+- [Cite this edition](assets/citations/book-2-0.json)
+- [Shared Zenodo archive for book 2.0 and course 2.3](https://doi.org/10.5281/zenodo.25026207)
 - [Structured index](agent-index.json)
 - [Published book 1.13 archive](https://doi.org/10.5281/zenodo.24990934)
 

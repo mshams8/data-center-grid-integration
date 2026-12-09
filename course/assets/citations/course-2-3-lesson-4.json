@@ -1,0 +1,28 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Interpret an oscillation before selecting a remedy",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "4",
+    "id": "course-2-3-lesson-4",
+    "edition": "Self-paced course 2.3",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/oscillations-and-shafts.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Choose the assessment that answers the question",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "5",
+    "id": "course-2-3-lesson-5",
+    "edition": "Self-paced course 2.3",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/connection-assessment.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

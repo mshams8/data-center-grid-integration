@@ -23,9 +23,10 @@ assert book["bookEdition"] == citation["edition"]
 assert book["name"] == citation["title"] == index["title"]
 assert book["url"] == citation["URL"] == index["base_url"] == page.select_one('link[rel="canonical"]')["href"]
 assert book["encoding"]["contentUrl"] == page.select_one('meta[name="citation_pdf_url"]')["content"] == urljoin(book["url"], pdf.name)
+assert book['datePublished'] == index['datePublished']
+assert book['creativeWorkStatus'].lower() == index['status'].lower()
 if index["edition_doi"] is None:
     assert page.select_one('meta[name="citation_doi"]') is None and 'DOI' not in citation and 'identifier' not in book
-    assert book["datePublished"] == index["datePublished"] and 'provisional' in book['creativeWorkStatus'].lower()
 else:
     assert page.select_one('meta[name="citation_doi"]')['content'] == citation['DOI'] == index['edition_doi']
     assert book['identifier'] == 'https://doi.org/' + citation['DOI']

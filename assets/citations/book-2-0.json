@@ -1,0 +1,27 @@
+[
+  {
+    "type": "book",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "id": "book-2-0",
+    "edition": "Illustrated web edition 2.0",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.25026207"
+  }
+]
