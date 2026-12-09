@@ -38,3 +38,13 @@
 .ev-bars>div:last-child b{background:#133e58}
 @media(max-width:630px){.ev-panel .ev-choose{padding:.85rem}.ev-math,.ev-count,.ev-strip{flex-direction:column}.ev-math i{line-height:1}.ev-count span,.ev-strip span,.ev-math span{padding:.57rem}.ev-count b,.ev-strip b{display:inline-block;margin:0 .48rem 0 0;font-size:1rem}}
 @media print{.ev-panel .ev-choose,.ev-panel .ev-trace,.ev-bars,.ev-panel .ev-seq li{break-inside:avoid}}
+
+.ev-panel .dc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem;margin:1.3rem 0 1.55rem}
+.ev-panel .dc-pair>div{padding:1rem 1.1rem;background:#eaf4f1;border-top:3px solid #00665c}
+.ev-panel .dc-pair>div+div{background:#edf3f9;border-color:#194c77}
+.ev-panel .dc-pair strong{font:700 1.02rem/1.32 system-ui,sans-serif;color:#005d55}
+.ev-panel .dc-pair>div+div strong{color:#194c77}
+.ev-panel .dc-pair p{margin:.48rem 0 0;font:normal .98rem/1.55 system-ui,sans-serif}
+.ev-panel #line-fitting-2026,.ev-panel #pjm-2026-transfer{scroll-margin-top:105px}
+@media(max-width:680px){.ev-panel .dc-pair{grid-template-columns:1fr;gap:.7rem}}
+@media print{.ev-panel .dc-pair{break-inside:avoid}}
