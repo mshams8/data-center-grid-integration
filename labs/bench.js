@@ -1,0 +1,116 @@
+"use strict";
+(() => {
+  const registry = JSON.parse(document.querySelector("#models").textContent);
+  const id = new URLSearchParams(location.search).get("lab") || "dc-hold-up";
+  const cfg = Object.hasOwn(registry, id) ? registry[id] : null;
+  const el = key => document.querySelector("#" + key);
+  if (!cfg) {
+    el("title").textContent = "Experiment unavailable";
+    el("aim").textContent = "Choose an experiment from the engineering labs directory.";
+    return;
+  }
+  document.title = cfg.title + " | Engineering labs";
+  el("title").textContent = cfg.title; el("aim").textContent = cfg.aim;
+  el("bench").innerHTML = '<p id="equation"></p><div class="columns"><section class="panel"><h2>Set the study case</h2><form id="fields"></form><div id="presets"></div></section><section class="panel"><h2>Response</h2><div id="metrics" class="metrics"></div><div id="plot"></div><p id="status" class="status" role="status"></p><button id="export" type="button" disabled>Download results (CSV)</button></section></div><h2>Interpret the result</h2><p id="read"></p><h2>Model limits</h2><p id="limit"></p><p id="back"></p><details><summary>Read or edit the Python calculation</summary><p>The graph runs the Python below in a local browser worker. Edit it to test a different assumption, then run it again.</p><textarea id="code" aria-label="Python model source" spellcheck="false"></textarea><button id="run" type="button">Run edited Python</button> <a id="download" download>Download original Python</a></details>';
+  for (const [key,value] of Object.entries({equation:cfg.eq,read:cfg.read,limit:cfg.limit})) el(key).textContent=value;
+  el("back").innerHTML = '<a href="../course/'+cfg.lesson+'.html">Open the related lesson</a> · <a href="../'+cfg.source+'">Book and sources: '+cfg.source_title+'</a>';
+  const reference=document.createElement("a");reference.href=cfg.reading[1];reference.textContent=cfg.reading[0];
+  el("back").append(" · ",reference);
+  el("download").href="python/"+id+".py"; el("code").value=cfg.source_code;
+  const form=el("fields"), exportBtn=el("export"), controls={};
+  for (const [name,label,min,max,step,value] of cfg.fields) {
+    const wrap=document.createElement("label");wrap.textContent=label;
+    const input=document.createElement("input");input.type="number";input.required=true;
+    const range=document.createElement("small");range.textContent="Range "+min+"–"+max+" · default "+value;
+    Object.assign(input,{name,min,max,step,value});wrap.append(input,range);form.append(wrap);controls[name]=input;
+  }
+  form.onsubmit=e=>{e.preventDefault();schedule()};
+  const read=()=>Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.valueAsNumber]));
+  const defaults=Object.fromEntries(cfg.fields.map(([key,,,,,v])=>[key,v]));
+  for (const [label,preset] of [["Reset",{}],[cfg.compare[0],cfg.compare[1]],[cfg.compare[2],cfg.compare[3]]]) {
+    const b=document.createElement("button");b.type="button";b.textContent=label;
+    b.onclick=()=>{for(const [k,v] of Object.entries({...defaults,...preset}))controls[k].value=v;if(label==="Reset")el("code").value=cfg.source_code;schedule()};el("presets").append(b);
+  }
+  let loaded,worker,seq=0,last,timer,timeout;
+  function workerURL(){
+    if (!loaded) loaded=new Promise((resolve,reject)=>{
+      const script=document.createElement("script");script.src="../course/assets/python-local.js";
+      script.onerror=()=>{loaded=undefined;reject(Error("The local Python engine could not load."))};
+      script.onload=()=>{
+        const receiver='self.onmessage=async ({data})=>{try{Sk.configure({__future__:Sk.python3,execLimit:6000,output:()=>{},read:n=>{if(!Object.prototype.hasOwnProperty.call(Sk.builtinFiles.files,n))throw Error("Unavailable import");return Sk.builtinFiles.files[n]}});const m=await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<lab>",false,data,true));self.postMessage({result:Sk.ffi.remapToJs(m.$d.result)})}catch(e){self.postMessage({error:String(e)})}};';
+        resolve(URL.createObjectURL(new Blob([window.labPythonSource,"\n",receiver],{type:"text/javascript"})));
+      };document.head.append(script);
+    });return loaded;
+  }
+  const fmt=n=>n===null?cfg.null:Number(n.toPrecision(6)).toLocaleString("en-US",{maximumSignificantDigits:6});
+  function svgTrace(series, params, metrics){
+    const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
+    const w=Math.max(275,Math.min(540,el("plot").clientWidth)),h=300,l=59,r=16,t=18,b=60;
+    function add(tag,attrs,value){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(value!==undefined)e.textContent=value;svg.append(e);return e}
+    svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.setAttribute("role","img");svg.setAttribute("aria-label",cfg.unit[1]+" versus "+cfg.unit[0]+". Numerical data are available in the CSV.");
+    const xs=series.map(p=>p[0]),ys=series.filter(p=>p[1]!==null).map(p=>p[1]);
+    if(!ys.length){add("text",{x:18,y:50},"No feasible points in the displayed range.");return svg}
+    const minX=Math.min(...xs),maxX=Math.max(...xs), low=Math.min(...ys),high=Math.max(...ys);
+    const pad=high===low?Math.max(.01,Math.abs(high)*.02):.06*(high-low);
+    const minY=low-pad,maxY=high+pad, X=n=>l+(n-minX)/(maxX-minX||1)*(w-l-r),Y=n=>h-b-(n-minY)/(maxY-minY)*(h-b-t);
+    for(let i=0;i<5;i++){
+      const xv=minX+(maxX-minX)*i/4,yv=minY+(maxY-minY)*i/4;
+      add("line",{x1:l,x2:w-r,y1:Y(yv),y2:Y(yv),stroke:"#d6e2e1"});
+      add("text",{x:l-6,y:Y(yv)+4,"text-anchor":"end","font-size":12},Number(yv.toPrecision(4)));
+      add("text",{x:X(xv),y:h-b+19,"text-anchor":"middle","font-size":12},Number(xv.toPrecision(3)));
+    }
+    add("text",{x:(l+w-r)/2,y:h-18,"text-anchor":"middle","font-size":14},cfg.unit[0]);
+    add("text",{transform:"translate(14 "+(h-b+t)/2+") rotate(-90)","text-anchor":"middle","font-size":13},cfg.unit[1]);
+    let path="",gap=true;for(const [x,y] of series){if(y===null){gap=true;continue}path+=(gap?" M":" L")+X(x)+" "+Y(y);gap=false}
+    add("path",{d:path,fill:"none",stroke:"#007577","stroke-width":3});
+    let mark;
+    if(id==="weak-grid")mark=[params.load_P_pu,metrics["Voltage at selected load (pu)"]];
+    if(id==="risk-deferral")mark=[params.failure_percent,metrics["Expected saving PV (million USD)"]];
+    if(id==="dc-hold-up")mark=[metrics["Time to threshold (ms)"],params.initial_V*params.threshold_percent/100];
+    if(id==="sampled-spectrum")mark=[metrics["Largest bin (Hz)"],metrics["Apparent peak amplitude (MW)"]];
+    if(id==="frequency-response")mark=series.find(p=>p[0]===params.response_delay_s);
+    if(mark?.every(Number.isFinite)){
+      const marker=add("circle",{cx:X(mark[0]),cy:Y(mark[1]),r:5,fill:"white",stroke:"#204254","stroke-width":3});
+      const label=document.createElementNS(ns,"title");label.textContent=cfg.unit[0]+": "+fmt(mark[0])+", "+cfg.unit[1]+": "+fmt(mark[1]);marker.append(label);
+    }
+    return svg;
+  }
+  function clear(){
+    ++seq;worker?.terminate();worker=null;clearTimeout(timer);clearTimeout(timeout);last=null;exportBtn.disabled=true;
+    el("metrics").replaceChildren();el("plot").replaceChildren();
+  }
+  function schedule(){clear();if(!form.checkValidity()){el("status").textContent="Enter a value within each field’s range.";return}
+    el("status").textContent="Calculating…";timer=setTimeout(run,100)}
+  async function run(){
+    const ticket=seq,params=read(),code=el("code").value;
+    try{
+      const url=await workerURL();if(ticket!==seq)return;worker=new Worker(url);
+      const stop=()=>{worker.terminate();worker=null;clearTimeout(timeout)};
+      worker.onerror=e=>{stop();el("status").textContent=e.message};
+      worker.onmessage=({data})=>{
+        if(ticket!==seq)return;stop();
+        if(data.error){el("status").textContent=data.error;return}
+        const q=data.result;
+        if(!q?.metrics||!Array.isArray(q.series)||!q.series.length||
+           !Object.values(q.metrics).every(n=>n===null||Number.isFinite(n))||
+           !q.series.every(a=>Array.isArray(a)&&Number.isFinite(a[0])&&(a[1]===null||Number.isFinite(a[1])))){
+          el("status").textContent="Return metrics and [x,y] points with finite values. Use None for unavailable values.";return;
+        }
+        for(const[k,v]of Object.entries(q.metrics)){const box=document.createElement("div"),val=document.createElement("b");box.textContent=k;val.textContent=fmt(v);box.append(val);el("metrics").append(box)}
+        el("plot").replaceChildren(svgTrace(q.series,params,q.metrics));last={params,q};exportBtn.disabled=false;
+        el("status").textContent="Calculation complete.";
+      };
+      timeout=setTimeout(()=>{stop();el("status").textContent="Calculation timed out. Reset the model or shorten its loops."},12000);
+      worker.postMessage(code+"\ncase = "+JSON.stringify(params)+"\nresult = solve(case)\n");
+    }catch(error){if(ticket===seq)el("status").textContent=error.message}
+  }
+  exportBtn.onclick=()=>{
+    if(!last)return;const {params,q}=last;
+    const rows=[["Experiment",id],["Input (key includes unit)","Value"],...Object.entries(params),[],["Result","Value"],...Object.entries(q.metrics),[],cfg.unit,...q.series];
+    const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
+    const a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=url;a.download=id+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  window.addEventListener("resize",()=>{if(last)el("plot").replaceChildren(svgTrace(last.q.series,last.params,last.q.metrics))});
+  form.oninput=schedule;el("code").oninput=()=>{clear();el("status").textContent="Python edited. Run the calculation to update the graph."};
+  el("run").onclick=schedule;schedule();
+})();

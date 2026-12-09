@@ -1,0 +1,478 @@
+[
+  {
+    "run": "control-100us",
+    "check": "same timestamps (s)",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-12,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "same phase-A voltage (pu)",
+    "observed": 1.1368683772161603e-13,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "same operating fraction",
+    "observed": 0.0,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "same commanded current",
+    "observed": 0.0,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "initial bus real power (MW)",
+    "observed": 2.842170943040401e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "phase current sum (pu)",
+    "observed": 2.1760371282653068e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "reactor power balance (MW)",
+    "observed": 1.4089102127168536e-12,
+    "limit": 1e-07,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "algebraic plateau vs hand calculation (MW)",
+    "observed": 0.0,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "EMT plateau vs hand calculation (MW)",
+    "observed": 0.0035228456683285003,
+    "limit": 0.05,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "final power (MW)",
+    "observed": 0.0035228456671205777,
+    "limit": 0.025,
+    "passed": true
+  },
+  {
+    "run": "control-100us",
+    "check": "undisturbed peak deviation (MW)",
+    "observed": 0.0035821052019997524,
+    "limit": 0.025,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "same timestamps (s)",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-12,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "same phase-A voltage (pu)",
+    "observed": 1.1368683772161603e-13,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "same operating fraction",
+    "observed": 0.0,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "same commanded current",
+    "observed": 0.0,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "initial bus real power (MW)",
+    "observed": 2.842170943040401e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "phase current sum (pu)",
+    "observed": 2.120525977034049e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "reactor power balance (MW)",
+    "observed": 1.437076904940516e-12,
+    "limit": 1e-07,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "algebraic plateau vs hand calculation (MW)",
+    "observed": 0.0,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "EMT plateau vs hand calculation (MW)",
+    "observed": 0.000880597476268008,
+    "limit": 0.05,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "final power (MW)",
+    "observed": 0.0008805974749606094,
+    "limit": 0.025,
+    "passed": true
+  },
+  {
+    "run": "control-50us",
+    "check": "undisturbed peak deviation (MW)",
+    "observed": 0.000895421844617772,
+    "limit": 0.025,
+    "passed": true
+  },
+  {
+    "run": "control",
+    "check": "matched time step refinement (MW)",
+    "observed": 0.002686685728718885,
+    "limit": 0.1,
+    "passed": true
+  },
+  {
+    "run": "control",
+    "check": "step refinement sustained recovery (s)",
+    "observed": 0.0,
+    "limit": 0.001,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "same timestamps (s)",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-12,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "same phase-A voltage (pu)",
+    "observed": 1.1368683772161603e-13,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "same operating fraction",
+    "observed": 0.0,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "same commanded current",
+    "observed": 0.0,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "initial bus real power (MW)",
+    "observed": 2.842170943040401e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "phase current sum (pu)",
+    "observed": 2.5979218776228663e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "reactor power balance (MW)",
+    "observed": 1.4089102127168536e-12,
+    "limit": 1e-07,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "algebraic plateau vs hand calculation (MW)",
+    "observed": 0.0,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "EMT plateau vs hand calculation (MW)",
+    "observed": 0.0029591903613948034,
+    "limit": 0.05,
+    "passed": true
+  },
+  {
+    "run": "dip-A-100us",
+    "check": "final power (MW)",
+    "observed": 0.0035228456671205777,
+    "limit": 0.025,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "same timestamps (s)",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-12,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "same phase-A voltage (pu)",
+    "observed": 1.1368683772161603e-13,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "same operating fraction",
+    "observed": 0.0,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "same commanded current",
+    "observed": 0.0,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "initial bus real power (MW)",
+    "observed": 2.842170943040401e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "phase current sum (pu)",
+    "observed": 2.653433028854124e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "reactor power balance (MW)",
+    "observed": 1.437076904940516e-12,
+    "limit": 1e-07,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "algebraic plateau vs hand calculation (MW)",
+    "observed": 0.0,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "EMT plateau vs hand calculation (MW)",
+    "observed": 0.0007397018800645583,
+    "limit": 0.05,
+    "passed": true
+  },
+  {
+    "run": "dip-A-50us",
+    "check": "final power (MW)",
+    "observed": 0.0008805974749606094,
+    "limit": 0.025,
+    "passed": true
+  },
+  {
+    "run": "dip-A",
+    "check": "matched time step refinement (MW)",
+    "observed": 0.003778751563842775,
+    "limit": 0.1,
+    "passed": true
+  },
+  {
+    "run": "dip-A",
+    "check": "step refinement sustained recovery (s)",
+    "observed": 0.0,
+    "limit": 0.001,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "same timestamps (s)",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-12,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "same phase-A voltage (pu)",
+    "observed": 1.1368683772161603e-13,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "same operating fraction",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "same commanded current",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "initial bus real power (MW)",
+    "observed": 2.842170943040401e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "phase current sum (pu)",
+    "observed": 2.0872192862952943e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "reactor power balance (MW)",
+    "observed": 1.4089102127168536e-12,
+    "limit": 1e-07,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "algebraic plateau vs hand calculation (MW)",
+    "observed": 0.0,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "EMT plateau vs hand calculation (MW)",
+    "observed": 0.00084548296039344,
+    "limit": 0.05,
+    "passed": true
+  },
+  {
+    "run": "dip-B-100us",
+    "check": "final power (MW)",
+    "observed": 0.0035228456671205777,
+    "limit": 0.025,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "same timestamps (s)",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-12,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "same phase-A voltage (pu)",
+    "observed": 1.1368683772161603e-13,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "same operating fraction",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "same commanded current",
+    "observed": 2.220446049250313e-16,
+    "limit": 1e-10,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "initial bus real power (MW)",
+    "observed": 2.842170943040401e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "phase current sum (pu)",
+    "observed": 2.098321516541546e-14,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "reactor power balance (MW)",
+    "observed": 1.437076904940516e-12,
+    "limit": 1e-07,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "algebraic plateau vs hand calculation (MW)",
+    "observed": 0.0,
+    "limit": 1e-08,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "EMT plateau vs hand calculation (MW)",
+    "observed": 0.00021134339429806914,
+    "limit": 0.05,
+    "passed": true
+  },
+  {
+    "run": "dip-B-50us",
+    "check": "final power (MW)",
+    "observed": 0.0008805974749606094,
+    "limit": 0.025,
+    "passed": true
+  },
+  {
+    "run": "dip-B",
+    "check": "matched time step refinement (MW)",
+    "observed": 0.002686685728718885,
+    "limit": 0.1,
+    "passed": true
+  },
+  {
+    "run": "dip-B",
+    "check": "step refinement sustained recovery (s)",
+    "observed": 9.999999999996589e-05,
+    "limit": 0.001,
+    "passed": true
+  }
+]

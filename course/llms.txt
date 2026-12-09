@@ -1,16 +1,11 @@
 # Data Center Grid Integration
 
-> Mohamed Shamseldein · Course 2.2 · https://mshams8.github.io/data-center-grid-integration/course/
+Provisional edition · independent human technical review pending · Course 2.3-provisional.1. Published online on December 9, 2026.
 
-Published December 7, 2026. Cite this course separately from the book.
-
-Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.
-
-## Interactive connection lab
-
-Assess a new connection at https://mshams8.github.io/data-center-grid-integration/course/#connection-lab. The illustrative inputs are editable. The four-step worked case uses the original 40 MW baseline.
-
-## Reading sequence
+- [Provisional PDF · 128 pages](../Data-Center-Grid-Integration.pdf)
+- [Cite this edition](assets/citations/course-2-3-provisional-1.json)
+- [Structured index](agent-index.json)
+- [Published book 1.13 archive](https://doi.org/10.5281/zenodo.24990934)
 
 - [Lesson 2 · Follow grid power to the rack](campus-power-paths.html)
 - [Lesson 10 · Identify what the new connection causes the system to build](capacity-and-investment.html)
@@ -26,21 +21,28 @@ Assess a new connection at https://mshams8.github.io/data-center-grid-integratio
 - [Lesson 6 · Match the mitigation to the limiting mechanism](select-mitigation.html)
 - [Lesson 1 · Read the demand behind a connection request](workload-and-demand.html)
 
-## Research resources
-
-- [Source-linked records and guides](index.html#research)
-- [Chapter and case index](agent-index.json)
-
-Interactive Engineering Edition · Fifteen interactive Python experiments. The 40 MW case ends with a local assessment report in Lesson 13 at https://mshams8.github.io/data-center-grid-integration/course/connection-decision.html#project
-
-## Added engineering experiments
-
-- Stagger AI workloads and inspect the spectrum https://mshams8.github.io/data-center-grid-integration/course/oscillations-and-shafts.html#cluster-timing
-- Sweep a shaft mode with and without a battery https://mshams8.github.io/data-center-grid-integration/course/oscillations-and-shafts.html#shaft-response
-- Compare software smoothing and storage https://mshams8.github.io/data-center-grid-integration/course/select-mitigation.html#smoothing-options
-
-These are teaching models. They do not establish compliance or a fatigue limit.
-
-## Field studies
-
-[Research library](https://mshams8.github.io/data-center-grid-integration/research-library.html) · [Three films and fifteen experiments](https://mshams8.github.io/data-center-grid-integration/studies.html) · [Book and course archive](https://doi.org/10.5281/zenodo.24990934)
+- [Laboratory catalogue](../labs/index.html)
+- [Global requirements tracker](../requirements/index.html)
+- [300 MW capstone](capstone-300.html)
+- [Model comparison and reproducibility package](../research/model-comparison/index.html)
+- [Campus import across UPS and cooling paths](campus-power-paths.html#experiment)
+- [Voltage dip, transfer and return](ride-through-and-return.html#experiment)
+- [Repeated dips and transfer counters](ride-through-and-return.html#dip-counter)
+- [How long can the DC link support the PSU?](../labs/bench.html?lab=dc-hold-up)
+- [Why a reported frequency can differ from the forcing frequency](oscillations-and-shafts.html#experiment)
+- [Staggered workload starts](oscillations-and-shafts.html#cluster-timing)
+- [Shaft response to periodic forcing](oscillations-and-shafts.html#shaft-response)
+- [Which oscillation survives the reporting rate?](../labs/bench.html?lab=sampled-spectrum)
+- [Screen voltage ride-through, retained power and recovery time](connection-assessment.html#voltage-screen)
+- [When does a steady-state voltage solution disappear?](../labs/bench.html?lab=weak-grid)
+- [BESS versus STATCOM under a current limit](select-mitigation.html#experiment)
+- [Workload smoothing and fast storage](select-mitigation.html#smoothing-options)
+- [Flexibility, state of charge and recovery](dispatch-and-recovery.html#experiment)
+- [PERC1 response to a voltage dip](models-and-validation.html#experiment)
+- [Fit parameters and test a held-out dip](models-and-validation.html#held-out-dip)
+- [How fast does frequency rise after demand falls?](../labs/bench.html?lab=frequency-response)
+- [Connection capacity and headroom](capacity-and-investment.html#experiment)
+- [Capacity reservation and billing](rates-and-recovery.html#experiment)
+- [Investment deferral value](investment-deferral.html#experiment)
+- [How much delivery risk can a deferral tolerate?](../labs/bench.html?lab=risk-deferral)
+- [Advanced capstone reference solution](capstone-data/solution.html)

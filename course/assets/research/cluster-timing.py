@@ -18,11 +18,11 @@ def solve(case):
             "rms_MW": sqrt((fund*fund + harm*harm)/2)}
 
 case = {
-    "groups": 1,
-    "shift": 5,
-    "tone": 0.5,
-    "peak": 1,
-    "third": 5
+    "groups": 3,
+    "shift": 120,
+    "tone": 2,
+    "peak": 4,
+    "third": 20
 }
 result = solve(case)
 if __name__ == "__main__":

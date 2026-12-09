@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d">
+<title id="t">From an application to studies and a connection decision</title><desc id="d">After baseline studies choose all triggered branches for thermal or voltage margin, dynamic transfer, or frequency-sensitive behavior. Recheck mitigation and carry operating limits into commissioning and monitoring.</desc>
+<defs><style>text{font:17px Arial,sans-serif;fill:#18313b}.b{font-weight:bold}.s{font-size:15px}.route{fill:none;stroke:#00716c;stroke-width:3}.block{fill:#eff6f5;stroke:#337774;stroke-width:2}</style></defs>
+<rect width="900" height="400" fill="#fff"/><rect class="block" x="188" y="10" width="524" height="62" rx="8"/><text class="b" text-anchor="middle" x="450" y="37">Application and baseline study</text><text class="s" text-anchor="middle" x="450" y="58">Build-out, topology, modes, signed criteria and credible outages</text>
+<path class="route" d="M450 72V113M151 131V113H749V131M450 113V131"/><text class="s" x="480" y="101">Select every relevant branch</text>
+<g><rect class="block" x="8" y="131" width="286" height="112" rx="8"/><text x="27" y="162" class="b">Network margin?</text><text class="s" x="27" y="190">AC contingencies, voltage margin,</text><text class="s" x="27" y="211">fault duty and protection settings</text></g>
+<g><rect class="block" x="307" y="131" width="286" height="112" rx="8"/><text x="326" y="162" class="b">Disturbance response?</text><text class="s" x="326" y="190">RMS voltage and frequency,</text><text class="s" x="326" y="211">protection, transfer and recovery</text></g>
+<g><rect class="block" x="606" y="131" width="286" height="112" rx="8"/><text x="625" y="162" class="b">Fast interaction or forcing?</text><text class="s" x="625" y="190">Spectra, impedance, EMT or</text><text class="s" x="625" y="211">coupled shaft analysis as needed</text></g>
+<path class="route" d="M151 243V269H749V243M450 243V291"/>
+<rect class="block" x="130" y="291" width="640" height="82" rx="8"/><text class="b" x="450" y="321" text-anchor="middle">Resolve each binding case, then test again</text><text class="s" x="450" y="349" text-anchor="middle">Mitigation or operating limit → acceptance evidence → monitoring and change control</text>
+</svg>

@@ -1,16 +1,11 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-> Mohamed Shamseldein · Book 1.13 · https://mshams8.github.io/data-center-grid-integration/
+Provisional edition · independent human technical review pending · Book 2.0-provisional.1. Published online on December 9, 2026.
 
-Published December 7, 2026. Cite the web edition, chapter title and URL. The DOI 10.5281/zenodo.24990934 identifies the 1.13 archive. [Reader PDF](https://mshams8.github.io/data-center-grid-integration/Data-Center-Grid-Integration.pdf)
-
-Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.
-
-## Interactive connection lab
-
-Assess a new connection at https://mshams8.github.io/data-center-grid-integration/#connection-lab. The illustrative inputs are editable. The four-step worked case uses the original 40 MW baseline.
-
-## Reading sequence
+- [Provisional PDF · 128 pages](Data-Center-Grid-Integration.pdf)
+- [Cite this edition](assets/citations/book-2-0-provisional-1.json)
+- [Structured index](agent-index.json)
+- [Published book 1.13 archive](https://doi.org/10.5281/zenodo.24990934)
 
 - [Appendix A · Worked quantities and assumptions](appendix-a.html)
 - [Appendix B · Commissioning and change record](appendix-b.html)
@@ -32,19 +27,28 @@ Assess a new connection at https://mshams8.github.io/data-center-grid-integratio
 - [Preface · Reading a connection request](preface.html)
 - [References · References and topic finder](references.html)
 
-## Research resources
-
-- [Source-linked records and guides](index.html#research)
-- [Chapter and case index](agent-index.json)
-
-## Added engineering experiments
-
-- Stagger AI workloads and inspect the spectrum https://mshams8.github.io/data-center-grid-integration/chapter-04.html#cluster-timing
-- Sweep a shaft mode with and without a battery https://mshams8.github.io/data-center-grid-integration/chapter-04.html#shaft-response
-- Compare software smoothing and storage https://mshams8.github.io/data-center-grid-integration/chapter-06.html#smoothing-options
-
-These are teaching models. They do not establish compliance or a fatigue limit.
-
-## Field studies
-
-[Research library](https://mshams8.github.io/data-center-grid-integration/research-library.html) · [Three films and fifteen experiments](https://mshams8.github.io/data-center-grid-integration/studies.html) · [Book and course archive](https://doi.org/10.5281/zenodo.24990934)
+- [Laboratory catalogue](labs/index.html)
+- [Global requirements tracker](requirements/index.html)
+- [300 MW capstone](course/capstone-300.html)
+- [Model comparison and reproducibility package](research/model-comparison/index.html)
+- [Campus import across UPS and cooling paths](course/campus-power-paths.html#experiment)
+- [Voltage dip, transfer and return](course/ride-through-and-return.html#experiment)
+- [Repeated dips and transfer counters](course/ride-through-and-return.html#dip-counter)
+- [How long can the DC link support the PSU?](labs/bench.html?lab=dc-hold-up)
+- [Why a reported frequency can differ from the forcing frequency](course/oscillations-and-shafts.html#experiment)
+- [Staggered workload starts](course/oscillations-and-shafts.html#cluster-timing)
+- [Shaft response to periodic forcing](course/oscillations-and-shafts.html#shaft-response)
+- [Which oscillation survives the reporting rate?](labs/bench.html?lab=sampled-spectrum)
+- [Screen voltage ride-through, retained power and recovery time](course/connection-assessment.html#voltage-screen)
+- [When does a steady-state voltage solution disappear?](labs/bench.html?lab=weak-grid)
+- [BESS versus STATCOM under a current limit](course/select-mitigation.html#experiment)
+- [Workload smoothing and fast storage](course/select-mitigation.html#smoothing-options)
+- [Flexibility, state of charge and recovery](course/dispatch-and-recovery.html#experiment)
+- [PERC1 response to a voltage dip](course/models-and-validation.html#experiment)
+- [Fit parameters and test a held-out dip](course/models-and-validation.html#held-out-dip)
+- [How fast does frequency rise after demand falls?](labs/bench.html?lab=frequency-response)
+- [Connection capacity and headroom](course/capacity-and-investment.html#experiment)
+- [Capacity reservation and billing](course/rates-and-recovery.html#experiment)
+- [Investment deferral value](course/investment-deferral.html#experiment)
+- [How much delivery risk can a deferral tolerate?](labs/bench.html?lab=risk-deferral)
+- [Advanced capstone reference solution](course/capstone-data/solution.html)

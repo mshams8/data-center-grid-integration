@@ -18,10 +18,10 @@ def solve(case):
             "shaft_torque_pu":torque, "generator_rpm_peak":3600*relative_speed/2}
 
 case = {
-    "tone": 1,
-    "natural": 1,
-    "damping": 0.5,
-    "response": 1,
+    "tone": 20,
+    "natural": 20,
+    "damping": 3,
+    "response": 10,
     "buffer": 1
 }
 result = solve(case)

@@ -1,0 +1,29 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Give the operating desk an enforceable limit",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "9",
+    "id": "course-2-3-provisional-1-lesson-9",
+    "edition": "Self-paced course 2.3-provisional.1",
+    "note": "Provisional edition · independent human technical review pending",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/operating-handover.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

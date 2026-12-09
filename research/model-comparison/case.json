@@ -1,0 +1,50 @@
+{
+  "case_id": "UPS-PCC-balanced-v1",
+  "base_mva": 100,
+  "base_kv_ll_rms": 13.8,
+  "frequency_hz": 60,
+  "ups_mva": 80,
+  "nominal_it_mw": 80,
+  "cooling_mw_at_nominal": 20,
+  "frequency_fixed": true,
+  "r_pu": 0.015,
+  "x_pu": 0.15,
+  "kp_pu": 0.18,
+  "i_max_pu": 1.2,
+  "cease_below_pu": 0.5,
+  "cease_dwell_s": 0.05,
+  "retained_fraction": 0.5,
+  "reconnect_wait_s": 0.1,
+  "reconnect_ramp_s": 0.4,
+  "start_s": 0.2,
+  "clear_s": 0.4,
+  "end_s": 1.2,
+  "scenarios": [
+    {
+      "id": "control",
+      "voltage": 1
+    },
+    {
+      "id": "dip-A",
+      "voltage": 0.7
+    },
+    {
+      "id": "dip-B",
+      "voltage": 0.4
+    }
+  ],
+  "steps_us": [
+    100,
+    50
+  ],
+  "gates": {
+    "undisturbed_peak_deviation_mw": 0.025,
+    "plateau_error_mw": 0.05,
+    "step_sensitivity_mw": 0.1,
+    "phase_current_sum_pu": 1e-8,
+    "power_balance_mw": 1e-7,
+    "final_grid_mw_error": 0.025,
+    "recovery_time_step_s": 0.001,
+    "voltage_or_ramp_timing": "source steps, dwell and release are aligned to integer sample boundaries for both registered steps"
+  }
+}

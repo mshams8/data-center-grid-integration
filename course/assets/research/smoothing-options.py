@@ -20,12 +20,12 @@ def solve(case):
             "battery_peak_MW":power, "swing_kWh":energy, "extra_minutes":minutes}
 
 case = {
-    "peak": 1,
-    "tone": 0.5,
-    "shape": 5,
-    "limit": 1,
-    "band": 1,
-    "overhead": 0.25
+    "peak": 20,
+    "tone": 5,
+    "shape": 50,
+    "limit": 10,
+    "band": 10,
+    "overhead": 0.75
 }
 result = solve(case)
 if __name__ == "__main__":

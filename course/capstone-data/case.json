@@ -1,0 +1,79 @@
+{
+  "case": "Cedar Campus",
+  "evidence": "All data are synthetic teaching assumptions",
+  "power_base": {
+    "system_MVA": 300,
+    "nominal_Hz": 60,
+    "IT_MW": 240,
+    "cooling_MW": 60,
+    "UPS_input_MVA": 240,
+    "power_factor": 1
+  },
+  "network": {
+    "corridor_intact_MW": 360,
+    "corridor_after_one_path_out_MW": 250,
+    "transformer_count": 2,
+    "transformer_MVA_each": 220,
+    "common_corridor_loss_MW_available": 0,
+    "independent_feeds": false
+  },
+  "dip": {
+    "duration_s": 0.15,
+    "voltage_pu": 0.5,
+    "UPS_input_current_command_pu": 1,
+    "UPS_input_current_ceiling_pu": 1.2,
+    "recovery_MW_per_s": 10,
+    "cooling_remains_grid_fed_MW": 60,
+    "UPS_battery_peak_MW": 130,
+    "UPS_usable_energy_MWh": 4,
+    "UPS_case_efficiency": 1
+  },
+  "oscillation": {
+    "peak_MW": 12,
+    "frequency_Hz": 2,
+    "sample_rate_Hz": 120,
+    "duration_s": 5,
+    "synthetic_residual_target_peak_MW": 3
+  },
+  "BESS": {
+    "AC_discharge_power_MW": 80,
+    "nameplate_MWh": 100,
+    "initial_SOC_percent": 80,
+    "reserve_SOC_percent": 20,
+    "one_way_discharge_efficiency": 0.95,
+    "sustained_response_h": 2,
+    "available_workload_shift_MW": 40
+  },
+  "contingency_window": {
+    "start_hour_local": 17,
+    "end_hour_local_exclusive": 19,
+    "duration_assumption": "Two-hour exercise only. A transformer outage may last longer.",
+    "workload_relief_basis": "Net reduction in AC PCC import at the same cooling and IT delivery boundary, relative to the stated no-dispatch profile. No auxiliary savings are credited.",
+    "reserve_rule": "The site BESS starts at 80% SOC and may not fall below 20%. Internal UPS storage is unavailable for this contingency service.",
+    "response_credit": "No post-trip overload duration is provided. Pre-position relief unless a separate transition and protection study supports corrective action.",
+    "recharge": "Charging efficiency and deferred-work rebound are unspecified; neither charging headroom nor repeat dispatch is guaranteed."
+  },
+  "economics": {
+    "currency": "constant USD",
+    "upgrade_MUSD": 120,
+    "annual_fee_MUSD": 4,
+    "discount_percent": 6,
+    "delay_years": 3,
+    "failure_percent": 10,
+    "emergency_premium_MUSD": 12,
+    "fee_and_upgrade_timing": "end of year, except immediate upgrade at t=0"
+  },
+  "limitations": [
+    "No real site, protection settings, field records or jurisdictional approval thresholds.",
+    "Treat transformer and corridor N-1 incidents independently, not as a simultaneous outage.",
+    "The short-duration UPS battery and site BESS are separate devices. The BESS is idle in the voltage-dip case.",
+    "The candidate upgrade is assumed to create sufficient capacity only for the economic comparison; detailed design and performance remain unverified."
+  ],
+  "recovery_sensitivity": {
+    "charge_efficiency": 0.95,
+    "AC_charge_limit_MW": 30,
+    "return_energy_ratio": 1,
+    "return_duration_h": 2,
+    "scope": "Illustrative separate scenario. At 19:00 both transformers and the network are restored. All 80 MWh of shifted net site work is repaid in two hours. No extra cooling or restart loss is assumed. Credit no rebound or charging headroom while the system remains constrained without new mitigation."
+  }
+}

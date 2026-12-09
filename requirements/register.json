@@ -25,7 +25,9 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://www.ieso.ca/Sector-Participants/Engagement-Initiatives/Engagements/Technical-Requirements-for-Large-Computational-Loads-Connecting-to-the-Ontario-Power-System",
       "locator": "Official engagement page.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "ON-MR",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Ontario",
@@ -51,7 +53,9 @@
       "cost_recovery": "Identify the connection facilities, expansion, customer contribution and financial security under the applicable code and agreement.",
       "primary_source": "https://www.oeb.ca/regulatory-rules-and-documents/rules-codes-and-requirements/transmission-system-code-tsc",
       "locator": "Sections 6.3 and 6.5; associated amendments.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "ON-TSC",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "NERC jurisdictions",
@@ -77,7 +81,22 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://www.nerc.com/globalassets/who-we-are/legal--regulatory/filings--orders/nerc-filings-to-ferc/2026/petition-for-approval-of-foundational-large-load-standards_signed.pdf",
       "locator": "The three standards in petition exhibits A1–A3 are CLO-001-1 (Computational Load Interconnection, Studies, & Modeling Data); CLO-002-1 (Computational Load Operational Data and Communications); CLO-003-1 (Computational Load Protection Coordination & Disturbance Monitoring).",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "NA-CLO",
+      "supporting_sources": [
+        {
+          "title": "NERC standards register",
+          "url": "https://www.nerc.com/standards/reliability-standards/clo"
+        },
+        {
+          "title": "Ontario Canadian filing",
+          "url": "https://www.nerc.com/who-we-are/regulatory/canadian-filings-orders/ontario"
+        },
+        {
+          "title": "Alberta Canadian filing",
+          "url": "https://www.nerc.com/who-we-are/regulatory/canadian-filings-orders/alberta"
+        }
+      ]
     },
     {
       "jurisdiction": "ERCOT",
@@ -86,7 +105,7 @@
       "status": "Issued code or decision",
       "effective_date": "1 December 2026 edition.",
       "applicability": "Large computational loads covered by the respective operating-guide sections.",
-      "voltage_capacity_thresholds": "Determine applicability separately for each provision; the planning-study threshold is a different test.",
+      "voltage_capacity_thresholds": "December Protocols §2: site aggregate peak ≥75 MW and at least 50% computational power-electronic demand. Check guide-specific exceptions.",
       "voltage_ride_through": "Use §2.15 for the applicable voltage-time envelope, recovery obligations and exceptions.",
       "frequency_ride_through": "Use the large computational load provisions of §2.6.4.",
       "ramp_rate": "Not verified for this instrument.",
@@ -101,16 +120,23 @@
       "resource_adequacy": "Not verified for this instrument.",
       "annual_energy": "Not verified for this instrument.",
       "cost_recovery": "Not verified for this instrument.",
-      "primary_source": "https://www.ercot.com/mktrules/guides/noperating/library",
+      "primary_source": "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
       "locator": "§2.6.4 frequency and §2.15 voltage; apply exceptions only where the section provides one.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "TX-NOG",
+      "supporting_sources": [
+        {
+          "title": "Nodal Protocols, December 2026 site definitions",
+          "url": "https://www.ercot.com/files/docs/2026/11/27/December-1-2026-Nodal-Protocols.pdf"
+        }
+      ]
     },
     {
       "jurisdiction": "PJM",
       "authority": "PJM / FERC",
       "instrument": "Fast Energization tariff filing ER27-531",
       "status": "Proposal or filing",
-      "effective_date": "Filed 16 November 2026. Consult the docket for subsequent orders and dates.",
+      "effective_date": "Filed 16 November 2026. Certain Part VIII and associated changes request 16 March 2027; other provisions request indefinite effective dates. Check implementing orders.",
       "applicability": "Proposed large-load transmission service and study process; retail service terms depend on the utility.",
       "voltage_capacity_thresholds": "Check the filed service category.",
       "voltage_ride_through": "Not verified for this instrument.",
@@ -127,9 +153,16 @@
       "resource_adequacy": "Not verified for this instrument.",
       "annual_energy": "Not verified for this instrument.",
       "cost_recovery": "Compare requested service, contracting entity and transmission charges with the serving utility’s retail obligations.",
-      "primary_source": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261116-er27-531-000.pdf",
+      "primary_source": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9997/20261116-er27-531-000.pdf",
       "locator": "Cover filing and proposed tariff attachments.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "PJ-FEP",
+      "supporting_sources": [
+        {
+          "title": "PJM docket identification and service notice",
+          "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261118-el26-67-000-el25-49-000-et-al-ad24-11-000-el25-20-000-er26-1479-000-er26-3537-000.pdf"
+        }
+      ]
     },
     {
       "jurisdiction": "PJM",
@@ -155,7 +188,9 @@
       "cost_recovery": "The minimum billing demand, contract ramp, security and early termination terms allocate under-use exposure. Chapter 11 works the example.",
       "primary_source": "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf",
       "locator": "P.U.C.O. No. 22, sheets 223-3–223-6.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "OH-DCT",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "MISO",
@@ -181,14 +216,16 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://www.misoenergy.org/engage/stakeholder-feedback/2026/pac-definition-of-large-load-proposal-and-requirements-pac-2024-1-20260225/",
       "locator": "Meeting material and formal feedback request.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "MI-PAC",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "European Union",
       "authority": "European Commission / relevant system operator",
       "instrument": "Regulation (EU) 2016/1388, Demand Connection Code",
       "status": "Issued code or decision",
-      "effective_date": "Entered into force 7 September 2016; check article-specific application and national implementation.",
+      "effective_date": "Entered into force 7 September 2016. Art. 59 provides for general application three years after publication on 18 August 2016, subject to the listed exceptions.",
       "applicability": "New transmission-connected demand facilities, distribution facilities/systems, and specified demand-response units. Existing installations have distinct applicability rules.",
       "voltage_capacity_thresholds": "Articles 3–4 determine scope; voltage level alone is insufficient.",
       "voltage_ride_through": "Art. 13 specifies voltage operating ranges for covered installations. Check the relevant synchronous area.",
@@ -207,14 +244,25 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://eur-lex.europa.eu/eli/reg/2016/1388/oj",
       "locator": "Arts. 3–4 and 12–15; Title IV compliance.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "EU-DCC",
+      "supporting_sources": [
+        {
+          "title": "Official Journal article and annex tables",
+          "url": "https://eur-lex.europa.eu/eli/reg/2016/1388/oj/eng"
+        },
+        {
+          "title": "Adopted Official Journal PDF, UK public archive",
+          "url": "https://www.legislation.gov.uk/eur/2016/1388/pdfs/eur_20161388_adopted_en.pdf"
+        }
+      ]
     },
     {
       "jurisdiction": "Great Britain",
       "authority": "NESO / Ofgem",
       "instrument": "Grid Code change GC0104",
       "status": "Issued code or decision",
-      "effective_date": "Implemented modification. Confirm the consolidated code issue for a new application.",
+      "effective_date": "GC0104 implemented 7 September 2018. Consolidated text examined at issue 6 revision 47, 29 October 2026.",
       "applicability": "GB implementation of the Demand Connection Code for affected demand facilities and distribution systems.",
       "voltage_capacity_thresholds": "Use the definitions and connection agreement for the site.",
       "voltage_ride_through": "Not verified for this instrument.",
@@ -232,8 +280,19 @@
       "annual_energy": "Not verified for this instrument.",
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://www.neso.energy/industry-information/codes/gc/modifications/gc0104-eu-connection-codes-gb-implementation-demand-connection-code",
-      "locator": "GC0104 decision and approved legal text.",
-      "last_verification": "2026-12-09"
+      "locator": "Ofgem GC0104 decision p. 1; consolidated Grid Code issue 6 rev. 47 ECC.3.1(c) and ECC.6.1.2.1.1–4.",
+      "last_verification": "2026-12-09",
+      "id": "GB-GC",
+      "supporting_sources": [
+        {
+          "title": "Ofgem GC0104 decision and implementation date",
+          "url": "https://www.neso.energy/document/125221/download"
+        },
+        {
+          "title": "Consolidated issue 6 revision 47",
+          "url": "https://www.neso.energy/document/389341/download"
+        }
+      ]
     },
     {
       "jurisdiction": "Ireland",
@@ -259,7 +318,9 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf",
       "locator": "§§3.4–3.5, pp. 61 and 69; examine scope and exceptions.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "IE-CRU",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Ireland",
@@ -285,7 +346,9 @@
       "cost_recovery": "Under the cited least-cost design, the customer pays 50% of chargeable connection works. Alternative designs and deep reinforcement have different treatment.",
       "primary_source": "https://www.eirgrid.ie/industry/customer-information/connection-charges-and-security",
       "locator": "Connection charging methodology, least-cost design and bonds.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "IE-CH",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Germany",
@@ -297,7 +360,7 @@
       "voltage_capacity_thresholds": "Read alongside VDE-AR-N 4120/4130 and the project agreement.",
       "voltage_ride_through": "Review behaviour during grid faults.",
       "frequency_ride_through": "Discuss grid-compatible behaviour during frequency changes.",
-      "ramp_rate": "The position paper calls for smooth changes at the grid connection during normal operation, startup and shutdown. Section 2.6.3 calls for the network operator to specify the ramp for starting or stopping computing workloads or their power consumption. Section 2.6.1 gives a distinct 10-second limit on sudden demand changes.",
+      "ramp_rate": "The position paper calls for smooth changes at the grid connection during normal operation, startup and shutdown. Section 2.6.3 calls for the network operator to specify the ramp for starting or stopping computing workloads or their power consumption. Section 2.6.1 gives a distinct criterion for abrupt changes evaluated over ten seconds.",
       "restoration": "Assess prompt restoration of active demand after clearance.",
       "demand_variability": "Assess short-duration changes in power.",
       "oscillations": "Not verified for this instrument.",
@@ -311,7 +374,9 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://www.netztransparenz.de/de-de/%C3%9Cber-uns/Studien-und-Positionspapiere/Technische-Anforderungen-f%C3%BCr-den-Anschluss-von-Rechenzentren-16102026",
       "locator": "Four-TSO position paper, pp. 3–4 and sections 2.6–2.6.3, printed p. 10.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "DE-TSO",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Netherlands",
@@ -337,14 +402,16 @@
       "cost_recovery": "The user pays for the contracted hours under this product. Establish which tariff and transport right apply to the site.",
       "primary_source": "https://www.acm.nl/system/files/documents/overzicht-netcongestiemaatregelen-acm.pdf",
       "locator": "ACM overview dated 30 April 2025, §2.3.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "NL-ACM",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Australia",
       "authority": "Australian Energy Market Commission",
       "instrument": "National Electricity Rules, Schedule 5.3",
       "status": "Issued code or decision",
-      "effective_date": "Check the NER version and access standard that apply at the connection date.",
+      "effective_date": "Schedule 5.3 reference; see the separately recorded amendment Rule 2026 No. 10 and its transitional conditions.",
       "applicability": "Customer load connections within the National Electricity Market, subject to the Rules.",
       "voltage_capacity_thresholds": "Obtain connection-specific access standards and negotiated terms.",
       "voltage_ride_through": "Not verified for this instrument.",
@@ -363,14 +430,16 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://energy-rules.aemc.gov.au/ner/851/969828",
       "locator": "Schedule 5.3, technical connection requirements for loads.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "AU-NER",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Australia",
       "authority": "Australian Energy Market Operator",
       "instrument": "Interim guideline for connection of inverter-based loads",
       "status": "Guidance or stakeholder material",
-      "effective_date": "Consultation issued 19 November 2026; submissions close 17 December 2026. A consultation deadline is not an effective date.",
+      "effective_date": "AEMO published interim guidance 19 November 2026; comments close 17 December 2026. The interim guidance and the binding rule have separate status.",
       "applicability": "Proponents and connecting networks studying inverter-based demand.",
       "voltage_capacity_thresholds": "Confirm the scope of the current notice and connection agreement.",
       "voltage_ride_through": "Not verified for this instrument.",
@@ -389,7 +458,9 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://www.aemo.com.au/consultations/current-and-closed-consultations/interim-guideline-for-connection-of-inverter-based-loads",
       "locator": "Consultation and downloadable technical material.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "AU-GUIDE",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Singapore",
@@ -415,7 +486,9 @@
       "cost_recovery": "Check charges for intake facilities, dedicated works and recurring contracted capacity against the offer.",
       "primary_source": "https://www.spgroup.com.sg/dam/jcr%3A66289889-80d2-4559-a479-a804d5323f19/How%2520to%2520Apply%2520for%2520Electricity%2520Connection.pdf",
       "locator": "Connection schemes, transmission charges and Appendix 35.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "SG-SP",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Saudi Arabia",
@@ -441,7 +514,9 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://www.se.com.sa/-/media/sec/About-Us/National-Grid-SA/Saudi-Arabian-Grid-Code-Guide/English/SAGC-Grid-Code-May-2026.ashx",
       "locator": "Chapter 2, especially §§2.4 and 2.13.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "SA-GC",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "Saudi Arabia",
@@ -467,7 +542,9 @@
       "cost_recovery": "Separate study and engineering fees from the price of works in the connection offer.",
       "primary_source": "https://sera.gov.sa/-/media/4a51a8ff4b5a45609033cfb7fea9d644.ashx",
       "locator": "Transmission connection fees, table 3.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "SA-FEE",
+      "supporting_sources": []
     },
     {
       "jurisdiction": "United Arab Emirates",
@@ -493,7 +570,1843 @@
       "cost_recovery": "Not verified for this instrument.",
       "primary_source": "https://www.doe.gov.ae/-/media/Project/DOE/Department-Of-Energy/Media-Center-Publications/Codes/2022Electricity-Transmission-Code-Version-30.pdf",
       "locator": "Connection Conditions and Planning Code; identify the user class before applying technical limits.",
-      "last_verification": "2026-12-09"
+      "last_verification": "2026-12-09",
+      "id": "AE-TC",
+      "supporting_sources": []
+    },
+    {
+      "jurisdiction": "PJM",
+      "authority": "PJM / FERC",
+      "instrument": "Computational-load ride-through filing ER27-522",
+      "status": "Proposal or filing",
+      "effective_date": "Filed 16 November 2026; 16 January 2027 requested. Acceptance and commencement are unconfirmed.",
+      "applicability": "Eligible Customers taking transmission service for an applicable new or existing Large Computational Load.",
+      "voltage_capacity_thresholds": "A Large Load also needs at least 25 MW of maximum load served through power-electronic conversion equipment under the proposed definition.",
+      "voltage_ride_through": "PJM proposes to place numerical minima in its manuals.",
+      "frequency_ride_through": "The filing proposes a manual-based floor for frequency ride-through.",
+      "ramp_rate": "Not verified for this instrument.",
+      "restoration": "Not verified for this instrument.",
+      "demand_variability": "Not verified for this instrument.",
+      "oscillations": "Not verified for this instrument.",
+      "power_quality": "Not verified for this instrument.",
+      "reactive_power": "Not verified for this instrument.",
+      "modelling": "Not verified for this instrument.",
+      "commissioning": "Not verified for this instrument.",
+      "monitoring": "Not verified for this instrument.",
+      "resource_adequacy": "Not verified for this instrument.",
+      "annual_energy": "Not verified for this instrument.",
+      "cost_recovery": "Not verified for this instrument.",
+      "primary_source": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261116-er27-522-000.pdf",
+      "locator": "Transmittal §§III.A–B and effective-date request; proposed Tariff Part III §28.2.",
+      "last_verification": "2026-12-09",
+      "id": "PJ-RIDE",
+      "supporting_sources": [
+        {
+          "title": "PJM docket identification and service notice",
+          "url": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261118-el26-67-000-el25-49-000-et-al-ad24-11-000-el25-20-000-er26-1479-000-er26-3537-000.pdf"
+        },
+        {
+          "title": "FERC docket ER27-522",
+          "url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=ER27-522"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "MISO",
+      "authority": "MISO / FERC",
+      "instrument": "Large Load Planning Request and cost-recovery filing ER27-526",
+      "status": "Proposal or filing",
+      "effective_date": "Filed 16 November 2026; 14 February 2027 requested. Tariff sheet dates in the filing express the request.",
+      "applicability": "Large Load transmission customer under the proposed process.",
+      "voltage_capacity_thresholds": "50 MW or more at one substation, including specified aggregation.",
+      "voltage_ride_through": "Not verified for this instrument.",
+      "frequency_ride_through": "Not verified for this instrument.",
+      "ramp_rate": "Not verified for this instrument.",
+      "restoration": "Not verified for this instrument.",
+      "demand_variability": "Not verified for this instrument.",
+      "oscillations": "Not verified for this instrument.",
+      "power_quality": "Not verified for this instrument.",
+      "reactive_power": "Not verified for this instrument.",
+      "modelling": "Not verified for this instrument.",
+      "commissioning": "Not verified for this instrument.",
+      "monitoring": "Not verified for this instrument.",
+      "resource_adequacy": "Not verified for this instrument.",
+      "annual_energy": "Not verified for this instrument.",
+      "cost_recovery": "The proposed agreements distinguish upgrades inside and outside the transmission pricing zone.",
+      "primary_source": "https://cdn.misoenergy.org/2026-11-16_Docket%20No.%20ER27-526-000796625.pdf",
+      "locator": "Proposed Module A §1.L; Attachment FF §D.1.c; transmittal pp. 12–13, 26.",
+      "last_verification": "2026-12-09",
+      "id": "MI-LLPR",
+      "supporting_sources": [
+        {
+          "title": "FERC docket ER27-526",
+          "url": "https://elibrary.ferc.gov/eLibrary/docketsheet?docket_number=ER27-526"
+        },
+        {
+          "title": "Separate reliability filing ER26-3650, accession 20261201-3053",
+          "url": "https://elibrary.ferc.gov/eLibrary/docinfo?accession_Number=20261201-3053"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Australia",
+      "authority": "Australian Energy Market Commission",
+      "instrument": "Improving the NEM access standards – Package 2, Rule 2026 No. 10",
+      "status": "Issued code or decision",
+      "effective_date": "Commenced 12 November 2026. Some already accepted technical requirements have transitional treatment to 12 May 2027.",
+      "applicability": "Inverter-based loads in the National Electricity Market; network and application stage affect applicability.",
+      "voltage_capacity_thresholds": "30 MW nameplate marks the automatic large-IBL threshold; smaller plants may be included by network assessment.",
+      "voltage_ride_through": "S5.3.13 sets disturbance access standards.",
+      "frequency_ride_through": "S5.3.12 addresses frequency disturbances.",
+      "ramp_rate": "Not verified for this instrument.",
+      "restoration": "Not verified for this instrument.",
+      "demand_variability": "Not verified for this instrument.",
+      "oscillations": "S5.3.14 addresses detecting and responding to unstable operation.",
+      "power_quality": "Not verified for this instrument.",
+      "reactive_power": "Not verified for this instrument.",
+      "modelling": "Check system-strength and modelling provisions and negotiated standards.",
+      "commissioning": "Not verified for this instrument.",
+      "monitoring": "Not verified for this instrument.",
+      "resource_adequacy": "Not verified for this instrument.",
+      "annual_energy": "Not verified for this instrument.",
+      "cost_recovery": "Not verified for this instrument.",
+      "primary_source": "https://www.aemc.gov.au/sites/default/files/2026-11/final_determination_-_rule_change.pdf",
+      "locator": "ERC0394 final determination §§3, 5, 7 and 9; NER S5.3.1a and S5.3.11–14.",
+      "last_verification": "2026-12-09",
+      "id": "AU-R10",
+      "supporting_sources": [
+        {
+          "title": "Notice of making and commencement",
+          "url": "https://www.aemc.gov.au/sites/default/files/2026-11/ERC0394%20-%20Notice%20under%20National%20Electricity%20Law%20-%2020261112.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Ireland",
+      "authority": "Commission for Regulation of Utilities / EirGrid",
+      "instrument": "MPID 345 demand fault ride-through, RoCoF and active-power recovery",
+      "status": "Issued code or decision",
+      "effective_date": "CRU2026145 issued 22 September 2026. Grid Code change effective five weeks later, 27 October 2026.",
+      "applicability": "All current and future transmission-connected demand facilities in Ireland.",
+      "voltage_capacity_thresholds": "The connection class governs; do not use the CRU large-energy-user policy’s MVA threshold here.",
+      "voltage_ride_through": "Check the approved fault-voltage profile and the facility’s connection-point response.",
+      "frequency_ride_through": "Not verified for this instrument.",
+      "ramp_rate": "Not verified for this instrument.",
+      "restoration": "Assess measured active demand against the post-fault recovery requirement.",
+      "demand_variability": "Not verified for this instrument.",
+      "oscillations": "Not verified for this instrument.",
+      "power_quality": "Not verified for this instrument.",
+      "reactive_power": "Not verified for this instrument.",
+      "modelling": "Not verified for this instrument.",
+      "commissioning": "Not verified for this instrument.",
+      "monitoring": "Not verified for this instrument.",
+      "resource_adequacy": "Not verified for this instrument.",
+      "annual_energy": "Not verified for this instrument.",
+      "cost_recovery": "Not verified for this instrument.",
+      "primary_source": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/Grid_Code_Modification_MPID_345Compliance_and_Derogation_Framework_Decision_Paper.pdf",
+      "locator": "CRU2026145 §2 items 1–3, §§2.2.2 and 2.3; approved compliance and derogation framework.",
+      "last_verification": "2026-12-09",
+      "id": "IE-MPID",
+      "supporting_sources": [
+        {
+          "title": "CRU approval and effective date",
+          "url": "https://www.cru.ie/en-ie/publications/29222/"
+        }
+      ]
+    }
+  ],
+  "provisions": [
+    {
+      "id": "NA-CLO-01",
+      "instrument_id": "NA-CLO",
+      "topic": "modelling",
+      "state": "Verified text",
+      "clause": "Petition Exhibit A1, CLO-001-1 §A.4 and R4.1–4.4, R5, R7",
+      "interpretation": "For a new site or a qualified change, study affected systems and applicable criteria; R4.3 identifies steady-state, short-circuit and dynamics studies as necessary. The owner cooperates and provides data; the planning coordinator defines qualified change.",
+      "application_or_exception": "Proposed site applicability combines at least 50 MW connected load with equipment connected at 100 kV or higher from one or more points. Check local governmental approval and the implementation plan.",
+      "connection": [],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 50,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": {
+        "unit": "kV",
+        "minimum": 100,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "source": "https://www.nerc.com/globalassets/who-we-are/legal--regulatory/filings--orders/nerc-filings-to-ferc/2026/petition-for-approval-of-foundational-large-load-standards_signed.pdf",
+      "version_or_date": "NERC filed all three proposed standards with FERC on November 16, 2026. On December 9, 2026, the NERC standards register lists all three as filed and pending regulatory approval.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "NA-CLO-02",
+      "instrument_id": "NA-CLO",
+      "topic": "modelling",
+      "state": "No explicit provision in cited passage",
+      "clause": "CLO-001-1 R4.3",
+      "interpretation": "This study clause supplies no numerical fault-level cutoff for dispensing with EMT assessment.",
+      "application_or_exception": "That observation concerns R4.3 only. Other study, model-data or jurisdictional obligations may apply.",
+      "connection": [],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 50,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": {
+        "unit": "kV",
+        "minimum": 100,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "source": "https://www.nerc.com/globalassets/who-we-are/legal--regulatory/filings--orders/nerc-filings-to-ferc/2026/petition-for-approval-of-foundational-large-load-standards_signed.pdf",
+      "version_or_date": "NERC filed all three proposed standards with FERC on November 16, 2026. On December 9, 2026, the NERC standards register lists all three as filed and pending regulatory approval.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "NA-CLO-03",
+      "instrument_id": "NA-CLO",
+      "topic": "monitoring",
+      "state": "Verified text",
+      "clause": "Petition Exhibit A3, CLO-003-1 R1–R10 and its implementation plan pp. 3–4",
+      "interpretation": "R1–R8 address disturbance data and equipment; R9–R10 address protection coordination. Proposed phase-in periods depend on site in-service date and requirement.",
+      "application_or_exception": "Approval and compliance dates differ. The implementation plan gives 36 months for qualifying existing sites for R1–8 and a 15-month/in-service rule for new sites; extensions have conditions.",
+      "connection": [],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 50,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": {
+        "unit": "kV",
+        "minimum": 100,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "source": "https://www.nerc.com/globalassets/who-we-are/legal--regulatory/filings--orders/nerc-filings-to-ferc/2026/petition-for-approval-of-foundational-large-load-standards_signed.pdf",
+      "version_or_date": "NERC filed all three proposed standards with FERC on November 16, 2026. On December 9, 2026, the NERC standards register lists all three as filed and pending regulatory approval.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "TX-NOG-01",
+      "instrument_id": "TX-NOG",
+      "topic": "voltage_ride_through",
+      "state": "Verified text",
+      "clause": "December Guide §2.15(1)–(3), Table A and (3)(a)–(c), pp. 2-76–2-79",
+      "interpretation": "At the service delivery point (or specified co-located resource POIB) the RMS-voltage minimum is 0.50 s at 0.50–<0.80 pu, 0.25 s at 0.35–<0.50 and 0.15 s below 0.35 pu.",
+      "application_or_exception": "Apply the dated grandfathering, construction/security and study conditions; qualifying later modifications remove the exemption. Cooling/mechanical load may trip below 0.35 pu. Restoration duties depend on disturbance and site dates.",
+      "connection": [],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 75,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
+      "version_or_date": "1 December 2026 edition.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "TX-NOG-02",
+      "instrument_id": "TX-NOG",
+      "topic": "frequency_ride_through",
+      "state": "Verified text",
+      "clause": "December Guide §2.6.4(1)–(6), Table A, pp. 2-38–2-40",
+      "interpretation": "At 57.5–<58.8 Hz and >61.2–63.0 Hz, the minimum is 299 s. The continuous band is 58.8–61.2 Hz. Beyond the outer bands the facility may ride through or trip.",
+      "application_or_exception": "The grandfathering and qualifying-modification clauses apply. UFLS-program or ancillary-service actions that require a reduction or trip are exceptions. Read the current, power and internal-transfer conditions separately.",
+      "connection": [],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 75,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
+      "version_or_date": "1 December 2026 edition.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "TX-NOG-03",
+      "instrument_id": "TX-NOG",
+      "topic": "restoration",
+      "state": "Verified text",
+      "clause": "§2.15(3)(c), printed pp. 2-78–2-79",
+      "interpretation": "After a required voltage ride-through below 0.80 pu, restore at least 90% of the pre-event grid consumption within two seconds after voltage recovers above 0.90 pu.",
+      "application_or_exception": "The clause adjusts the compliance calculation for qualifying tripped cooling below 0.35 pu; see date- and capability-specific subclauses.",
+      "connection": [],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 75,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
+      "version_or_date": "1 December 2026 edition.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "TX-NOG-04",
+      "instrument_id": "TX-NOG",
+      "topic": "voltage_ride_through",
+      "state": "Verified text",
+      "clause": "Nodal Protocols §2, definitions of Large Load and Large Computational Load",
+      "interpretation": "The single-site aggregate peak must be at least 75 MW behind one or more common POIs or service delivery points; computational power-electronic load must make up at least half of site demand.",
+      "application_or_exception": "A numerical MW screen alone cannot establish LCL status.",
+      "connection": [],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 75,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.ercot.com/files/docs/2026/11/27/December-1-2026-Nodal-Protocols.pdf",
+      "version_or_date": "ERCOT Nodal Protocols, 1 December 2026",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "PJ-FEP-01",
+      "instrument_id": "PJ-FEP",
+      "topic": "modelling",
+      "state": "Verified text",
+      "clause": "ER27-531 transmittal §III.B, proposed Tariff Part VIII; §V effective date",
+      "interpretation": "The proposed Fast Energization Process studies eligible generation and load together. Its timing and service qualification are distinct from an individual facility’s operating envelope.",
+      "application_or_exception": "16 March 2027 is requested for specific revisions; other dates were left indefinite. Review the prescribed service and any superseding order.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9997/20261116-er27-531-000.pdf",
+      "version_or_date": "Filed 16 November 2026. Certain Part VIII and associated changes request 16 March 2027; other provisions request indefinite effective dates. Check implementing orders.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "PJ-RIDE-01",
+      "instrument_id": "PJ-RIDE",
+      "topic": "voltage_ride_through",
+      "state": "Verified text",
+      "clause": "ER27-522 transmittal §§III.A–B; proposed Part III §28.2",
+      "interpretation": "PJM proposes manual-based voltage and frequency ride-through floors for eligible transmission customers serving existing or new Large Computational Loads.",
+      "application_or_exception": "The 50 MW Large Load test and the proposed ≥25 MW power-electronic component test are distinct. Owners may require tighter terms under the clause.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 50,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261116-er27-522-000.pdf",
+      "version_or_date": "Filed 16 November 2026; 16 January 2027 requested. Acceptance and commencement are unconfirmed.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "PJ-RIDE-02",
+      "instrument_id": "PJ-RIDE",
+      "topic": "frequency_ride_through",
+      "state": "No explicit provision in cited passage",
+      "clause": "ER27-522, proposed Part III §28.2",
+      "interpretation": "This proposed tariff paragraph delegates the numerical minima to PJM manuals. It supplies no frequency-duration coordinates for a plot.",
+      "application_or_exception": "This finding is limited to §28.2. A site agreement, manual or later approved revision may supply additional criteria.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 50,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261116-er27-522-000.pdf",
+      "version_or_date": "Filed 16 November 2026; 16 January 2027 requested. Acceptance and commencement are unconfirmed.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "OH-DCT-01",
+      "instrument_id": "OH-DCT",
+      "topic": "cost_recovery",
+      "state": "Utility or site-specific",
+      "clause": "Ohio Power Schedule DCT, sheets 223-1–223-6, applicability and minimum billing demand",
+      "interpretation": "For qualifying new loads over 25,000 kW, billing provisions use contract capacity, specified aggregation and minimum charges.",
+      "application_or_exception": "AEP Ohio service territory and the customer's contract control. This tariff cannot be applied to every PJM customer.",
+      "connection": [],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 25,
+        "maximum": null,
+        "lower_inclusive": false,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf",
+      "version_or_date": "November 2026 tariff compilation; check the applicable service agreement.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "MI-PAC-01",
+      "instrument_id": "MI-PAC",
+      "topic": "modelling",
+      "state": "Verified text",
+      "clause": "25 February 2026 PAC feedback request, Requirements Slide 7",
+      "interpretation": "MISO requested stakeholder feedback on a strawman definition and requirements slide; feedback was due March 18.",
+      "application_or_exception": "The consultation establishes no effective connection threshold; check subsequent tariff filings and orders.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://www.misoenergy.org/engage/stakeholder-feedback/2026/pac-definition-of-large-load-proposal-and-requirements-pac-2024-1-20260225/",
+      "version_or_date": "Stakeholder feedback dated 25 February 2026.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "MI-LLPR-01",
+      "instrument_id": "MI-LLPR",
+      "topic": "cost_recovery",
+      "state": "Verified text",
+      "clause": "ER27-526 proposed Module A §1.L, Attachment FF §D.1.c; transmittal §§III–IV, pp. 12–13 and 26",
+      "interpretation": "The proposed large-load definition covers 50 MW or more at one substation under specified ownership or coordinated load control. Separate agreements allocate upgrades inside and outside the pricing zone; financial security is proposed.",
+      "application_or_exception": "Use the November filing and its requested date. ER26-3650 on reliability requirements has a separate docket and effective-status inquiry.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 50,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://cdn.misoenergy.org/2026-11-16_Docket%20No.%20ER27-526-000796625.pdf",
+      "version_or_date": "Filed 16 November 2026; 14 February 2027 requested. Tariff sheet dates in the filing express the request.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "EU-DCC-01",
+      "instrument_id": "EU-DCC",
+      "topic": "frequency_ride_through",
+      "state": "Verified text",
+      "clause": "Regulation 2016/1388, Arts. 3–4, 12(1), Annex I, Art. 59",
+      "interpretation": "Covered transmission-connected demand/distribution facilities and distribution systems must remain connected over the synchronous-area ranges. For example, Ireland/Northern Ireland has a 90-minute minimum from 47.5 to 48.5 Hz.",
+      "application_or_exception": "Account for existing-facility provisions and the relevant TSO’s longer or wider agreed ranges. Art. 59 separates entry into force from general application three years after publication.",
+      "connection": [],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/1388/oj/eng",
+      "version_or_date": "Entered into force 7 September 2016. Art. 59 provides for general application three years after publication on 18 August 2016, subject to the listed exceptions.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "EU-DCC-02",
+      "instrument_id": "EU-DCC",
+      "topic": "voltage_ride_through",
+      "state": "Verified text",
+      "clause": "Art. 13(1), Annex II first table, Continental Europe (110 to <300 kV voltage base)",
+      "interpretation": "The Continental Europe operating range is 0.90–1.118 pu for unlimited time; in the next band up to 1.15 pu, the TSO specifies 20 to 60 minutes.",
+      "application_or_exception": "These are operating ranges by synchronous area and reference voltage. They do not provide an equivalent sub-second fault sag criterion; do not overlay them with the North American sag plot.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": null,
+      "voltage": {
+        "unit": "kV",
+        "minimum": 110,
+        "maximum": 300,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/1388/oj/eng",
+      "version_or_date": "Entered into force 7 September 2016. Art. 59 provides for general application three years after publication on 18 August 2016, subject to the listed exceptions.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "EU-DCC-03",
+      "instrument_id": "EU-DCC",
+      "topic": "voltage_ride_through",
+      "state": "Non-applicable",
+      "clause": "Art. 4(1)–(2)",
+      "interpretation": "The code generally excludes existing facilities unless the specified modernization or regulatory extension process applies.",
+      "application_or_exception": "Check the original connection and final binding purchase contract dates, notification and the relevant decision. Existing status alone does not resolve each case.",
+      "connection": [],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/1388/oj/eng",
+      "version_or_date": "Entered into force 7 September 2016. Art. 59 provides for general application three years after publication on 18 August 2016, subject to the listed exceptions.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "GB-GC-01",
+      "instrument_id": "GB-GC",
+      "topic": "frequency_ride_through",
+      "state": "Verified text",
+      "clause": "Grid Code issue 6 rev. 47, ECC.3.1(c), ECC.6.1.2.1.1–4",
+      "interpretation": "For applicable users, including Non-Embedded Customers classified as EU Code Users, 49–51 Hz requires continuous operation and the adjacent 47.5–49 and 51–51.5 Hz bands require at least 90 minutes.",
+      "application_or_exception": "Use the GB Grid Code's defined user class and agreement. ECC.6.1.2.1.3–4 governs frequency disconnection and any wider ranges. GC0104 was implemented on 7 September 2018.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://www.neso.energy/document/389341/download",
+      "version_or_date": "GC0104 implemented 7 September 2018. Consolidated text examined at issue 6 revision 47, 29 October 2026.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "IE-CRU-01",
+      "instrument_id": "IE-CRU",
+      "topic": "resource_adequacy",
+      "state": "Verified text",
+      "clause": "CRU/2025236 §§3.2–3.4 and decision summary pp. 3–4",
+      "interpretation": "At 1 to below 10 MVA MIC the applicant supplies derated autoproducer capacity matching MIC. At 10 MVA or more dispatchable onsite/proximate generation or storage must cover MIC on the stated derated basis and be separately connected and metered.",
+      "application_or_exception": "Connection and ramp-up depend on delivery. Consider market participation, eligible renewable contribution and the system operator’s site assessment. MIC is expressed in MVA.",
+      "connection": [],
+      "capacity": {
+        "unit": "MVA",
+        "minimum": 1,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf",
+      "version_or_date": "Decision issued 12 December 2025.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "IE-CRU-02",
+      "instrument_id": "IE-CRU",
+      "topic": "annual_energy",
+      "state": "Verified text",
+      "clause": "CRU/2025236 §3.5, decision summary p. 5",
+      "interpretation": "At/above the 1 MVA de-minimis level the policy calls for additional Irish renewable electricity covering at least 80% of annual demand, with a six-year glide path from energisation.",
+      "application_or_exception": "This is an annual energy obligation alongside separate derated capacity requirements. Confirm the project stage, evidence and how the system operator implements the decision.",
+      "connection": [],
+      "capacity": {
+        "unit": "MVA",
+        "minimum": 1,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf",
+      "version_or_date": "Decision issued 12 December 2025.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "IE-CRU-03",
+      "instrument_id": "IE-CRU",
+      "topic": "resource_adequacy",
+      "state": "Non-applicable",
+      "clause": "CRU/2025236 §3.2, de-minimis provision",
+      "interpretation": "Sites below 1 MVA MIC do not face the policy’s extra generation and renewable-electricity provisions.",
+      "application_or_exception": "System operators still assess whether the connection can be accommodated.",
+      "connection": [],
+      "capacity": {
+        "unit": "MVA",
+        "minimum": 0,
+        "maximum": 1,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/CRU2025236_Large_Energy_User_connection_policy_decision_paper.pdf",
+      "version_or_date": "Decision issued 12 December 2025.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "AU-R10-01",
+      "instrument_id": "AU-R10",
+      "topic": "modelling",
+      "state": "Verified text",
+      "clause": "Rule 2026 No. 10, S5.3.1a(a1)(2)(i) and S5.3.11; determination §§3 and 7.1",
+      "interpretation": "All Schedule 5.3 access standards apply automatically to an IBL with nameplate rating of at least 30 MW. Chapter 5 provides for access-standard negotiation.",
+      "application_or_exception": "For smaller IBLs, the network service provider has discretion on adverse impacts. Clusters can still attract S5.3.11. Transitional acceptance matters.",
+      "connection": [
+        "Transmission",
+        "Distribution"
+      ],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 30,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.aemc.gov.au/sites/default/files/2026-11/final_determination_-_rule_change.pdf",
+      "version_or_date": "Commenced 12 November 2026. Some already accepted technical requirements have transitional treatment to 12 May 2027.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "AU-R10-02",
+      "instrument_id": "AU-R10",
+      "topic": "oscillations",
+      "state": "Utility or site-specific",
+      "clause": "S5.3.1a(a1)(2)(i)(B), S5.3.14; determination §§3, 7",
+      "interpretation": "The network service provider can apply provisions to smaller inverter-based loads based on impact, electrical proximity and configuration.",
+      "application_or_exception": "Check whether the negotiated standard includes instability monitoring for this site.",
+      "connection": [
+        "Transmission",
+        "Distribution"
+      ],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 0,
+        "maximum": 30,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.aemc.gov.au/sites/default/files/2026-11/final_determination_-_rule_change.pdf",
+      "version_or_date": "Commenced 12 November 2026. Some already accepted technical requirements have transitional treatment to 12 May 2027.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "AU-R10-03",
+      "instrument_id": "AU-R10",
+      "topic": "frequency_ride_through",
+      "state": "Verified text",
+      "clause": "Rule 2026 No. 10, S5.3.12; determination §§5 and 9",
+      "interpretation": "Apply the access-standard framework to the specific disturbance and plant response. The rule commenced on 12 November 2026.",
+      "application_or_exception": "Applicants with accepted technical requirements under 5.3.4A may qualify for the six-month transition ending 12 May 2027. Automatic, minimum and negotiated standards have distinct purposes.",
+      "connection": [
+        "Transmission",
+        "Distribution"
+      ],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 30,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.aemc.gov.au/sites/default/files/2026-11/final_determination_-_rule_change.pdf",
+      "version_or_date": "Commenced 12 November 2026. Some already accepted technical requirements have transitional treatment to 12 May 2027.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "AU-R10-04",
+      "instrument_id": "AU-R10",
+      "topic": "voltage_ride_through",
+      "state": "Verified text",
+      "clause": "Rule 2026 No. 10, S5.3.13; determination §§5 and 9",
+      "interpretation": "Apply the access-standard framework to the specific disturbance and plant response. The rule commenced on 12 November 2026.",
+      "application_or_exception": "Applicants with accepted technical requirements under 5.3.4A may qualify for the six-month transition ending 12 May 2027. Automatic, minimum and negotiated standards have distinct purposes.",
+      "connection": [
+        "Transmission",
+        "Distribution"
+      ],
+      "capacity": {
+        "unit": "MW",
+        "minimum": 30,
+        "maximum": null,
+        "lower_inclusive": true,
+        "upper_inclusive": false
+      },
+      "voltage": null,
+      "source": "https://www.aemc.gov.au/sites/default/files/2026-11/final_determination_-_rule_change.pdf",
+      "version_or_date": "Commenced 12 November 2026. Some already accepted technical requirements have transitional treatment to 12 May 2027.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "AU-R10-05",
+      "instrument_id": "AU-R10",
+      "topic": "oscillations",
+      "state": "Non-applicable",
+      "clause": "S5.3.1a(a1)(2)(ii); determination Table 3.1",
+      "interpretation": "The IBL-specific clauses S5.3.11–14 do not apply to a non-inverter-based load.",
+      "application_or_exception": "Other Schedule 5.3 standards can still apply. Verify the plant’s actual classification.",
+      "connection": [
+        "Transmission",
+        "Distribution"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://www.aemc.gov.au/sites/default/files/2026-11/final_determination_-_rule_change.pdf",
+      "version_or_date": "Commenced 12 November 2026. Some already accepted technical requirements have transitional treatment to 12 May 2027.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "AU-GUIDE-01",
+      "instrument_id": "AU-GUIDE",
+      "topic": "modelling",
+      "state": "Verified text",
+      "clause": "AEMO consultation, 19 November 2026, consultation dates",
+      "interpretation": "AEMO published its interim connection guideline and invited comments by 17 December 2026 ahead of an update planned for early 2027.",
+      "application_or_exception": "The consultation concerns a guidance document. The separately made Rule 2026 No. 10 already commenced.",
+      "connection": [
+        "Transmission",
+        "Distribution"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://www.aemo.com.au/consultations/current-and-closed-consultations/interim-guideline-for-connection-of-inverter-based-loads",
+      "version_or_date": "AEMO published interim guidance 19 November 2026; comments close 17 December 2026. The interim guidance and the binding rule have separate status.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "IE-CH-01",
+      "instrument_id": "IE-CH",
+      "topic": "cost_recovery",
+      "state": "Utility or site-specific",
+      "clause": "EirGrid, Connection Charges and Bonds → For Demand Connections",
+      "interpretation": "Where the least-cost connection is built, a demand customer pays 50% of that connection. Deep reinforcements are typically outside that charge.",
+      "application_or_exception": "Use the applicable connection offer for alternative design, contestability and bonds. The webpage does not display an implementation date for this paragraph.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://www.eirgrid.ie/industry/customer-information/connection-charges-and-security",
+      "version_or_date": "Use the applicable offer and charging statement.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "ON-TSC-01",
+      "instrument_id": "ON-TSC",
+      "topic": "cost_recovery",
+      "state": "Verified text",
+      "clause": "Transmission System Code, 31 March 2025 compilation, §6.3.1",
+      "interpretation": "For a customer electing transmitter-owned connection facilities, the required contribution is limited by the portion of costs not recovered through the applicable rates and economic evaluation.",
+      "application_or_exception": "Check the remaining §6.3 cases, construction arrangements and subsequent amendments for the project; the compilation date does not establish its contract date.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://www.oeb.ca/sites/default/files/uploads/documents/regulatorycodes/2025-04/Transmission_System_Code_20250331.pdf",
+      "version_or_date": "Use the amendments and effective dates in the OEB register.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "IE-MPID-01",
+      "instrument_id": "IE-MPID",
+      "topic": "voltage_ride_through",
+      "state": "Verified text",
+      "clause": "CRU2026145 §2 item 1 and §2.3, approved MPID 345",
+      "interpretation": "Existing and future transmission-connected demand facilities must remain connected and stable through the specified connection-point voltage-time profile.",
+      "application_or_exception": "Apply the approved compliance and derogation framework to an existing site. The CRU decision refers to the Grid Code profile; a summary alone is insufficient for testing.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/Grid_Code_Modification_MPID_345Compliance_and_Derogation_Framework_Decision_Paper.pdf",
+      "version_or_date": "CRU2026145 issued 22 September 2026. Grid Code change effective five weeks later, 27 October 2026.",
+      "checked": "2026-12-09"
+    },
+    {
+      "id": "IE-MPID-02",
+      "instrument_id": "IE-MPID",
+      "topic": "restoration",
+      "state": "Verified text",
+      "clause": "CRU2026145 §2 item 3, §2.2.2 and approval §2.3",
+      "interpretation": "Following fault clearance and recovery of voltage to 0.90 pu, restore at least 90% of pre-fault active power within 500 ms.",
+      "application_or_exception": "Check the agreed implementation or derogation at an existing site. This Irish transmission requirement does not automatically apply to an embedded facility.",
+      "connection": [
+        "Transmission"
+      ],
+      "capacity": null,
+      "voltage": null,
+      "source": "https://cruie-live-96ca64acab2247eca8a850a7e54b-5b34f62.divio-media.com/documents/Grid_Code_Modification_MPID_345Compliance_and_Derogation_Framework_Decision_Paper.pdf",
+      "version_or_date": "CRU2026145 issued 22 September 2026. Grid Code change effective five weeks later, 27 October 2026.",
+      "checked": "2026-12-09"
+    }
+  ],
+  "coverage": {
+    "ON-MR": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "ON-TSC": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Verified text"
+      ]
+    },
+    "NA-CLO": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "No explicit provision in cited passage",
+        "Verified text"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Verified text"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "TX-NOG": {
+      "voltage_ride_through": [
+        "Verified text"
+      ],
+      "frequency_ride_through": [
+        "Verified text"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Verified text"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "PJ-FEP": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Verified text"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "OH-DCT": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Utility or site-specific"
+      ]
+    },
+    "MI-PAC": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Verified text"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "EU-DCC": {
+      "voltage_ride_through": [
+        "Non-applicable",
+        "Verified text"
+      ],
+      "frequency_ride_through": [
+        "Verified text"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "GB-GC": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Verified text"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "IE-CRU": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Non-applicable",
+        "Verified text"
+      ],
+      "annual_energy": [
+        "Verified text"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "IE-CH": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Utility or site-specific"
+      ]
+    },
+    "DE-TSO": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "NL-ACM": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "AU-NER": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "AU-GUIDE": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Verified text"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "SG-SP": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "SA-GC": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "SA-FEE": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "AE-TC": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "PJ-RIDE": {
+      "voltage_ride_through": [
+        "Verified text"
+      ],
+      "frequency_ride_through": [
+        "No explicit provision in cited passage"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "MI-LLPR": {
+      "voltage_ride_through": [
+        "Uninvestigated"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Verified text"
+      ]
+    },
+    "AU-R10": {
+      "voltage_ride_through": [
+        "Verified text"
+      ],
+      "frequency_ride_through": [
+        "Verified text"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Uninvestigated"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Non-applicable",
+        "Utility or site-specific"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Verified text"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    },
+    "IE-MPID": {
+      "voltage_ride_through": [
+        "Verified text"
+      ],
+      "frequency_ride_through": [
+        "Uninvestigated"
+      ],
+      "ramp_rate": [
+        "Uninvestigated"
+      ],
+      "restoration": [
+        "Verified text"
+      ],
+      "demand_variability": [
+        "Uninvestigated"
+      ],
+      "oscillations": [
+        "Uninvestigated"
+      ],
+      "power_quality": [
+        "Uninvestigated"
+      ],
+      "reactive_power": [
+        "Uninvestigated"
+      ],
+      "modelling": [
+        "Uninvestigated"
+      ],
+      "commissioning": [
+        "Uninvestigated"
+      ],
+      "monitoring": [
+        "Uninvestigated"
+      ],
+      "resource_adequacy": [
+        "Uninvestigated"
+      ],
+      "annual_energy": [
+        "Uninvestigated"
+      ],
+      "cost_recovery": [
+        "Uninvestigated"
+      ]
+    }
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "id": "ON-MR",
+      "change": "Linked the public stakeholder engagement."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "NA-CLO",
+      "change": "Corrected the third proposed standard to CLO-003-1; separated study scope, data and phased monitoring dates."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "TX-NOG",
+      "change": "Linked the December guide and protocols and compared actual voltage and frequency durations, exceptions and energy recovery."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "PJ-FEP",
+      "change": "Replaced a soft-404 source with the actual tariff filing. Separated the fast-energization study from the ER27-522 operational proposal."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "MI-LLPR",
+      "change": "Kept the February consultation and added the November proposed planning and cost-recovery tariff, with its requested date."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "GB-GC",
+      "change": "Added the 2018 implementation decision and current ECC user-class and frequency locators."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "EU-DCC",
+      "change": "Separated the European operating-voltage range from sub-second fault ride-through; recorded the synchronous area and voltage base."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "IE-CRU",
+      "change": "Added the de-minimis, autoproducer, dispatchable-capacity and renewable-energy scopes; retained MVA as stated."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "IE-MPID",
+      "change": "Added the Irish transmission fault ride-through and recovery modification and its compliance pathway for existing facilities."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "AU-R10",
+      "change": "Added the commenced November rule, access thresholds and transition, distinct from the interim guidance consultation."
     }
   ]
 }

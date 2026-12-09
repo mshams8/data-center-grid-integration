@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 435" role="img" aria-labelledby="t d">
+<title id="t">From the utility connection to IT and cooling</title><desc id="d">Conceptual single-line with one utility path and standby transfer. Rectifier and battery converge on the DC link feeding the inverter. Static and maintenance bypasses bridge the UPS power train. Cooling branches upstream of the UPS.</desc>
+<defs><style>text{font:16px Arial,sans-serif;fill:#142c3a}.sm{font-size:14px}.hd{font-weight:bold}.box{fill:#f5fafb;stroke:#254854;stroke-width:2}.path,.alt,.storage{fill:none;stroke:#254854;stroke-width:3}.alt{stroke:#476885;stroke-dasharray:7 4}.storage{stroke:#00756f}.node{fill:#254854}</style></defs>
+<rect width="930" height="435" fill="white"/>
+<text x="20" y="30" class="hd">Illustrative campus • one electrical block</text>
+<path class="path" d="M37 108H104 M140 108H173 M210 108H267 M315 108H384 M418 108H563 M608 108H711 M745 108H822"/>
+<path class="path" d="M33 88V128"/><text x="16" y="69">Grid</text>
+<circle cx="121" cy="108" r="17" class="box"/><text x="113" y="114">M</text><text x="86" y="156">PCC meter</text>
+<circle cx="184" cy="108" r="14" class="box"/><circle cx="200" cy="108" r="14" fill="none" stroke="#254854" stroke-width="2"/><text x="164" y="70" class="sm">HV / MV</text>
+<rect x="267" y="89" width="48" height="38" rx="3" class="box"/><text x="278" y="114" class="sm">ATS</text>
+<path class="path" d="M291 89V49H334"/><circle cx="350" cy="49" r="15" class="box"/><text x="343" y="55">G</text><text x="372" y="54" class="sm">Standby source</text>
+<rect x="384" y="89" width="34" height="38" class="box"/><path class="path" d="M388 122l26-28"/><text x="368" y="153" class="sm">Rectifier</text>
+<path d="M478 94V122" class="storage"/><text x="452" y="153" class="sm">DC link</text>
+<rect x="563" y="89" width="45" height="38" class="box"/><path class="path" d="M568 122l34-28"/><text x="555" y="153" class="sm">Inverter</text>
+<rect x="711" y="89" width="52" height="38" class="box"/><text x="718" y="114" class="sm">PDU</text><path class="path" d="M763 108H823"/>
+<rect x="823" y="86" width="91" height="43" class="box"/><text x="832" y="113">PSU / IT</text>
+<path class="path" d="M327 108V341H402"/><circle cx="327" cy="108" r="4" class="node"/>
+<rect x="403" y="320" width="180" height="42" class="box"/><text x="416" y="347">Cooling drives / plant</text>
+<path class="storage" d="M516 108V181"/><circle cx="516" cy="108" r="4" fill="#00756f"/><rect x="468" y="181" width="96" height="34" class="box"/><text x="478" y="203" class="sm">UPS battery</text>
+<path class="alt" d="M350 108V241H480 M575 241H654V108 M350 241V289H480 M606 289H677V108"/>
+<rect x="480" y="225" width="95" height="32" class="box"/><text x="486" y="246" class="sm">Static bypass</text>
+<rect x="480" y="273" width="126" height="32" class="box"/><text x="486" y="295" class="sm">Maintenance bypass</text>
+<circle cx="350" cy="108" r="4" class="node"/><circle cx="654" cy="108" r="4" class="node"/><circle cx="677" cy="108" r="4" class="node"/>
+<text x="20" y="394" class="sm">Solid paths carry power in normal operation. Dashed paths are alternate AC feeds.</text>
+<text x="20" y="416" class="sm">ATS = interlocked transfer. Additional transformers, protective devices and redundant paths are omitted.</text>
+</svg>

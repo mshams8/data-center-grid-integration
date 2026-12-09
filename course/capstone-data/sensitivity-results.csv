@@ -1,0 +1,18 @@
+label,demand,hours,energy,soc,reserve,eta,discharge,shift,contract,network,pf,grid_MW,battery_AC_MWh,covered_gross_MW,gap_MW
+Two-hour base,300,2,100,0.8,0.2,0.95,80,40,2,transformer out,1.0,220.0,57.0,288.5,11.5
+Battery half size,300,2,50,0.8,0.2,0.95,80,40,2,transformer out,1.0,220.0,28.5,274.25,25.75
+Battery 150 MWh,300,2,150,0.8,0.2,0.95,80,40,2,transformer out,1.0,220.0,85.5,302.75,0.0
+One-hour event,300,1,100,0.8,0.2,0.95,80,40,2,transformer out,1.0,220.0,57.0,317.0,0.0
+Four hours; two-hour workload contract,300,4,100,0.8,0.2,0.95,80,40,2,transformer out,1.0,220.0,57.0,248.5,51.5
+Four hours; renewed four-hour shift,300,4,100,0.8,0.2,0.95,80,40,4,transformer out,1.0,220.0,57.0,274.25,25.75
+Initial SOC 50%,300,2,100,0.5,0.2,0.95,80,40,2,transformer out,1.0,220.0,28.5,274.25,25.75
+At reserve,300,2,100,0.2,0.2,0.95,80,40,2,transformer out,1.0,220.0,0.0,260.0,40.0
+No verified workload response,300,2,100,0.8,0.2,0.95,80,0,2,transformer out,1.0,220.0,57.0,248.5,51.5
+55 MW workload offer,300,2,100,0.8,0.2,0.95,80,55,2,transformer out,1.0,220.0,57.0,303.5,0.0
+BESS unavailable,300,2,100,0.8,0.2,0.95,0,40,2,transformer out,1.0,220.0,0,260.0,40.0
+No contracted response delivered,300,2,100,0.8,0.2,0.95,0,0,2,transformer out,1.0,220.0,0,220.0,80.0
+One corridor path out,300,2,100,0.8,0.2,0.95,80,40,2,one corridor path out,1.0,250,57.0,318.5,0.0
+Intact system,300,2,100,0.8,0.2,0.95,80,40,2,intact,1.0,360,57.0,360.0,0.0
+Common corridor lost,300,2,100,0.8,0.2,0.95,80,40,2,common corridor lost,1.0,0.0,0.0,0.0,300
+10% peak growth,330,2,100,0.8,0.2,0.95,80,40,2,transformer out,1.0,220.0,57.0,288.5,41.5
+Measured net PF 0.95,300,2,100,0.8,0.2,0.95,80,40,2,transformer out,0.95,209.0,57.0,277.5,22.5

@@ -217,6 +217,10 @@
   expand.onclick=()=>{if(dialog.open){dialog.close();return}panel.before(marker);dialog.append(panel);dialog.showModal();expand.textContent='Exit full screen';expand.focus()};
   dialog.onclose=()=>{stop();marker.replaceWith(panel);expand.textContent='Full screen';expand.focus()};
 
+  const csvButton=el('button','Download reference results (CSV)','case-export');
+  csvButton.type='button';
+  $('.sys-reset').after(csvButton);
+  csvButton.onclick=()=>window.downloadEngineeringCase(host.id,state,result);
   const python=$('.sys-python'),run=$('.sys-run'),abort=$('.sys-cancel');
   $('.sys-reveal').onclick=()=>{
    python.open=true;const line=point(selected);src.focus();

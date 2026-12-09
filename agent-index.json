@@ -1,17 +1,20 @@
 {
   "title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
-  "edition": "1.13",
+  "edition": "2.0-provisional.1",
   "type": "Book",
   "author": {
     "name": "Mohamed Shamseldein",
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
-  "status": "published",
-  "edition_doi": "10.5281/zenodo.24990934",
-  "base_url": "https://mshams8.github.io/data-center-grid-integration/",
-  "citation": "Use the consulted edition and the chapter or lesson heading. Attribute measurements to their original report. Cite teaching assumptions as examples.",
+  "status": "published provisional",
+  "citation": "Cite this provisional edition by title, version, date and URL. The earlier archive has its own DOI.",
   "home": "index.html",
-  "resources": "index.html#research",
+  "resources": {
+    "Laboratory catalogue": "labs/index.html",
+    "Global requirements tracker": "requirements/index.html",
+    "300 MW capstone": "course/capstone-300.html",
+    "Model comparison and reproducibility package": "research/model-comparison/index.html"
+  },
   "citation_record": "CITATION.cff",
   "entries": [
     {
@@ -30,9 +33,13 @@
         {
           "heading": "Checking the 5 MW standby example",
           "url": "appendix-a.html#checking-the-5-mw-standby-example"
+        },
+        {
+          "heading": "Reproduce the engineering examples",
+          "url": "appendix-a.html#engineering-resources"
         }
       ],
-      "csl": "assets/citations/book-1-13-appendix-a.json",
+      "csl": "assets/citations/book-2-0-provisional-1-appendix-a.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
@@ -50,9 +57,17 @@
         {
           "heading": "Example entry P1-R  |  Phase-one recharge",
           "url": "appendix-b.html#example-entry-p1-r-phase-one-recharge"
+        },
+        {
+          "heading": "Example entry O1  |  Unexpected loss of battery capability",
+          "url": "appendix-b.html#example-entry-o1-unexpected-loss-of-battery-capability"
+        },
+        {
+          "heading": "Working test records",
+          "url": "appendix-b.html#commissioning-downloads"
         }
       ],
-      "csl": "assets/citations/book-1-13-appendix-b.json",
+      "csl": "assets/citations/book-2-0-provisional-1-appendix-b.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
@@ -66,7 +81,7 @@
       "title": "Terms and units",
       "url": "appendix-c.html",
       "sections": [],
-      "csl": "assets/citations/book-1-13-appendix-c.json",
+      "csl": "assets/citations/book-2-0-provisional-1-appendix-c.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
@@ -112,9 +127,17 @@
         {
           "heading": "Saudi Arabia  |  Transmission connection and service charges",
           "url": "appendix-d.html#saudi-arabia-transmission-connection-and-service-charges"
+        },
+        {
+          "heading": "After the November 29 comparison",
+          "url": "appendix-d.html#policy-update"
+        },
+        {
+          "heading": "Checking a rule before use",
+          "url": "appendix-d.html#engineering-resources"
         }
       ],
-      "csl": "assets/citations/book-1-13-appendix-d.json",
+      "csl": "assets/citations/book-2-0-provisional-1-appendix-d.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
         "https://prod.nerc.com/initiatives/large-loads-action-plan",
@@ -197,15 +220,23 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-01.html#challenge"
+        },
+        {
+          "heading": "Demand at the grid planning hour",
+          "url": "chapter-01.html#engineering-01"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-01.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-1.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-1.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
         {
           "id": "figure-1.1",
-          "description": "Numbered cutaway of a data center showing the outdoor grid intake and backup generators, and the indoor UPS, server racks and cooling equipment."
+          "description": "Numbered power-path diagram showing the grid intake, UPS and batteries, IT racks, cooling plant and standby generator."
         },
         {
           "id": "figure-1.2",
@@ -268,9 +299,29 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-02.html#challenge"
+        },
+        {
+          "heading": "Which converter does the grid see?",
+          "url": "chapter-02.html#dc-distribution"
+        },
+        {
+          "heading": "Which load stays on the utility supply?",
+          "url": "chapter-02.html#supply-replay"
+        },
+        {
+          "heading": "Why current can rise when voltage falls",
+          "url": "chapter-02.html#incremental-impedance"
+        },
+        {
+          "heading": "Electrical paths, controls and measurement boundaries",
+          "url": "chapter-02.html#engineering-02"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-02.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-2.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-2.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -319,7 +370,7 @@
           "url": "chapter-03.html#july-2024-in-virginia-six-voltage-depressions"
         },
         {
-          "heading": "What the grid operator saw",
+          "heading": "What the operator saw in 2024",
           "url": "chapter-03.html#what-the-grid-operator-saw"
         },
         {
@@ -327,15 +378,15 @@
           "url": "chapter-03.html#july-2026-in-virginia-a-second-transfer-on-high-voltage"
         },
         {
-          "heading": "Virginia’s two transfer events",
+          "heading": "July 2024 · repeated voltage dips",
           "url": "chapter-03.html#ev-head"
         },
         {
-          "heading": "July 10, 2024 · What changed on the third dip?",
+          "heading": "July 10 · What changed on the third dip?",
           "url": "chapter-03.html#virginia-2024-dips"
         },
         {
-          "heading": "July 22, 2026 · Why did more load leave after the fault?",
+          "heading": "July 22, 2026 · Two waves of transfers",
           "url": "chapter-03.html#pjm-2026-transfer"
         },
         {
@@ -365,9 +416,41 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-03.html#challenge"
+        },
+        {
+          "heading": "Who supplies the servers during a voltage dip?",
+          "url": "chapter-03.html#dip-title"
+        },
+        {
+          "heading": "Would resetting the controller hide the problem?",
+          "url": "chapter-03.html#repeated-faults"
+        },
+        {
+          "heading": "Why the Third Voltage Dip Can Move a Data Center to Backup",
+          "url": "chapter-03.html#watch-third-dip"
+        },
+        {
+          "heading": "Which record would you trust for each question?",
+          "url": "chapter-03.html#event-investigation"
+        },
+        {
+          "heading": "How One Line Failure Led to a 3,900 MW Demand Drop",
+          "url": "chapter-03.html#watch-virginia"
+        },
+        {
+          "heading": "One dip, two supplier descriptions",
+          "url": "chapter-03.html#ups-comparison"
+        },
+        {
+          "heading": "Current priority, stored energy and repeated disturbances",
+          "url": "chapter-03.html#engineering-03"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-03.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-3.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-3.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.cru.ie/en-ie/publications/29222/",
@@ -475,9 +558,21 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-04.html#challenge"
+        },
+        {
+          "heading": "From a repeated job to a generator shaft",
+          "url": "chapter-04.html#coupled-response"
+        },
+        {
+          "heading": "Periodic forcing, modal response and recorder bandwidth",
+          "url": "chapter-04.html#engineering-04"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-04.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-4.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-4.json",
       "sources": [
         "https://arxiv.org/abs/2605.17190",
         "https://doi.org/10.1016/j.segan.2025.101735",
@@ -575,9 +670,21 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-05.html#challenge"
+        },
+        {
+          "heading": "When does the recovery clock start?",
+          "url": "chapter-05.html#two-clocks"
+        },
+        {
+          "heading": "Choosing studies from the connection risk",
+          "url": "chapter-05.html#engineering-05"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-05.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-5.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-5.json",
       "sources": [
         "https://www.e-cigre.org/publications/detail/coll-cal-2026-colloquium-calgary-2026.html",
         "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf#page=3"
@@ -654,9 +761,25 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-06.html#challenge"
+        },
+        {
+          "heading": "Start at the workload, then size the buffer",
+          "url": "chapter-06.html#software-and-storage"
+        },
+        {
+          "heading": "What can a grid-forming converter sustain?",
+          "url": "chapter-06.html#forming-support"
+        },
+        {
+          "heading": "Sizing mitigation against a measured grid objective",
+          "url": "chapter-06.html#engineering-06"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-06.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-6.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-6.json",
       "sources": [
         "https://www.ercot.com/files/docs/2025/05/15/11-Megapack-at-Data-Centers-_-ERCOT-LLWG_5.16.25_vShare.pdf#page=8",
         "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/llwg/lltf_april_meeting__technical_workshop_presentations_.pdf#page=78"
@@ -743,9 +866,29 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-07.html#challenge"
+        },
+        {
+          "heading": "How much did dispatch deliver?",
+          "url": "chapter-07.html#how-much-did-dispatch-deliver"
+        },
+        {
+          "heading": "When did it recover?",
+          "url": "chapter-07.html#when-did-it-recover"
+        },
+        {
+          "heading": "Designing a field comparison",
+          "url": "chapter-07.html#designing-a-field-comparison"
+        },
+        {
+          "heading": "Dependable flexibility through delivery and recharge",
+          "url": "chapter-07.html#engineering-07"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-07.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-7.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-7.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -817,9 +960,33 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-08.html#challenge"
+        },
+        {
+          "heading": "Use the ERCOT model as a comparison case",
+          "url": "chapter-08.html#ercot-model"
+        },
+        {
+          "heading": "What should a second disturbance reveal?",
+          "url": "chapter-08.html#model-lineage"
+        },
+        {
+          "heading": "Can We Trust Data Center Models? PERC1, PERC2 and EMT",
+          "url": "chapter-08.html#watch-model-test"
+        },
+        {
+          "heading": "What counts as a benchmark?",
+          "url": "chapter-08.html#benchmark-rules"
+        },
+        {
+          "heading": "Selecting and validating campus models",
+          "url": "chapter-08.html#engineering-08"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-08.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-8.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-8.json",
       "sources": [
         "https://arxiv.org/html/2611.21144v1",
         "https://www.pnnl.gov/publications/electromagnetic-transient-modeling-large-data-centers-grid-level-studies-beta-release",
@@ -882,9 +1049,25 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-09.html#challenge"
+        },
+        {
+          "heading": "Which signal moved first?",
+          "url": "chapter-09.html#source-monitoring"
+        },
+        {
+          "heading": "When should a model be reopened?",
+          "url": "chapter-09.html#change-review"
+        },
+        {
+          "heading": "Acceptance evidence and operating handover",
+          "url": "chapter-09.html#engineering-09"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-09.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-9.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-9.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf#page=33",
@@ -976,9 +1159,17 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-10.html#challenge"
+        },
+        {
+          "heading": "Capacity margins and network deliverability",
+          "url": "chapter-10.html#engineering-10"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-10.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-10.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-10.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -1063,9 +1254,17 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-11.html#challenge"
+        },
+        {
+          "heading": "Cost responsibility if a customer cancels",
+          "url": "chapter-11.html#engineering-11"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-11.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-11.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-11.json",
       "sources": [
         "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf#page=113",
         "https://www.e-cigre.org/publications/detail/coll-cal-2026-colloquium-calgary-2026.html",
@@ -1167,9 +1366,17 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-12.html#challenge"
+        },
+        {
+          "heading": "Deferral under uncertain delivery",
+          "url": "chapter-12.html#engineering-12"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-12.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-12.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-12.json",
       "sources": [
         "https://secure.in.gov/iurc/files/ord_46322_061726.pdf#page=38",
         "https://www.in.gov/iurc/files/ord_46442_111826.pdf#page=10"
@@ -1244,9 +1451,21 @@
         {
           "heading": "Optional challenge",
           "url": "chapter-13.html#challenge"
+        },
+        {
+          "heading": "Make the offer, then revisit it",
+          "url": "chapter-13.html#memo"
+        },
+        {
+          "heading": "Translating engineering findings into a connection offer",
+          "url": "chapter-13.html#engineering-13"
+        },
+        {
+          "heading": "Study this chapter",
+          "url": "chapter-13.html#study"
         }
       ],
-      "csl": "assets/citations/book-1-13-chapter-13.json",
+      "csl": "assets/citations/book-2-0-provisional-1-chapter-13.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -1268,7 +1487,7 @@
       "title": "Reading a connection request",
       "url": "preface.html",
       "sections": [],
-      "csl": "assets/citations/book-1-13-preface.json",
+      "csl": "assets/citations/book-2-0-provisional-1-preface.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
@@ -1282,9 +1501,17 @@
         {
           "heading": "Find a topic",
           "url": "references.html#find-a-topic"
+        },
+        {
+          "heading": "Engineering studies and source records",
+          "url": "references.html#engineering-sources"
+        },
+        {
+          "heading": "Source verification and follow-up",
+          "url": "references.html#engineering-resources"
         }
       ],
-      "csl": "assets/citations/book-1-13-references.json",
+      "csl": "assets/citations/book-2-0-provisional-1-references.json",
       "sources": [
         "https://arxiv.org/abs/2106.11750",
         "https://arxiv.org/abs/2508.14318v2",
@@ -1383,48 +1610,244 @@
     "assets/research/shaft-response.py",
     "assets/research/smoothing-options.py"
   ],
-  "datePublished": "2026-12-07",
-  "reader_pdf": "https://mshams8.github.io/data-center-grid-integration/Data-Center-Grid-Integration.pdf",
-  "companion_course": "https://mshams8.github.io/data-center-grid-integration/course/",
-  "prior_edition": {
-    "edition": "1.11",
-    "url": "https://doi.org/10.5281/zenodo.24952483"
-  },
+  "reader_pdf": "Data-Center-Grid-Integration.pdf",
+  "companion_course": "course/index.html",
   "engineering_experiments": [
     {
-      "name": "Stagger AI workloads and inspect the spectrum",
-      "url": "https://mshams8.github.io/data-center-grid-integration/chapter-04.html#cluster-timing",
-      "python": "assets/research/cluster-timing.py",
-      "evidence": "Illustrative calculations"
+      "name": "Campus import across UPS and cooling paths",
+      "url": "course/campus-power-paths.html#experiment",
+      "python": "labs/python/02-campus.py",
+      "evidence": "Illustrative engineering calculation"
     },
     {
-      "name": "Sweep a shaft mode with and without a battery",
-      "url": "https://mshams8.github.io/data-center-grid-integration/chapter-04.html#shaft-response",
-      "python": "assets/research/shaft-response.py",
-      "evidence": "Illustrative calculations"
+      "name": "Voltage dip, transfer and return",
+      "url": "course/ride-through-and-return.html#experiment",
+      "python": "labs/python/03-dip.py",
+      "evidence": "Illustrative engineering calculation"
     },
     {
-      "name": "Compare software smoothing and storage",
-      "url": "https://mshams8.github.io/data-center-grid-integration/chapter-06.html#smoothing-options",
-      "python": "assets/research/smoothing-options.py",
-      "evidence": "Illustrative calculations"
+      "name": "Repeated dips and transfer counters",
+      "url": "course/ride-through-and-return.html#dip-counter",
+      "python": "labs/python/13-dip-counter.py",
+      "evidence": "Illustrative engineering calculation"
     },
     {
-      "name": "Repeated voltage dips",
-      "url": "https://mshams8.github.io/data-center-grid-integration/chapter-03.html#dip-counter",
-      "python": "assets/research/dip-counter.py"
+      "name": "How long can the DC link support the PSU?",
+      "url": "labs/bench.html?lab=dc-hold-up",
+      "python": "labs/python/dc-hold-up.py",
+      "evidence": "Illustrative engineering calculation"
     },
     {
-      "name": "Ride-through and recovery",
-      "url": "https://mshams8.github.io/data-center-grid-integration/chapter-05.html#voltage-screen",
-      "python": "assets/research/voltage-screen.py"
+      "name": "Why a reported frequency can differ from the forcing frequency",
+      "url": "course/oscillations-and-shafts.html#experiment",
+      "python": "labs/python/04-spectrum.py",
+      "evidence": "Illustrative engineering calculation"
     },
     {
-      "name": "Model validation",
-      "url": "https://mshams8.github.io/data-center-grid-integration/chapter-08.html#held-out-dip",
-      "python": "assets/research/held-out-dip.py"
+      "name": "Staggered workload starts",
+      "url": "course/oscillations-and-shafts.html#cluster-timing",
+      "python": "labs/python/10-cluster-timing.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Shaft response to periodic forcing",
+      "url": "course/oscillations-and-shafts.html#shaft-response",
+      "python": "labs/python/11-shaft-response.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Which oscillation survives the reporting rate?",
+      "url": "labs/bench.html?lab=sampled-spectrum",
+      "python": "labs/python/sampled-spectrum.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Screen voltage ride-through, retained power and recovery time",
+      "url": "course/connection-assessment.html#voltage-screen",
+      "python": "labs/python/14-voltage-screen.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "When does a steady-state voltage solution disappear?",
+      "url": "labs/bench.html?lab=weak-grid",
+      "python": "labs/python/weak-grid.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "BESS versus STATCOM under a current limit",
+      "url": "course/select-mitigation.html#experiment",
+      "python": "labs/python/06-converter.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Workload smoothing and fast storage",
+      "url": "course/select-mitigation.html#smoothing-options",
+      "python": "labs/python/12-smoothing-options.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Flexibility, state of charge and recovery",
+      "url": "course/dispatch-and-recovery.html#experiment",
+      "python": "labs/python/07-dispatch.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "PERC1 response to a voltage dip",
+      "url": "course/models-and-validation.html#experiment",
+      "python": "labs/python/08-perc1.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Fit parameters and test a held-out dip",
+      "url": "course/models-and-validation.html#held-out-dip",
+      "python": "labs/python/15-held-out-dip.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "How fast does frequency rise after demand falls?",
+      "url": "labs/bench.html?lab=frequency-response",
+      "python": "labs/python/frequency-response.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Connection capacity and headroom",
+      "url": "course/capacity-and-investment.html#experiment",
+      "python": "labs/python/10-headroom.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Capacity reservation and billing",
+      "url": "course/rates-and-recovery.html#experiment",
+      "python": "labs/python/11-billing.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Investment deferral value",
+      "url": "course/investment-deferral.html#experiment",
+      "python": "labs/python/12-deferral.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "How much delivery risk can a deferral tolerate?",
+      "url": "labs/bench.html?lab=risk-deferral",
+      "python": "labs/python/risk-deferral.py",
+      "evidence": "Illustrative engineering calculation"
     }
   ],
-  "archive_doi": "10.5281/zenodo.24990934",
-  "field_studies": "https://mshams8.github.io/data-center-grid-integration/studies.html"
+  "field_studies": "studies.html",
+  "public_url": "https://mshams8.github.io/data-center-grid-integration/",
+  "lastReviewed": "2026-12-09",
+  "pdf_pages": 128,
+  "public_archive": {
+    "edition": "1.13",
+    "doi": "10.5281/zenodo.24990934"
+  },
+  "chapters": 13,
+  "lessons": 13,
+  "experiment_count": 20,
+  "additional_resources": [
+    {
+      "title": "Laboratory catalogue",
+      "url": "labs/index.html"
+    },
+    {
+      "title": "Global requirements tracker",
+      "url": "requirements/index.html"
+    },
+    {
+      "title": "300 MW capstone",
+      "url": "course/capstone-300.html"
+    },
+    {
+      "title": "Model comparison and reproducibility package",
+      "url": "research/model-comparison/index.html"
+    },
+    {
+      "title": "Campus import across UPS and cooling paths",
+      "url": "course/campus-power-paths.html#experiment"
+    },
+    {
+      "title": "Voltage dip, transfer and return",
+      "url": "course/ride-through-and-return.html#experiment"
+    },
+    {
+      "title": "Repeated dips and transfer counters",
+      "url": "course/ride-through-and-return.html#dip-counter"
+    },
+    {
+      "title": "How long can the DC link support the PSU?",
+      "url": "labs/bench.html?lab=dc-hold-up"
+    },
+    {
+      "title": "Why a reported frequency can differ from the forcing frequency",
+      "url": "course/oscillations-and-shafts.html#experiment"
+    },
+    {
+      "title": "Staggered workload starts",
+      "url": "course/oscillations-and-shafts.html#cluster-timing"
+    },
+    {
+      "title": "Shaft response to periodic forcing",
+      "url": "course/oscillations-and-shafts.html#shaft-response"
+    },
+    {
+      "title": "Which oscillation survives the reporting rate?",
+      "url": "labs/bench.html?lab=sampled-spectrum"
+    },
+    {
+      "title": "Screen voltage ride-through, retained power and recovery time",
+      "url": "course/connection-assessment.html#voltage-screen"
+    },
+    {
+      "title": "When does a steady-state voltage solution disappear?",
+      "url": "labs/bench.html?lab=weak-grid"
+    },
+    {
+      "title": "BESS versus STATCOM under a current limit",
+      "url": "course/select-mitigation.html#experiment"
+    },
+    {
+      "title": "Workload smoothing and fast storage",
+      "url": "course/select-mitigation.html#smoothing-options"
+    },
+    {
+      "title": "Flexibility, state of charge and recovery",
+      "url": "course/dispatch-and-recovery.html#experiment"
+    },
+    {
+      "title": "PERC1 response to a voltage dip",
+      "url": "course/models-and-validation.html#experiment"
+    },
+    {
+      "title": "Fit parameters and test a held-out dip",
+      "url": "course/models-and-validation.html#held-out-dip"
+    },
+    {
+      "title": "How fast does frequency rise after demand falls?",
+      "url": "labs/bench.html?lab=frequency-response"
+    },
+    {
+      "title": "Connection capacity and headroom",
+      "url": "course/capacity-and-investment.html#experiment"
+    },
+    {
+      "title": "Capacity reservation and billing",
+      "url": "course/rates-and-recovery.html#experiment"
+    },
+    {
+      "title": "Investment deferral value",
+      "url": "course/investment-deferral.html#experiment"
+    },
+    {
+      "title": "How much delivery risk can a deferral tolerate?",
+      "url": "labs/bench.html?lab=risk-deferral"
+    },
+    {
+      "title": "Advanced capstone reference solution",
+      "url": "course/capstone-data/solution.html"
+    }
+  ],
+  "edition_doi": null,
+  "datePublished": "2026-12-09",
+  "base_url": "https://mshams8.github.io/data-center-grid-integration/"
 }

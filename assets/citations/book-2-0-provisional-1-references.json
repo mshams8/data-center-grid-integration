@@ -1,0 +1,29 @@
+[
+  {
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "References and topic finder",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "References",
+    "id": "book-2-0-provisional-1-references",
+    "edition": "Illustrated web edition 2.0-provisional.1",
+    "note": "Provisional edition · independent human technical review pending",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/references.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

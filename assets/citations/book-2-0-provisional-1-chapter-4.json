@@ -1,0 +1,29 @@
+[
+  {
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Ramps, oscillations and generator exposure",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "4",
+    "id": "book-2-0-provisional-1-chapter-4",
+    "edition": "Illustrated web edition 2.0-provisional.1",
+    "note": "Provisional edition · independent human technical review pending",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/chapter-04.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

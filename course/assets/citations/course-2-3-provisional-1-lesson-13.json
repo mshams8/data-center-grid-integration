@@ -1,0 +1,29 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Write the connection decision",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "13",
+    "id": "course-2-3-provisional-1-lesson-13",
+    "edition": "Self-paced course 2.3-provisional.1",
+    "note": "Provisional edition · independent human technical review pending",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/connection-decision.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

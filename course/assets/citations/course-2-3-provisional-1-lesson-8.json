@@ -1,0 +1,29 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Select and validate a campus model",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "8",
+    "id": "course-2-3-provisional-1-lesson-8",
+    "edition": "Self-paced course 2.3-provisional.1",
+    "note": "Provisional edition · independent human technical review pending",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/models-and-validation.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ]
+    }
+  }
+]

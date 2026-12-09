@@ -1,0 +1,27 @@
+{
+  "algorithm": "SHA-256",
+  "covers": "Source, independent checks, protocol and illustrative engineering results. Wall-clock performance is machine-specific.",
+  "files": {
+    "PHYSICS_AUDIT.md": "775442d1486408df66a8129433024c0a4603fa064fb5ce5f1fcdc4e2d581dca2",
+    "PROTOCOL.md": "02836f7e9a01ed68c463dfbbf3344d7e67c2c27b9b94da43c0c51de53201c66f",
+    "README.md": "2a907740a59740a6ab5a1650903355d6ecd5d0d9f57b738cd1c31b994f637bbd",
+    "case.json": "777eb2125563f7cb611adff15cb7213b0b8a8a94fc9ba4a8944c3e210828af06",
+    "check_edges.py": "2640feda695169a80ac985a2bf07c2c9215206ed7e79f6b15c67bc0a80248fdf",
+    "check_refinement.py": "1b13fd462d3a2c2a0aba4329e25dcbe62ba498eda2bd4ac4f38e62da2f98bc66",
+    "check_results.py": "7089882f46a5c3a38b9927e5b7d587a0730f6ec145d2b5671e2cffd53ed16b8d",
+    "compare.py": "897e25144c3271c15cfe41b5f28f34427ef9bcce97dfafa498dcb4fb9d283671",
+    "emt_port.m": "8ec3b0bec914ce394bddd30c88f91217cae7ecd86bf291661502fc23018cc195",
+    "extended.py": "92a4597656a495519ed20faec68ea8b8ce71e2d0b707b76a7306889b485bdb86",
+    "independent_physics.py": "5203df0648374492bef771d8c4c26fe7b09d710d57f8a49593fb95cffc678cfc",
+    "outputs/checks.json": "2abb80154ab8362d856a1f9713291bf7d0fad36bc3ee88f227639ff4e4643fed",
+    "outputs/closed-form-expected.json": "9cad749e412628de4d8f4dda7782b5c232d324eef277c81abc3857d72ac5dfb5",
+    "outputs/dip-A-50us.csv": "3e683b97ded6af2ef1272c6b8e6c2cd63abcff83c2eb624ba4898ec41a1858e4",
+    "outputs/dip-B-50us.csv": "eb3a8fd7b1d8fcabd7e9a105067809cb2127af065ab2ace4ffe07f5f66be2a32",
+    "outputs/frequency.csv": "3d5495624556fa35e6d80a47fc012e86aa92d341c054735f01e51b58bcb2bd79",
+    "outputs/grid-mw.png": "9ef75e835a196ca2fbe076dc6e9dbb8f8d8cf583454979c78096a327d25eef2f",
+    "outputs/metrics.csv": "b0d4d3a7630fdeb7b66fbe6df86bf1023c6e97d998dedabd9330f092a47bedbb",
+    "outputs/ports.csv": "8f32051fd1c842cb308a9011d6bf0eeb412c3b65bbc0ffb85cb41b9981fccbee",
+    "outputs/refinement-expected.json": "58077632fdcb3dcd3246f7583748249c403a12a76556b684e47f8e7fd01ff9cd",
+    "requirements.txt": "f268d8c75100f67464afd74d42c409b282f4e989ee74b3cf8b78ee86e2baebfe"
+  }
+}

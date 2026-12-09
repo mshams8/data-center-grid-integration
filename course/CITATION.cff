@@ -1,19 +1,19 @@
 cff-version: 1.2.0
-message: "Please cite the course edition you used."
+message: "Cite this public provisional edition by title, version, date and URL."
 title: "Data Center Grid Integration"
 authors:
   - &author
     family-names: Shamseldein
     given-names: Mohamed
     orcid: "https://orcid.org/0000-0001-9062-2329"
-version: "2.2"
+version: "2.3-provisional.1"
 url: "https://mshams8.github.io/data-center-grid-integration/course/"
-date-released: 2026-12-07
+date-released: 2026-12-09
 preferred-citation:
   type: generic
   title: "Data Center Grid Integration"
   authors:
     - *author
-  year: 2026
-  edition: "Self-paced course 2.2"
+  edition: "Self-paced course 2.3-provisional.1"
   url: "https://mshams8.github.io/data-center-grid-integration/course/"
+  year: 2026

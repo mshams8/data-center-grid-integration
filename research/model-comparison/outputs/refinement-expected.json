@@ -1,0 +1,8 @@
+{
+  "step_us": 25,
+  "hz": 17,
+  "computed_amplitude_MW": 8.010002258913277,
+  "exact_MW": 8.010025415332208,
+  "registered_legacy_upper_bound_MW": 8.01,
+  "old_gate_would_reject": true
+}
