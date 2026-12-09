@@ -1,0 +1,21 @@
+"""Render complete static records; the search controls progressively filter these cards."""
+import csv, html, json
+from build import ROOT, rows, fields, unknown
+e=html.escape
+labels={"modelling":"Modelling","power_quality":"Power quality","cost_recovery":"Cost recovery","voltage_ride_through":"Voltage ride-through / operating range","frequency_ride_through":"Frequency ride-through / operating range"}
+def label(k):return labels.get(k,k.replace("_"," ").capitalize())
+jurisdictions=sorted({r["jurisdiction"] for r in rows})
+def options(values):return ''.join(f'<option>{e(x)}</option>' for x in values)
+cards=[]
+for row in rows:
+    known=[k for k in fields if row[k]!=unknown]
+    lines="".join(f"<dt>{e(label(k))}</dt><dd>{e(row[k])}</dd>" for k in known)
+    unverified=", ".join(label(k) for k in fields if k not in known)
+    cards.append(f'''<article data-j="{e(row['jurisdiction'])}" data-s="{e(row['status'])}" data-k="{' '.join(known)}"><header><span>{e(row['jurisdiction'])} · {e(row['status'])}</span><h2>{e(row['instrument'])}</h2><p>{e(row['authority'])}</p></header><dl><dt>Scope</dt><dd>{e(row['applicability'])}</dd><dt>Date and applicability</dt><dd>{e(row['effective_date'])}</dd><dt>Threshold</dt><dd>{e(row['voltage_capacity_thresholds'])}</dd>{lines}</dl><p><a href="{e(row['primary_source'])}">Read the issuing authority’s source</a> · {e(row['locator'])}</p><details><summary>Topics without a verified provision in this record</summary><p>{e(unverified)}. A topic can be governed by another instrument or a project agreement.</p></details></article>''')
+html_text=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://mshams8.github.io/data-center-grid-integration/requirements/"><meta property="og:title" content="Global data center grid requirements tracker"><meta property="og:type" content="website"><meta property="og:url" content="https://mshams8.github.io/data-center-grid-integration/requirements/"><meta property="og:description" content="Compare 19 primary-source instruments across 14 jurisdictions by status, applicability and engineering topic."><title>Global data center grid requirements tracker | Data Center Grid Integration</title><meta name="description" content="Filter primary-source connection requirements and cost-recovery instruments by jurisdiction, status and engineering topic."><link rel="stylesheet" href="register.css"></head><body><a class="skip" href="#main">Skip to instruments</a><nav><a href="../index.html">Book</a> · <a href="../course/index.html">Course</a> · <a href="../appendix-d.html">Jurisdiction guide</a></nav><main id="main"><header><p>Engineering reference · checked 9 December 2026</p><h1>Global data center grid requirements</h1><p>Start with the site and connection class. Open the issuing authority’s document to establish which instrument, date and agreement govern the project.</p><p><a href="register.csv" download>Download CSV</a> · <a href="register.json" download>Download JSON</a></p></header><form hidden id="filters"><label>Search instruments<input type="search" id="q"></label><label>Jurisdiction<select id="j"><option value="">All jurisdictions</option>{options(jurisdictions)}</select></label><label>Status<select id="s"><option value="">All statuses</option>{options(sorted(set(r['status'] for r in rows)))}</select></label><label>Verified topic<select id="topic"><option value="">All topics</option>{''.join(f'<option value="{k}">{label(k)}</option>' for k in fields)}</select></label><button type="reset">Clear filters</button></form><p id="count" role="status">{len(rows)} instruments across {len(jurisdictions)} jurisdictions.</p>{''.join(cards)}</main><script src="register.js"></script></body></html>'''
+(ROOT/"index.html").write_text(html_text,"utf-8")
+(ROOT/"register.json").write_text(json.dumps({"as_of":"2026-12-09","records":rows},ensure_ascii=False,indent=2)+"\n","utf-8")
+with (ROOT/"register.csv").open("w",encoding="utf-8-sig",newline="") as fh:
+    w=csv.DictWriter(fh,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
+assert len(jurisdictions)==14 and all(r["locator"] and r["primary_source"].startswith("https://") for r in rows)
+print(len(rows),"instruments;",len(jurisdictions),"jurisdictions")
