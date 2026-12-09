@@ -7,7 +7,7 @@
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published provisional",
-  "citation": "Cite this provisional edition by title, version, date and URL. The earlier archive has its own DOI.",
+  "citation": "Cite the book using the edition and DOI 10.5281/zenodo.25025821.",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "labs/index.html",
@@ -1847,7 +1847,8 @@
       "url": "course/capstone-data/solution.html"
     }
   ],
-  "edition_doi": null,
+  "edition_doi": "10.5281/zenodo.25025821",
   "datePublished": "2026-12-09",
-  "base_url": "https://mshams8.github.io/data-center-grid-integration/"
+  "base_url": "https://mshams8.github.io/data-center-grid-integration/",
+  "archive_doi": "10.5281/zenodo.25025821"
 }

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this public provisional edition by title, version, date and URL."
+message: "Cite this course with its edition and the shared archive using https://doi.org/10.5281/zenodo.25025821."
 title: "Data Center Grid Integration"
 authors:
   - &author
@@ -17,3 +17,11 @@ preferred-citation:
   edition: "Self-paced course 2.3-provisional.1"
   url: "https://mshams8.github.io/data-center-grid-integration/course/"
   year: 2026
+references:
+  - type: book
+    title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
+    authors:
+      - *author
+    doi: "10.5281/zenodo.25025821"
+    edition: "2.0-provisional.1"
+    year: 2026

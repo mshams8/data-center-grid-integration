@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this public provisional edition by title, version, date and URL."
+message: "Cite this book edition using https://doi.org/10.5281/zenodo.25025821."
 title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
 authors:
   - &author
@@ -9,8 +9,10 @@ authors:
 version: "2.0-provisional.1"
 url: "https://mshams8.github.io/data-center-grid-integration/"
 date-released: 2026-12-09
+doi: "10.5281/zenodo.25025821"
 preferred-citation:
   type: book
+  doi: "10.5281/zenodo.25025821"
   title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
   authors:
     - *author

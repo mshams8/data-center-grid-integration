@@ -7,7 +7,7 @@
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published provisional",
-  "citation": "Cite this provisional edition by title, version, date and URL. The earlier archive has its own DOI.",
+  "citation": "Cite the course in the shared book and course archive using the edition and DOI 10.5281/zenodo.25025821.",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "../labs/index.html",
@@ -1103,5 +1103,6 @@
   ],
   "edition_doi": null,
   "datePublished": "2026-12-09",
-  "base_url": "https://mshams8.github.io/data-center-grid-integration/course/"
+  "base_url": "https://mshams8.github.io/data-center-grid-integration/course/",
+  "archive_doi": "10.5281/zenodo.25025821"
 }
