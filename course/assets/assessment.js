@@ -1,6 +1,6 @@
 /* A local, self-assessed engineering record. Only plain text enters the export. */
 "use strict";
-window.mountAssessment = function({read,write,ledgerRows,draftState}){
+window.mountAssessment = function({read,write,ledgerRows,draftState,scoreLines,scoreSummary}){
  const tests=[
   ['Ride-through','What does the grid meter read during the dip?',
    ['14 MW','21 MW','35 MW'],1,
@@ -91,7 +91,8 @@ window.mountAssessment = function({read,write,ledgerRows,draftState}){
    area.append(make('h3',topic+' · '+(ok(r,i)?'Supported':'Open')),make('p',prompt),make('strong',options[val]||'Unanswered'),make('p',ok(r,i)?why:hint));body.append(area);
   });
   body.append(make('h2','3. Connection decision'),make('p','Offer status · '+draftState()),make('h3','Upgrade at the start of Year 4'),make('p',r.first||'No draft yet.'),make('h3','Delay to the start of Year 5'),make('p',r.revised||'No revised offer yet.'),make('h3','Self-review'));
-  ['Opening and future limits','Site action, deadline, meter check and fallback','Financial security before the order','Delayed upgrade with and without the site'].forEach((item,i)=>body.append(make('p',(r.rubric?.[i]?'Reviewed · ':'Open · ')+item)));
+  body.append(make('p',scoreSummary()));
+  scoreLines().forEach(line=>body.append(make('p',line)));
   body.append(make('small','Mohamed Shamseldein · https://mshams8.github.io/data-center-grid-integration/course/connection-decision.html#project'));
   const link=make('a');link.download='Data-Center-Connection-Assessment-Report.html';link.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+page.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);

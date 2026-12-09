@@ -241,9 +241,16 @@
    ["Deferral","First gap in Year "+value("year")+" · "+value("gap")+" MW uncovered",record.year||record.gap]
   ];
  }
- const reviews=all(".offer-rubric input");
+ const reviews=all(".offer-rubric select");
+ const validScore=v=>Number.isInteger(v)&&v>=0&&v<=2;
+ const scores=()=>Array.from({length:4},(_,i)=>record.scores?.[i]);
+ const rated=()=>scores().filter(validScore);
+ const legacyReview=()=>!record.scores && [0,1,2,3].every(i=>record.rubric?.[i]===true);
+ const scoreSummary=()=>rated().length===4
+   ? rated().reduce((a,b)=>a+b,0)+" of 8 points"
+   : rated().length+" of 4 criteria scored"+(legacyReview()?" · earlier checklist completed":"");
  const both=()=>Boolean(record.first?.trim() && record.revised?.trim());
- const assessed=()=>both() && [0,1,2,3].every(i=>record.rubric?.[i]===true);
+ const assessed=()=>both() && (rated().length===4 || legacyReview());
  const draftState=()=>assessed()?"Self-reviewed":both()?"Drafted":record.first?.trim()||record.revised?.trim()?"In progress":"Awaiting drafts";
  function ledger(){
   const root=$(".case-ledger");root.replaceChildren();
@@ -270,8 +277,8 @@
     }
   }
   if(original){
-   reviews.forEach((el,i)=>{el.disabled=!both();el.checked=both() && record.rubric?.[i]===true});
-   $(".memo-review").textContent=draftState()+" · "+(both()?reviews.filter(b=>b.checked).length+" of 4 points reviewed.":"Write both offers to start your self-review.")+(missing.length?" "+missing.length+" numerical step"+(missing.length===1?"":"s")+" outstanding.":" All three calculations checked.");
+   reviews.forEach((el,i)=>{el.disabled=!both();el.value=both() && validScore(record.scores?.[i])?String(record.scores[i]):""});
+   $(".memo-review").textContent=draftState()+" · "+(both()?scoreSummary()+".":"Write both offers to start your self-review.")+(missing.length?" "+missing.length+" numerical step"+(missing.length===1?"":"s")+" outstanding.":" All three calculations checked.");
   }
   document.dispatchEvent(new Event("case-record-changed"));
  }
@@ -305,13 +312,13 @@
  for(const e of fields)e.oninput=()=>{
   $(".decision-check [role=status]").textContent="";
   fields.forEach(f=>f.removeAttribute("aria-invalid"));
-  storeCase({rubric:[],[e.dataset.file]:e.value,["checked"+stage]:null});
+  storeCase({rubric:[],scores:[],[e.dataset.file]:e.value,["checked"+stage]:null});
  };
  if(fields.length)$(".decision-check").onsubmit=e=>{e.preventDefault();storeCase({["checked"+stage]:gradeStage()})};
  if(original){
-  for(const el of reviews)el.onchange=()=>storeCase({rubric:reviews.map(box=>box.checked)});
+  for(const el of reviews)el.onchange=()=>storeCase({rubric:[],scores:reviews.map(el=>el.value===""?null:Number(el.value))});
   for(const e of [original,revised])e.oninput=()=>{
-   storeCase({rubric:[],[e===original?"first":"revised"]:e.value});
+   storeCase({rubric:[],scores:[],[e===original?"first":"revised"]:e.value});
    $("#draft-status").textContent=local?"Draft saved in this browser.":warning;
    $("#save-memo").disabled=!original.value.trim();
   };
@@ -319,7 +326,7 @@
  }
  $("#export-case").onclick=()=>{
   const lines=ledgerRows().map(([label,desc,filled],i)=>label+" · "+(filled?signed(record["checked"+i])+" · "+desc:"Unanswered"));
-  download("40-MW-decision-record.txt",["Data Center Grid Integration · 40 MW teaching case","105 MW path · 70 MW other demand at opening · 10 MW annual growth","No firm generator credit · up to 25 MW of curtailment from 40 MW","",...lines,"","Decision · "+draftState()+" (self-assessment only)",...["Opening and future limits","Meter, deadline and fallback","Security before the order","Delay with and without campus"].map((t,i)=>(record.rubric?.[i]?"[x] ":"[ ] ")+t),"","Original offer · Upgrade at start of Year 4",record.first||"No draft yet","","Revised offer · Upgrade at start of Year 5",record.revised||"No draft yet"].join("\n"));
+  download("40-MW-decision-record.txt",["Data Center Grid Integration · 40 MW teaching case","105 MW path · 70 MW other demand at opening · 10 MW annual growth","No firm generator credit · up to 25 MW of curtailment from 40 MW","",...lines,"","Decision · "+draftState()+" (self-assessment only)",scoreSummary(),...scoreLines(),"","Original offer · Upgrade at start of Year 4",record.first||"No draft yet","","Revised offer · Upgrade at start of Year 5",record.revised||"No draft yet"].join("\n"));
  };
  $("#retry-case").onclick=()=>{
   if(!confirm("Clear all four steps, reliability findings and both offers for this case on this device? Download your assessment report first if you want to keep a copy."))return;
@@ -328,5 +335,9 @@
  };
  window.addEventListener("storage",e=>{if(e.key===projectKey){record=read(projectKey);hydrate()}});
  window.addEventListener("pageshow",e=>{if(e.persisted&&local){record=read(projectKey);hydrate()}});
- if(original && window.mountAssessment)window.mountAssessment({read:()=>record,write:storeCase,ledgerRows,draftState});
+ function scoreLines(){
+  const names=reviews.length?reviews.map(el=>el.dataset.criterion):["Capacity over time","Operating evidence","Cost exposure","Delayed reinforcement"];
+  return names.map((name,i)=>name+" · "+(validScore(record.scores?.[i])?record.scores[i]+"/2":"Unscored"));
+ }
+ if(original && window.mountAssessment)window.mountAssessment({read:()=>record,write:storeCase,ledgerRows,draftState,scoreLines,scoreSummary});
 })();
