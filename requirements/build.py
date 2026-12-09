@@ -21,21 +21,15 @@ def add(j,a,i,status,date,scope,threshold,src,locator,**facts):
         voltage_capacity_thresholds=threshold,**{key:facts.get(key,unknown) for key in fields},
         primary_source=refs[src] if isinstance(src,int) else src,locator=locator,last_verification="2026-12-09"))
 draft="Proposal or filing"; code="Issued code or decision"; advice="Guidance or stakeholder material"
-add("Ontario","IESO","Market rule amendment MR-00497-R00",draft,"No effective date established by this filing.",
-    "Proposed provisions for large computational load facilities; transmission and embedded facilities have different provisions.","Read the facility definition, point of connection and transitional clauses.",
-    "https://www.ieso.ca/-/media/Files/IESO/Document-Library/engage/large-computational-loads/Large-computational-loads-proposal.pdf","Proposed Appendix 4.3, transmission curve pp. 4–5 and category 17 (Load Ramping), printed p. 7.",
-    ramp_rate="Proposal for self-initiated and dispatch-driven changes in either direction. The facility must be capable of controlling below 20 MW/min, with a maximum change of 5 MW in any 15 seconds. The proposed default setting is 20 MW/min or lower unless IESO approves a higher value. IESO may require lower or staggered ramps for synchronized sites. The limits are not intended to constrain system-event responses such as voltage or frequency excursions, UPS transfer and restoration, or remedial action, unless the relevant program explicitly requires it.",
-    voltage_ride_through="On the proposed transmission curve, 0.50 to below 0.80 nominal voltage corresponds to 0.5 s. Apply the load-response and exception clauses as well.",
-    frequency_ride_through="Check the frequency-duration bands and associated consumption behaviour.",
-    restoration="Review the applicable recovery interval following return to the stated voltage band.",
-    oscillations="Categories 13–14 address periodic load and interactions. A submitted profile needs assessment.",
-    demand_variability="Compare the residual periodic variation at the connection point against the applicable draft provision.")
+add("Ontario","Independent Electricity System Operator","Public engagement on large computational loads",draft,
+    'IESO has published a stakeholder engagement on technical requirements for large computational loads. The engagement materials describe proposals. For binding obligations, consult the approved Market Rules and their effective dates.',"Stakeholder engagement.","Consult the applicable approved rules and effective dates.",
+    'https://www.ieso.ca/Sector-Participants/Engagement-Initiatives/Engagements/Technical-Requirements-for-Large-Computational-Loads-Connecting-to-the-Ontario-Power-System',"Official engagement page.")
 add("Ontario","Ontario Energy Board","Transmission System Code",code,"Use the amendments and effective dates in the OEB register.",
     "Transmitter connections and eligible customer contributions.","Connection and work classification determine treatment.",67,"Sections 6.3 and 6.5; associated amendments.",
     cost_recovery="Identify the connection facilities, expansion, customer contribution and financial security under the applicable code and agreement.")
-add("NERC jurisdictions","NERC / applicable approval authority","Foundational computational load standards petition",draft,"Filed 16 November 2026; this petition establishes no compliance date.",
-    "Qualifying computational load owners and operators, with jurisdiction-specific approval and implementation.","Petition describes at least 50 MW total connected load through equipment at 100 kV or above, subject to its scope.",
-    "https://www.nerc.com/globalassets/who-we-are/legal--regulatory/filings--orders/nerc-filings-to-ferc/2026/petition-for-approval-of-foundational-large-load-standards_signed.pdf","Petition and attached CLO-001-1, CLO-002-1 and PRC-030-1; consult the implementation plans.",
+add("NERC jurisdictions","NERC / applicable approval authority","Foundational computational load standards petition",draft,"NERC filed all three proposed standards with FERC on November 16, 2026. On December 9, 2026, the NERC standards register lists all three as filed and pending regulatory approval.",
+    "Qualifying computational load owners and operators. Ontario lists a December 4, 2026 petition for approval. Alberta lists a notice of filing on that date. Check the applicable provincial authority, adoption decision, implementation plan and facility class before assigning a Canadian compliance date.","Petition describes at least 50 MW total connected load through equipment at 100 kV or above, subject to its scope.",
+    "https://www.nerc.com/globalassets/who-we-are/legal--regulatory/filings--orders/nerc-filings-to-ferc/2026/petition-for-approval-of-foundational-large-load-standards_signed.pdf","The three standards in petition exhibits A1–A3 are CLO-001-1 (Computational Load Interconnection, Studies, & Modeling Data); CLO-002-1 (Computational Load Operational Data and Communications); CLO-003-1 (Computational Load Protection Coordination & Disturbance Monitoring).",
     modelling="CLO-001-1 covers model and study data. Scope the needed studies with the planning entity.",
     monitoring="Operational communications/data and disturbance monitoring are addressed in the other filed standards. Check the entity and requirement.")
 add("ERCOT","ERCOT","Nodal Operating Guide",code,"1 December 2026 edition.","Large computational loads covered by the respective operating-guide sections.",

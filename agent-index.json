@@ -122,7 +122,7 @@
         "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/grid-code-modifications",
         "https://www.eirgrid.ie/sites/default/files/publications/FRT-APR-Study-Assessment-Guide-for-Demand-Facilities.pdf#page=10",
         "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
-        "https://www.ieso.ca/-/media/Files/IESO/Document-Library/engage/large-computational-loads/Large-computational-loads-proposal.pdf",
+        "https://www.ieso.ca/Sector-Participants/Engagement-Initiatives/Engagements/Technical-Requirements-for-Large-Computational-Loads-Connecting-to-the-Ontario-Power-System",
         "https://www.ola.org/en/legislative-business/bills/parliament-44/session-1/bill-158",
         "https://www.ontario.ca/files/2026-11/medjct-data-centre-playbook-en-2026-11-30.pdf#page=10"
       ],
@@ -537,7 +537,7 @@
           "url": "chapter-05.html#connection-route-and-evidence-at-each-stage"
         },
         {
-          "heading": "Ontario and North American requirements",
+          "heading": "Reading connection requirements",
           "url": "chapter-05.html#ontario-and-north-american-requirements"
         },
         {
@@ -1333,7 +1333,7 @@
         "https://www.ferc.gov/sites/default/files/2026-06/EL25-49-002_0.pdf",
         "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review24/2024-amr-08-systems-development-integration.pdf",
         "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
-        "https://www.ieso.ca/-/media/Files/IESO/Document-Library/engage/large-computational-loads/Large-computational-loads-proposal.pdf",
+        "https://www.ieso.ca/Sector-Participants/Engagement-Initiatives/Engagements/Technical-Requirements-for-Large-Computational-Loads-Connecting-to-the-Ontario-Power-System",
         "https://www.ieso.ca/Sector-Participants/Planning-and-Forecasting/Annual-Planning-Outlook/2026-APO-Summary",
         "https://www.lipower.org/wp-content/uploads/2026/01/LIPA-Tariff-January-2026.pdf",
         "https://www.macquarie.com/assets/macq/mam/sustainability/fy26-sustainability-and-stewardship-in-action.pdf",

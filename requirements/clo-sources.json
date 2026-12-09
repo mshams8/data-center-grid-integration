@@ -1,0 +1,45 @@
+[
+  {
+    "id": "CLO-001-1",
+    "type": "standard",
+    "title": "Computational Load Interconnection, Studies, & Modeling Data",
+    "authority": "North American Electric Reliability Corporation",
+    "URL": "https://www.nerc.com/standards/reliability-standards/clo/clo-001-1",
+    "status_as_of_2026_12_09": "Filed and pending regulatory approval",
+    "filing_date": "2026-11-16"
+  },
+  {
+    "id": "CLO-002-1",
+    "type": "standard",
+    "title": "Computational Load Operational Data and Communications",
+    "authority": "North American Electric Reliability Corporation",
+    "URL": "https://www.nerc.com/standards/reliability-standards/clo/clo-002-1",
+    "status_as_of_2026_12_09": "Filed and pending regulatory approval",
+    "filing_date": "2026-11-16"
+  },
+  {
+    "id": "CLO-003-1",
+    "type": "standard",
+    "title": "Computational Load Protection Coordination & Disturbance Monitoring",
+    "authority": "North American Electric Reliability Corporation",
+    "URL": "https://www.nerc.com/standards/reliability-standards/clo/clo-003-1",
+    "status_as_of_2026_12_09": "Filed and pending regulatory approval",
+    "filing_date": "2026-11-16"
+  },
+  {
+    "id": "NERC-Canada-Ontario",
+    "type": "webpage",
+    "title": "Canadian filings and orders — Ontario",
+    "URL": "https://www.nerc.com/who-we-are/regulatory/canadian-filings-orders/ontario",
+    "filing_date": "2026-12-04",
+    "filing_kind": "Petition for approval"
+  },
+  {
+    "id": "NERC-Canada-Alberta",
+    "type": "webpage",
+    "title": "Canadian filings and orders — Alberta",
+    "URL": "https://www.nerc.com/who-we-are/regulatory/canadian-filings-orders/alberta",
+    "filing_date": "2026-12-04",
+    "filing_kind": "Notice of filing"
+  }
+]
