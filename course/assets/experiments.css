@@ -103,3 +103,7 @@
 @container(max-width:530px) {
   .lab .lab-code textarea {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
 }
+
+/* Give standalone downloads and model disclosures generously spaced targets. */
+#experiments > a[download] {display:inline-flex;align-items:center;min-height:32px;padding:.2rem .1rem;margin:.25rem 0}
+.lab-method > summary {min-height:32px;padding:.3rem .15rem;line-height:1.5}

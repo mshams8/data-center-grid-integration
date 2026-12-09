@@ -220,14 +220,14 @@
       if(e===here)a.setAttribute("aria-current","page");
       const label=document.createElement("span");
       label.textContent=e.label+(done?" ✓":"");
-      if(done)label.setAttribute("aria-label",e.label+", completed");
+      if(done)a.setAttribute("aria-label",e.label+" "+e.title+", completed");
       a.append(label,document.createTextNode(e.title));row.append(a);
       if(hit){
         const excerpt=document.createElement("span");excerpt.className="hit-excerpt";excerpt.textContent=hit.text;a.append(excerpt);
       }
       if(e.lab){
         const lab=document.createElement("a");lab.href=dest+"#experiment";
-        lab.textContent="Experiment ↗";lab.setAttribute("aria-label",e.lab);
+        lab.textContent="Experiment ↗";lab.setAttribute("aria-label","Experiment — "+e.lab);
         row.append(lab);
       }
       list.append(row);matches++;
