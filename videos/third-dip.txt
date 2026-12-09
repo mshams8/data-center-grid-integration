@@ -1,0 +1,16 @@
+Why the Third Voltage Dip Can Move a Data Center to Backup
+
+Compare two sequences of voltage dips. A rolling counter can hold a site on backup even after voltage recovers. The example illustrates one control scheme. Exact site settings vary.
+
+Chapters
+00:00 The third dip
+00:25 A controller with memory
+00:53 When the oldest dip expires
+
+Free book and course
+https://mshams8.github.io/data-center-grid-integration/
+
+Sources
+https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf
+
+Written for the Data Center Grid Integration series. Narration uses a local AI voice based on the author’s recording.

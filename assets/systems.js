@@ -3,6 +3,7 @@
 (() => {
  const {sin,cos,sqrt,hypot,PI,abs,max,min}=Math,T=PI*2;
  function solve(id,c){
+ if(id>=13)return extraSolve(id,c);
   if(id===10){
    const sum=n=>{let x=0,y=0;for(let i=0;i<c.groups;i++){const z=i*n*T*c.shift/360;x+=cos(z);y+=sin(z)}return hypot(x,y)};
    const a=c.peak*sum(1),b=c.peak*c.third/100*sum(3);
@@ -24,6 +25,7 @@
  const dot=(x,y,col=sea,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>';
  const curve=(N,fn,col,w=3)=>'<polyline points="'+Array.from({length:N+1},(_,i)=>fn(i/N).join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
  function render(id,c,r,u){
+ if(id>=13)return extraRender(id,c,r,u);
   let g='',stats,note,stamp,desc;
   if(id===10){
    const freq=c.tone,angle=c.shift*T/360,scale=c.peak*c.groups,full=scale*(1+c.third/100);
@@ -65,6 +67,83 @@
   }
   return {g,stats,note,stamp,desc};
  }
+ function measure(c,b){
+   const start=b?20:60,zone=b&&c.zones===2,delay=c.wait+(zone?700:0),len=c.ramp+(zone?600:0);
+   const at=(t,d,l)=>start+(100-start)*max(0,min(1,(t-d)/l));
+   const pred=t=>at(t,delay,len),ref=t=>at(t,b?900:200,b?1400:800),data=c[b?'B':'A'];
+   const pts=Array.from({length:41},(_,i)=>data?data[i]:ref(i*100));
+   return {pred,pts,err:sqrt(pts.reduce((s,v,i)=>s+(pred(i*100)-v)**2,0)/41)}
+ }
+ function extraSolve(id,c){
+  if(id===13){
+   let peak=0,held=-1;
+   for(let i=0;i<c.count;i++){let n=0;for(let j=0;j<=i;j++)if(c.voltage<.8&&(i-j)*c.spacing<=c.window)n++;peak=max(peak,n);if(n>=c.threshold&&held<0)held=i*c.spacing}
+   return {peak_count:peak,latched:+(held>=0),first_latch_s:held,final_grid_MW:held>=0?0:100}
+  }
+  if(id===14){
+   const {voltage:v,power:p,route:k,duration:d}=c,limit=v>1.2?0:v>1.1?1000:v>=.9?-1:v>=.8?2000:v>=.5?500:v>=.35?250:150;
+   const floor=k!==1?0:v>=.9?100:v>=.5?v*100:0,deadline=k===1?2000:500,t=p>=90?0:c.wait+c.ramp*(90-p)/(100-p);
+   const scope=k===3?v<.9:(limit<0||d<=limit)&&v!==.8&&v!==1.2&&!(v>1.1&&d===1000)&&(k!==2||v<.8&&p<100);
+   const amps=p/(100*v),cap=k!==3&&v<.9?(d<=500?1.5:1):-1;
+   return {current_pu:amps,current_cap_pu:cap,window_ms:k===3?-1:limit,power_floor_pct:floor,to_90_ms:t,deadline_ms:deadline,status:scope?+((cap<0||amps<=cap+1e-7)&&p+1e-7>=floor&&t<=deadline+1e-7&&(k!==2||c.wait<=250)):-1}
+  }
+  return {predicted_B_at_1s_MW:c.test===2?measure(c,true).pred(1000):-1,reference_B_at_1s_MW:c.test===2?measure(c,true).pts[10]:-1,fit_RMSE_MW:measure(c,false).err,test_RMSE_MW:c.test===2?measure(c,true).err:-1,samples_per_test:41}
+ }
+ function extraRender(id,c,r,u){
+  let g='',stats,note,stamp,desc;
+  const L=(x,y,s,h=dim,z=16,a='start')=>label(x,y,s,h,z,a),R=(y,s,h=dim)=>L(536,y,s,h,17,'end');
+  if(id===13){
+   const end=(c.count-1)*c.spacing+max(c.spacing*.36,4),now=u*end,x=t=>52+454*t/end,events=Array.from({length:c.count},(_,j)=>j*c.spacing);
+   const ns=events.filter(t=>c.voltage<.8&&t<=now&&now-t<=c.window).length;
+   const held=r.latched&&now>=r.first_latch_s;g=L(18,28,'Rolling count',pale,19)+R(28,ns+' inside window',gold);
+   g+='<rect x="'+x(max(0,now-c.window))+'" y="45" width="'+(x(now)-x(max(0,now-c.window)))+'" height="74" fill="#225266"/>';
+   g+=line(32,92,530,92)+L(18,158,'Grid demand after each dip',pale,18)+R(158,'MW');
+   let prev=100,px=32;
+   for(const t of events){
+    let Y=v=>258-.68*v,col=c.voltage>=.8?dim:t>now?edge:now-t<=c.window?gold:sky,next=r.latched&&t>=r.first_latch_s?0:100;
+    g+=dot(x(t),92,col,7)+L(x(t),74,t+'s',col,15,'middle')+line(px,Y(prev),x(t),Y(prev),sea,3)+line(x(t),Y(prev),x(t),Y(next),sea,3)+dot(x(t),Y(next),sea,4);
+    prev=next;px=x(t)
+   }
+   g+=line(px,258-.68*prev,532,258-.68*prev,sea,3)+L(9,196,'100',dim,14)+L(19,263,'0',dim,14)+line(x(now),43,x(now),270,pale,1.6)+L(18,298,held?'Latched · manual release required':c.voltage>=.8?'Dips above or at the counter threshold':'Automatic return available',held?gold:sea,17);
+   stats=[['Highest count',r.peak_count],['Latch occurs',r.latched?r.first_latch_s+' s':'Never'],['Final grid draw',r.final_grid_MW+' MW']];
+   desc='Dots show event starts. The shaded window counts qualifying dips. The lower trace shows grid MW immediately after each dip.';
+   note=(r.latched?'Once latched, expiring events cannot release the transfer.':'The count never reaches the latch setting.')+' Brief battery intervals are omitted from the lower trace. A Python latch time of −1 means no latch.';
+   stamp=f(now,1)+' s';
+  }else if(id===14){
+   let v=c.voltage,d=c.duration,k=c.route,lim=r.window_ms,deadline=r.deadline_ms,p=c.power;
+   const end=d+max(2300,c.wait+c.ramp+180,deadline+180),x=t=>58+463*t/end,y=v=>138-78*v,Y=p=>276-.88*p;
+   const a=t=>t<d?p:p+(100-p)*max(0,min(1,(t-d-c.wait)/c.ramp));
+   g=L(18,25,k===3?'Ireland · recovery only':k===2?'ERCOT · transfer':'ERCOT · direct',pale,17)+R(25,k===3?'Qualify fault first':lim<0?'Continuous duty':lim===0?'Outside Table A duty':'Minimum '+lim+' ms',gold);
+   g+=line(58,y(1),521,y(1))+L(12,y(1)+4,'1 pu',dim,15)+line(58,y(v),x(d),y(v),sea,4)+line(x(d),y(v),x(d),y(1),sea,3)+line(x(d),y(1),521,y(1),sea,3);
+   if(k!==3&&lim>0)g+=line(x(lim),40,x(lim),140,gold,2);
+   g+=L(58,160,'Event '+f(v)+' pu · '+d+' ms',sky,16)+R(160,'Gray line = clearance',dim)+line(x(d),169,x(d),280,dim,1.5);
+   g+=L(5,195,'100%',dim,14)+L(24,279,'0%',dim,14)+line(58,276,521,276)+line(58,Y(r.power_floor_pct),x(d),Y(r.power_floor_pct),gold,6);
+   const recovery=k===3||v<.9;
+   if(recovery)g+=line(x(d),Y(90),x(d+deadline),Y(90),gold,2)+line(x(d+deadline),180,x(d+deadline),276,gold,2);
+   g+=curve(400,t=>[x(end*t),Y(a(end*t))],sea,3)+line(x(u*end),39,x(u*end),278,pale,1)+dot(x(u*end),Y(a(u*end)));
+   g+=L(18,306,'Demand',sea,16)+R(306,recovery?'90% by +'+deadline+' ms':'Maintain demand throughout',gold);
+   stats=[['During event',k===3?'Not scored':r.power_floor_pct?f(r.power_floor_pct)+'% floor':'Reduction allowed'],[recovery?'Return to 90%':'Demand',recovery?f(r.to_90_ms,1)+' ms':p+'%'],['Selected checks',r.status<0?'Review':r.status?'Met':'Missed']];
+   note=r.status<0?'Outside this exercise’s duration or path, or on a clause boundary. Inspect the applicable text. A longer event still requires performance during the initial window.':r.current_cap_pu>0&&r.current_pu>r.current_cap_pu+1e-7?'The modeled current exceeds the allowed value. '+(d>500?'Overcurrent cannot persist throughout this event.':'Reduce the requested power or check an applicable transfer scheme.'):r.status?'These selected checks are met. Confirm equipment limits, protection and scope independently.':p+1e-7<r.power_floor_pct?'Demand falls below the required level during the event. Faster recovery alone cannot fix that.':k===2&&c.wait>250?'Return starts later than 250 ms. Test the initial delay and the 90% time separately.':'Demand reaches 90% too late. Shorten the delay or increase the return rate.';
+   if(r.current_cap_pu>0)note='Estimated current '+f(r.current_pu,3)+' pu · flat-step limit '+f(r.current_cap_pu,2)+' pu. '+note;
+   if(k===3)note+=' The Irish voltage curve and ramp agreement must be checked separately.';
+   desc='Upper trace shows voltage and the minimum time marker. Lower trace shows demand with the floor, recovery target and deadline. The gray line marks clearance.';stamp=f(u*end,0)+' ms';
+  }else{
+   const b=c.test===2,h=measure(c,b),X=t=>60+t*117,Y=p=>258-1.87*p;
+   g=L(18,27,b?'B · deeper dip · 0.40 pu':'A · fitting · 0.70 pu',pale,18)+R(27,c.A?'Imported reference':'Synthetic reference',sea);
+   [0,50,100].forEach(n=>g+=L(45,Y(n)+5,n,dim,16,'end')+line(60,Y(n),528,Y(n)));
+   g+=L(16,53,'MW',dim,15)+curve(40,s=>[X(4*s),Y(h.pts[Math.round(s*40)])],sea,3)+curve(160,s=>[X(4*s),Y(h.pred(4000*s))],gold,2.5);
+   h.pts.forEach((v,i)=>{if(!(i%2))g+=dot(X(i/10),Y(v),sea,3)});
+   const k=Math.round(u*40);g+=line(X(k/10),57,X(k/10),258,pale,1.2)+dot(X(k/10),Y(h.pred(k*100)),gold,5);
+   for(let i=0;i<=4;i++)g+=L(X(i),281,i+' s',dim,15,'middle');
+   g+=L(19,306,'Model',gold,16)+L(102,306,'Reference',sea,16)+R(306,'Time after clearance');
+   stats=[['Test A RMSE',f(r.fit_RMSE_MW)+' MW'],['Test B RMSE',b?f(r.test_RMSE_MW)+' MW':'Hidden'],['Reference',c.A?'Local CSV':'Synthetic']];
+   note=b?(h.err<.01?'The settings reproduce these samples. Use a new event for a blind check if you adjusted the model after seeing B.':'At equal timestamps, compare the start of return and the ramp. Check settings before adding a zone.'):'Adjust delay and ramp on A. Reveal B without retuning. Python uses −1 for the hidden score.';
+   if(b)note='At 1.0 s the model predicts '+f(r.predicted_B_at_1s_MW,1)+' MW. The reference is '+f(r.reference_B_at_1s_MW,1)+' MW. '+note;
+   desc='Model and reference active power every 100 milliseconds since voltage clearance. The dots show reference samples.';stamp=f(k/10,1)+' s';
+  }
+  return {g,stats,note,stamp,desc}
+ }
+
  const el=(tag,s,cls='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=s;return e};
  let pythonURL;
  function engine(){
@@ -75,9 +154,9 @@
  for(const host of document.querySelectorAll('.sys-lab')){
   const id=+host.dataset.lab,$=q=>host.querySelector(q)||dialog.querySelector(q),all=q=>Array.from(host.querySelectorAll(q));
   const fields=all('.sys-params input'),src=$('textarea'),code=src.defaultValue,panel=$('.sys-panel'),graph=$('.sys-svg'),go=$('.sys-play'),scrub=$('.sys-scrub'),insight=$('.sys-insight'),status=$('.sys-result');
-  const key='dcgi:spectrum-21:'+location.pathname+':'+id;
+  const key=(id>=13?'dcgi:field-preview-2:':'dcgi:spectrum-21:')+location.pathname+':'+id;
   let u=0,resume=false,anim,proc,seq=0,busy,timer,answer=-1,selected=fields[0],state,result;
-  const inputs=()=>Object.fromEntries(fields.map(h=>[h.name,h.type==='checkbox'?+h.checked:+h.value]));
+  let imported={}, firstFit=null;const inputs=()=>Object.assign({},imported,Object.fromEntries(fields.map(h=>[h.name,h.type==='checkbox'?+h.checked:+h.value])));
   function save(){try{localStorage.setItem(key,JSON.stringify({params:inputs(),answer,src:src.value.slice(0,16000)}))}catch{}}
   function assign(vals){fields.forEach(h=>{if(typeof vals[h.name]==='number'){if(h.type==='checkbox')h.checked=!!vals[h.name];else h.value=vals[h.name]}})}
   function stop(){cancelAnimationFrame(anim);anim=null;go.textContent='Play'}
@@ -99,7 +178,17 @@
   function refresh(h){
    cancel();stop();resume=false;state=inputs();result=solve(id,state);
    fields.forEach(b=>{const v=state[b.name];b.parentElement.querySelector('output').textContent=b.type==='checkbox'?(v?'On':'Off'):v+' '+b.dataset.unit});
-   point(h||selected);show(id===11?(state.tone-5)/40:.125,true);
+   point(h||selected);show(id===11?(state.tone-5)/40:id===15?.25:id===13?1:.125,true);
+      if(id===15){
+    const readout=$('.fit-log');
+    if(state.test===2&&!firstFit) firstFit={w:state.wait,r:state.ramp,z:state.zones,e:result.test_RMSE_MW};
+    if(!firstFit)readout.textContent='Step 1 · Fit A. Your first result for B will be recorded here. RMSE is the root mean square error over 41 samples.';
+    else{
+     const changed=state.wait!==firstFit.w||state.ramp!==firstFit.r||state.zones!==firstFit.z;
+     const first='First reveal of B · '+firstFit.w+' ms delay, '+firstFit.r+' ms ramp, '+firstFit.z+(firstFit.z===1?' zone':' zones')+' · '+f(firstFit.e,2)+' MW RMSE.';
+     readout.textContent=first+(changed?' The settings changed after the reveal. Treat the new fit as exploratory.':' Reset settings to start a new comparison.');
+    }
+   }
    status.replaceChildren();$('.sys-case').textContent='case = '+JSON.stringify(state,null,2);
   }
   const radios=all('.sys-check input');
@@ -108,11 +197,11 @@
    reply.textContent=k<0?'':(good?'Correct. '+reply.dataset.yes:'Try again. '+reply.dataset.no);
    reply.classList.toggle('yes',good);
   }
-  try{const keep=JSON.parse(localStorage.getItem(key));if(keep){assign(keep.params);if(typeof keep.src==='string')src.value=keep.src;if(radios[keep.answer]){radios[keep.answer].checked=true;respond(keep.answer)}}}catch{}
+  try{const keep=JSON.parse(localStorage.getItem(key));if(keep){assign(keep.params);if(id===15){assign({test:1})}if(typeof keep.src==='string')src.value=keep.src;if(radios[keep.answer]){radios[keep.answer].checked=true;respond(keep.answer)}}}catch{}
   fields.forEach(h=>{h.addEventListener('input',()=>{refresh(h);save()});h.onfocus=()=>point(h)});
-  all('[data-set]').forEach(b=>b.onclick=()=>{assign(JSON.parse(b.dataset.set));refresh();save()});
+  all('[data-set]').forEach(b=>b.onclick=()=>{if(id===15&&b.textContent==='Try two zones'&&!firstFit){assign({test:2,zones:1});refresh();}assign(JSON.parse(b.dataset.set));refresh();save()});
   radios.forEach((r,i)=>r.addEventListener('change',()=>{respond(i);save()}));
-  $('.sys-reset').onclick=()=>{assign(Object.fromEntries(fields.map(h=>[h.name,h.type==='checkbox'?+h.defaultChecked:+h.defaultValue])));refresh(fields[0]);save()};
+  $('.sys-reset').onclick=()=>{firstFit=null;assign(Object.fromEntries(fields.map(h=>[h.name,h.type==='checkbox'?+h.defaultChecked:+h.defaultValue])));refresh(fields[0]);save()};
   scrub.oninput=()=>{stop();resume=true;show(+scrub.value/1000)};
   go.onclick=()=>{
    if(anim){stop();resume=true;return}
@@ -159,6 +248,23 @@
     proc.postMessage({code:src.value+'\ncase = '+JSON.stringify(inputs())+'\nresult = solve(case)\n',request:rev});
    }catch(e){cancel();status.textContent=e.message}
   };
+  if(id===15){
+    const wrap=$('.csv-unit'),file=wrap.querySelector('input'),stateText=wrap.querySelector('[role=status]');
+    wrap.querySelector('.clear-refs').onclick=()=>{file.value='';imported={};firstFit=null;assign({test:1});refresh();stateText.textContent='Synthetic samples restored.'};
+    file.onchange=async()=>{
+     const f=file.files[0];if(!f)return;
+     try{
+      if(f.size>30000)throw Error();
+      const rows=(await f.text()).trim().split(/\r?\n/);
+      if(rows.shift().trim()!=='time_ms,A_MW,B_MW'||rows.length!==41)throw Error();
+      const a=[],b=[];rows.forEach((row,i)=>{
+       const parts=row.split(',');if(parts.length!==3||parts.some(v=>!v.trim()||!Number.isFinite(Number(v))))throw Error();
+       const [t,x,y]=parts.map(Number);if(t!==i*100||min(x,y)<0||max(x,y)>120)throw Error();a.push(x);b.push(y);
+      });imported={A:a,B:b};firstFit=null;assign({test:1});refresh();stateText.textContent=imported.A.length+' samples per test loaded locally. Verify the meter and time origin.';
+     }catch{file.value='';stateText.textContent='File rejected. Use the template, 41 complete rows and values from 0 to 120 MW. Previous data retained.'}
+    }
+  }
+
   refresh();
   const open=()=>{if(location.hash==='#'+host.id){host.open=true;host.scrollIntoView({block:'start'})}};
   window.addEventListener('hashchange',open);open();

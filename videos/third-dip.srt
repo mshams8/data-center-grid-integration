@@ -1,0 +1,106 @@
+1
+00:00:00,300 --> 00:00:05,368
+Voltage falls and recovers. Demand
+comes back. It happens again.
+
+2
+00:00:05,368 --> 00:00:09,260
+Why can one more voltage
+sag keep a site on backup?
+
+3
+00:00:09,690 --> 00:00:14,465
+In July 2024, a fault in Virginia
+led to six voltage depressions.
+
+4
+00:00:14,465 --> 00:00:17,543
+Much of the demand
+loss came on the third.
+
+5
+00:00:17,973 --> 00:00:21,305
+One possible explanation
+is a counter inside
+
+6
+00:00:21,305 --> 00:00:24,800
+the backup controls.
+Let's test an example.
+
+7
+00:00:25,230 --> 00:00:28,987
+Each voltage sag lasts only
+a fraction of a second.
+
+8
+00:00:28,987 --> 00:00:33,095
+The battery supplies the servers
+until voltage recovers.
+
+9
+00:00:33,525 --> 00:00:38,201
+The counter starts at one. Twenty
+seconds later, it reaches two.
+
+10
+00:00:38,201 --> 00:00:43,440
+At forty seconds, all three events are
+still inside the one-minute window.
+
+11
+00:00:43,870 --> 00:00:46,895
+In this example, the controls now hold
+
+12
+00:00:46,895 --> 00:00:50,590
+the transfer until someone
+authorizes a return.
+
+13
+00:00:50,590 --> 00:00:53,242
+The servers can still be running.
+
+14
+00:00:53,672 --> 00:00:58,408
+Try a longer interval. Leave
+35 seconds between events.
+
+15
+00:00:58,408 --> 00:01:03,015
+The third event starts seventy
+seconds after the first.
+
+16
+00:01:03,445 --> 00:01:06,516
+The first event has left
+the one-minute window.
+
+17
+00:01:06,516 --> 00:01:10,863
+The count only reaches two, and
+the load can return automatically.
+
+18
+00:01:11,293 --> 00:01:14,328
+Three in a minute is
+one possible setting.
+
+19
+00:01:14,328 --> 00:01:17,091
+Ask the operator what counts as a dip,
+
+20
+00:01:17,091 --> 00:01:21,255
+when the counter resets, and
+who can restore grid supply.
+
+21
+00:01:21,685 --> 00:01:25,019
+Then test the sequence.
+Repeating an isolated test with
+
+22
+00:01:25,019 --> 00:01:28,699
+the counter reset can hide the
+very behavior you need to see.

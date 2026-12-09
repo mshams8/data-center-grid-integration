@@ -1,0 +1,19 @@
+How One Line Failure Led to a 3,900 MW Demand Drop
+
+Why can two transfer estimates add to 4,069 MW when two zonal readings differ by 3,869 MW? Follow the July 22, 2026 Virginia disturbance. The diagrams are schematic. The cause is based on preliminary findings.
+
+Chapters
+00:00 The line fault
+00:21 Two transfers off grid
+00:44 What the meter measured
+
+Free book and course
+https://mshams8.github.io/data-center-grid-integration/
+
+Sources
+https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf
+https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/
+https://arnadaeng.com/2026/07/31/july-22-2026-eastern-interconnection-disturbance/
+https://www.tingfire.com/blog/what-happened-when-3-gigawatt-of-data-center-demand-disappeared-from-the-grid/
+
+Written for the Data Center Grid Integration series. Narration uses a local AI voice based on the author’s recording.

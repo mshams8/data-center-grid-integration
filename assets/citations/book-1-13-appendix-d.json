@@ -1,0 +1,30 @@
+[
+  {
+    "id": "book-1-13-appendix-d",
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Connection rules and cost recovery by jurisdiction",
+    "edition": "Illustrated web edition 1.13",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "D",
+    "note": "Appendix D.",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/appendix-d.html",
+    "DOI": "10.5281/zenodo.24990934"
+  }
+]

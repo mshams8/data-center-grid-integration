@@ -1,0 +1,100 @@
+1
+00:00:00,300 --> 00:00:02,945
+How can thousands of servers
+keep working while
+
+2
+00:00:02,945 --> 00:00:05,678
+almost 3,900 megawatts
+disappear from the grid?
+
+3
+00:00:06,108 --> 00:00:11,211
+On July 22, 2026, a transmission
+line opened in Virginia.
+
+4
+00:00:11,641 --> 00:00:16,224
+The utility found that a conductor
+had pulled out of its sleeve.
+
+5
+00:00:16,224 --> 00:00:21,288
+The preliminary investigation pointed
+to overheating at a bolted joint.
+
+6
+00:00:21,718 --> 00:00:23,365
+The fault cleared quickly.
+
+7
+00:00:23,365 --> 00:00:26,738
+Attempts to reconnect the line
+caused more voltage dips.
+
+8
+00:00:27,168 --> 00:00:30,677
+Data centers switched to backup
+power. Dominion estimated that
+
+9
+00:00:30,677 --> 00:00:34,348
+the first wave took nearly three
+thousand megawatts off the grid.
+
+10
+00:00:34,778 --> 00:00:39,129
+Now here's the surprise. As
+demand fell, voltage rose.
+
+11
+00:00:39,129 --> 00:00:44,164
+That rise triggered a second wave
+of transfers, 67 seconds later.
+
+12
+00:00:44,594 --> 00:00:49,137
+Why don't the two waves add
+up to the headline number?
+
+13
+00:00:49,137 --> 00:00:51,192
+They measure transfers.
+
+14
+00:00:51,192 --> 00:00:55,896
+The meter measures the net
+change across the whole zone.
+
+15
+00:00:56,326 --> 00:00:59,687
+With demand suddenly
+lower than generation,
+
+16
+00:00:59,687 --> 00:01:02,871
+frequency rose. It peaked at 60.092 Hz.
+
+17
+00:01:03,301 --> 00:01:06,902
+Customers returned to grid
+supply within thirty minutes.
+
+18
+00:01:06,902 --> 00:01:09,213
+That tells us when demand returned,
+
+19
+00:01:09,213 --> 00:01:12,445
+but it doesn't tell us how
+each battery recharged.
+
+20
+00:01:12,875 --> 00:01:17,735
+When you test a data center,
+follow the dip with a voltage rise.
+
+21
+00:01:17,735 --> 00:01:20,984
+Would your controls
+transfer a second time?

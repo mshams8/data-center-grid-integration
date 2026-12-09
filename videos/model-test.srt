@@ -1,0 +1,111 @@
+1
+00:00:00,300 --> 00:00:03,713
+Two models match the first
+voltage disturbance perfectly.
+
+2
+00:00:03,713 --> 00:00:05,980
+Would you trust both on the next one?
+
+3
+00:00:06,410 --> 00:00:11,511
+Start at the campus meter. Separate the
+cooling motors from the electronic load,
+
+4
+00:00:11,511 --> 00:00:14,758
+and keep the transformer
+and feeder in the picture.
+
+5
+00:00:15,188 --> 00:00:17,847
+That's the job of the
+composite load model.
+
+6
+00:00:17,847 --> 00:00:20,914
+Now choose how to represent
+the electronic branch.
+
+7
+00:00:21,344 --> 00:00:25,650
+Watch the power at the meter.
+When voltage falls,
+
+8
+00:00:25,650 --> 00:00:29,097
+the site takes less power from the grid.
+
+9
+00:00:29,097 --> 00:00:33,484
+After voltage recovers,
+a timer delays the return.
+
+10
+00:00:33,914 --> 00:00:37,470
+A single set of timers can
+fit this first response.
+
+11
+00:00:37,470 --> 00:00:41,094
+That's the idea behind our
+simplified PERC1 example.
+
+12
+00:00:41,524 --> 00:00:44,223
+Freeze the settings. Apply a deeper dip.
+
+13
+00:00:44,223 --> 00:00:47,984
+This time the reference trace
+takes much longer to recover.
+
+14
+00:00:48,414 --> 00:00:52,260
+The first model brings
+the load back too early.
+
+15
+00:00:52,260 --> 00:00:57,239
+With a second voltage zone, we
+can represent a longer delay.
+
+16
+00:00:57,239 --> 00:01:01,162
+The chart shows this
+option in the second model.
+
+17
+00:01:01,592 --> 00:01:04,409
+But a closer fit doesn't
+prove which control acted.
+
+18
+00:01:04,409 --> 00:01:06,857
+Check the settings
+and the measured current.
+
+19
+00:01:07,287 --> 00:01:11,610
+If the answer depends on individual
+phases or fast current limits,
+
+20
+00:01:11,610 --> 00:01:16,059
+use an electromagnetic transient
+study with the same starting point.
+
+21
+00:01:16,488 --> 00:01:21,999
+One second after recovery, the model
+predicts a hundred megawatts.
+
+22
+00:01:21,999 --> 00:01:26,018
+The test shows about
+twenty-six. Fit one event,
+
+23
+00:01:26,018 --> 00:01:30,147
+then predict another before
+changing the settings.

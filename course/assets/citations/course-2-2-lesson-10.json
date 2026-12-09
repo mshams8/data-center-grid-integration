@@ -1,0 +1,29 @@
+[
+  {
+    "id": "course-2-2-lesson-10",
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Identify what the new connection causes the system to build",
+    "edition": "Self-paced course 2.2",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "10",
+    "note": "Lesson 10",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/capacity-and-investment.html"
+  }
+]

@@ -1,0 +1,19 @@
+Can We Trust Data Center Models? PERC1, PERC2 and EMT
+
+Try a second disturbance with your model settings frozen. Synthetic traces illustrate timer behavior. No full PERC or EMT run is claimed.
+
+Chapters
+00:00 Why one fit can mislead
+00:21 Calibrate and freeze the settings
+00:48 A second voltage zone
+
+Free book and course
+https://mshams8.github.io/data-center-grid-integration/
+
+Sources
+https://www.powerworld.com/files/Power-Electronic-Reconnecting-and-Ceasing-PERC1-Load-Model.pdf
+https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20PERC2.htm
+https://www.esig.energy/attachment/serve/esig-ll-workshop-developer-perspective-load-modeling-and-validation-challenges
+https://www.ercot.com/files/docs/2026/04/24/Dynamic-Modeling-of-AI-Data-Center-Load-in-PSCAD-Manual.pdf
+
+Written for the Data Center Grid Integration series. Narration uses a local AI voice based on the author’s recording.

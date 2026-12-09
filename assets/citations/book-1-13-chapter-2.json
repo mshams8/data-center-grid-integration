@@ -1,0 +1,30 @@
+[
+  {
+    "id": "book-1-13-chapter-2",
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Inside the campus",
+    "edition": "Illustrated web edition 1.13",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "2",
+    "note": "Chapter 2.",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/chapter-02.html",
+    "DOI": "10.5281/zenodo.24990934"
+  }
+]

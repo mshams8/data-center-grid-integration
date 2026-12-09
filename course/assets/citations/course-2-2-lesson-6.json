@@ -1,0 +1,29 @@
+[
+  {
+    "id": "course-2-2-lesson-6",
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Match the mitigation to the limiting mechanism",
+    "edition": "Self-paced course 2.2",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ]
+    },
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "6",
+    "note": "Lesson 6",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/select-mitigation.html"
+  }
+]
