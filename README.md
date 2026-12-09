@@ -21,7 +21,7 @@ How can a utility connect a data center reliably and affordably? Start with the 
 
 ## Citation and corrections
 
-Mohamed Shamseldein (2026). *Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks*. Illustrated web edition 1.12. https://mshams8.github.io/data-center-grid-integration/
+Mohamed Shamseldein (2026). *Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks*. Illustrated web edition 1.13. [Edition DOI](https://doi.org/10.5281/zenodo.24990934).
 
 Cite the chapter you consulted when applicable. The companion course is a separate work. See [CITATION.cff](CITATION.cff) and the citation tools in the book. For corrections, use the feedback link in the reader and include the chapter or figure number.
 
