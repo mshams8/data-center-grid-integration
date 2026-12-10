@@ -236,7 +236,7 @@
       "figures": [
         {
           "id": "figure-1.1",
-          "description": "Numbered power-path diagram showing the grid intake, UPS and batteries, IT racks, cooling plant and standby generator."
+          "description": "Campus cutaway with numbered equipment: 1 grid intake, 2 UPS and batteries, 3 server racks, 4 rooftop cooling plant and 5 outdoor standby generators."
         },
         {
           "id": "figure-1.2",

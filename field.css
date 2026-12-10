@@ -14,3 +14,13 @@
 
 .log-text>summary{padding:.65em 0;font-weight:bold;cursor:pointer;color:#075c61}.field-unit .motion p,.source-walk .motion p{color:#effbff!important}
 .fs-video:has(video){contain:layout}.fs-video details>p{max-width:71ch}
+
+/* The cutaway's markers remain readable when the figure scales down. */
+.campus-caption-title { display: block; font-weight: 650; }
+.campus-key { display: flex; flex-wrap: wrap; gap: .28rem 1rem; padding: 0; margin: .5rem 0; list-style: none; counter-reset: campus-item; }
+.campus-key li { display: inline-flex; align-items: baseline; gap: .35rem; margin: 0; counter-increment: campus-item; }
+.campus-key li::before { content: counter(campus-item); display: inline-block; min-width: 1.35em; line-height: 1.35; text-align: center; border-radius: 50%; background: #173f5c; color: white; font-weight: 650; }
+.campus-key + p { margin: .45rem 0; }
+.campus-path-overview { margin: 1rem 0; }
+.campus-path-overview summary { cursor: pointer; color: #075b54; font-weight: 650; }
+.campus-path-overview img { display: block; width: 100%; height: auto; }
