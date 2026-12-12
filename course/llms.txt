@@ -2,7 +2,7 @@
 
 Course 2.3. Published online on December 9, 2026.
 
-- [Book PDF · 128 pages](../Data-Center-Grid-Integration.pdf)
+- [Book PDF · 134 pages](../Data-Center-Grid-Integration.pdf)
 - [Cite this edition](assets/citations/course-2-3.json)
 - [Shared Zenodo archive for book 2.0 and course 2.3](https://doi.org/10.5281/zenodo.25026207)
 - [Structured index](agent-index.json)
@@ -47,3 +47,16 @@ Course 2.3. Published online on December 9, 2026.
 - [Investment deferral value](investment-deferral.html#experiment)
 - [How much delivery risk can a deferral tolerate?](../labs/bench.html?lab=risk-deferral)
 - [Advanced capstone reference solution](capstone-data/solution.html)
+
+## Applied engineering cases · December 12 online update
+
+- [Lesson 1 · Same campus, different power profiles](workload-and-demand.html#workload-traces)
+- [Lesson 2 · Trace power, data and heat](campus-power-paths.html#campus-circuits)
+- [Lesson 3 · Two batteries, opposite power flows](ride-through-and-return.html#import-recovery)
+- [Lesson 4 · From a repeated MW swing to a voltage record](oscillations-and-shafts.html#voltage-fluctuation)
+- [Lesson 5 · Choose studies from the observed risk](connection-assessment.html#assessment-route)
+- [Lesson 6 · When two controls amplify the swing](select-mitigation.html#storage-coordination)
+- [Lesson 8 · Validate the controller at a second frequency](models-and-validation.html#held-out-response)
+- [Lesson 10 · Compare the same service before comparing cost](capacity-and-investment.html#alternative-investments)
+- [Lesson 11 · Separate the project cost from the bill](rates-and-recovery.html#payer-ledger)
+- [Lesson 12 · How much is a four-year delay worth?](investment-deferral.html#deferral-check)

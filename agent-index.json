@@ -77,6 +77,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-01.html#study"
+        },
+        {
+          "heading": "Same campus, different power profiles",
+          "url": "chapter-01.html#workload-traces"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-1.json",
@@ -94,6 +98,10 @@
         {
           "id": "figure-1.3",
           "description": "Daily demand profiles. The steady trace is 75 MW throughout. The second trace rises from 70 to 100 MW between hours 16 and 20 and then returns to 70 MW."
+        },
+        {
+          "id": "workload-traces",
+          "description": "Normalized sketches. Mixed jobs give a steadier aggregate, aligned jobs create repeated steps and requests can produce irregular bursts."
         }
       ],
       "source_anchors": [
@@ -169,6 +177,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-02.html#study"
+        },
+        {
+          "heading": "Trace power, data and heat",
+          "url": "chapter-02.html#campus-circuits"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-2.json",
@@ -190,6 +202,10 @@
         {
           "id": "figure-2.4",
           "description": "Open PSU chassis showing the AC input, rectifier, capacitor bank and DC/DC converter feeding the external server load. Two operating states explain current limiting and capacitor discharge."
+        },
+        {
+          "id": "campus-circuits",
+          "description": "Meter feeds the UPS and a separate cooling branch. A network carries data. A heat exchanger links distinct rack and facility coolant circuits to outdoor heat rejection."
         }
       ],
       "source_anchors": [
@@ -299,6 +315,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-03.html#study"
+        },
+        {
+          "heading": "Two batteries, opposite power flows",
+          "url": "chapter-03.html#import-recovery"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-3.json",
@@ -340,6 +360,10 @@
         {
           "id": "figure-3.3",
           "description": "Following voltage restoration, campus import ramps from 60 to 100 MW in four seconds while battery output falls from 40 MW to zero. The area represents 22.2 kWh."
+        },
+        {
+          "id": "import-recovery",
+          "description": "Both cases drop to 60 MW. After clearance, charging restores meter demand to 100 MW until the UPS finishes its linear return."
         }
       ],
       "source_anchors": [
@@ -422,6 +446,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-04.html#study"
+        },
+        {
+          "heading": "From a repeated MW swing to a voltage record",
+          "url": "chapter-04.html#voltage-fluctuation"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-4.json",
@@ -461,6 +489,10 @@
         {
           "id": "figure-4.3",
           "description": "Simplified turbine and generator rotors joined by one elastic shaft. The twist is the difference between their angular displacements from a common rotating reference."
+        },
+        {
+          "id": "voltage-fluctuation",
+          "description": "The same voltage amplitude produces four cycles at 2 Hz or sixteen cycles at 8 Hz in two seconds. A separate flickermeter assessment is needed."
         }
       ],
       "source_anchors": [
@@ -535,6 +567,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-05.html#study"
+        },
+        {
+          "heading": "Choose studies from the observed risk",
+          "url": "chapter-05.html#assessment-route"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-5.json",
@@ -547,6 +583,10 @@
         {
           "id": "figure-5.1",
           "description": "Three signed bars show eight MW of relief from site A, minus six from site B, and two MW combined."
+        },
+        {
+          "id": "assessment-route",
+          "description": "From network screening to targeted dynamic studies, acceptance testing and field verification."
         }
       ],
       "source_anchors": [
@@ -631,6 +671,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-06.html#study"
+        },
+        {
+          "heading": "When two controls amplify the swing",
+          "url": "chapter-06.html#storage-coordination"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-6.json",
@@ -650,6 +694,14 @@
         {
           "id": "figure-6.1",
           "description": "A quarter-circle current envelope of radius one per unit. The point at active current 0.8 and reactive current 0.6 lies on the boundary."
+        },
+        {
+          "id": "storage-coordination",
+          "description": "At 2 Hz with sufficient amplitude capability, the residual grows from 2.51 MW at 20 ms delay to 20 MW at half a cycle of delay."
+        },
+        {
+          "id": "command-split",
+          "description": "Illustrative commands before limits. At the 0.5 Hz crossover each device receives a 7.07 MW peak command, 90 degrees apart."
         }
       ],
       "source_anchors": [
@@ -840,6 +892,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-08.html#study"
+        },
+        {
+          "heading": "Validate the controller at a second frequency",
+          "url": "chapter-08.html#held-out-response"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-8.json",
@@ -1025,6 +1081,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-10.html#study"
+        },
+        {
+          "heading": "Compare the same service before comparing cost",
+          "url": "chapter-10.html#alternative-investments"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-10.json",
@@ -1121,6 +1181,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-11.html#study"
+        },
+        {
+          "heading": "Separate the project cost from the bill",
+          "url": "chapter-11.html#payer-ledger"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-11.json",
@@ -1234,6 +1298,10 @@
         {
           "heading": "Study this chapter",
           "url": "chapter-12.html#study"
+        },
+        {
+          "heading": "How much is a four-year delay worth?",
+          "url": "chapter-12.html#deferral-check"
         }
       ],
       "csl": "assets/citations/book-2-0-chapter-12.json",
@@ -1751,19 +1819,37 @@
       "url": "labs/bench.html?lab=risk-deferral",
       "python": "labs/python/risk-deferral.py",
       "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Can two storage devices amplify a swing?",
+      "url": "labs/bench.html?lab=storage-coordination",
+      "python": "labs/python/storage-coordination.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Why charge a battery after a voltage dip?",
+      "url": "labs/bench.html?lab=import-recovery",
+      "python": "labs/python/import-recovery.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Does a voltage swing predict flicker?",
+      "url": "labs/bench.html?lab=voltage-fluctuation",
+      "python": "labs/python/voltage-fluctuation.py",
+      "evidence": "Illustrative engineering calculation"
     }
   ],
   "field_studies": "studies.html",
   "public_url": "https://mshams8.github.io/data-center-grid-integration/",
   "lastReviewed": "2026-12-09",
-  "pdf_pages": 128,
+  "pdf_pages": 134,
   "public_archive": {
     "edition": "1.13",
     "doi": "10.5281/zenodo.24990934"
   },
   "chapters": 13,
   "lessons": 13,
-  "experiment_count": 20,
+  "experiment_count": 23,
   "additional_resources": [
     {
       "title": "Laboratory catalogue",

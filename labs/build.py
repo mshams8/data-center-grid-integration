@@ -1,4 +1,4 @@
-"""Build the lab hub and five standalone Python benches. Run from any directory."""
+"""Build the lab hub and eight standalone Python benches. Run from any directory."""
 import json
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 from html import escape
@@ -50,8 +50,113 @@ READINGS={
     "risk-deferral":("NIST Handbook 135, discount formulas","https://nvlpubs.nist.gov/nistpubs/hb/2022/NIST.HB.135e2022-upd1.pdf#page=55")
 }
 
+LABS.update({'storage-coordination': {'title': 'Can two storage devices amplify a swing?',
+                          'lesson': 'select-mitigation',
+                          'chapter': 6,
+                          'unit': ('Time (s)', 'Grid swing (MW)'),
+                          'fields': [('swing_MW', 'Load swing, peak (MW)', 1, 30, 1, 10),
+                                     ('frequency_Hz', 'Workload frequency (Hz)', 0.1, 10, 0.1, 2),
+                                     ('split_Hz', 'Crossover frequency (Hz)', 0.1, 5, 0.1, 0.5),
+                                     ('battery_MW', 'Battery limit (MW)', 0, 30, 1, 5),
+                                     ('buffer_MW', 'Fast buffer limit (MW)', 0, 30, 1, 12),
+                                     ('delay_ms', 'Common delay (ms)', 0, 250, 5, 20)],
+                          'aim': 'Predict whether adding a fast buffer will reduce the grid swing. '
+                                 'Compare each result with the original peak MW.',
+                          'eq': 'For a sine wave, split the command using H = 1/(1 + j f/fc) and 1 − '
+                                'H. Limit each command amplitude, then delay both by 2πfτ radians. '
+                                'Subtract their vector sum from the load. Energy swing = peak MW ÷ '
+                                '(πf) in MJ.',
+                          'compare': ('Battery alone',
+                                      {'buffer_MW': 0},
+                                      'Half-cycle delay',
+                                      {'delay_ms': 250}),
+                          'read': 'The solid curve is the remaining MW at the grid. A negative '
+                                  'reduction means amplification. At 2 Hz, a 250 ms delay reverses the '
+                                  'intended cancellation. Check each energy swing against usable '
+                                  'capacity.',
+                          'limit': 'Illustrative steady sinusoid. Each device tracks its allocated '
+                                   'command up to a peak limit. No clipping harmonics, losses, energy '
+                                   'exhaustion or closed-loop plant dynamics. Smoothing alone cannot '
+                                   'establish modal damping.',
+                          'source': 'chapter-06.html#storage-coordination',
+                          'source_title': 'Can two storage devices amplify a swing?',
+                          'null': 'Unavailable'},
+ 'import-recovery': {'title': 'Why charge a battery after a voltage dip?',
+                     'lesson': 'ride-through-and-return',
+                     'chapter': 3,
+                     'unit': ('Time (s)', 'Campus import (MW)'),
+                     'fields': [('retained_MW', 'UPS input during transfer (MW)', 0, 80, 5, 40),
+                                ('hold_s', 'Wait after clearance (s)', 0, 30, 1, 4),
+                                ('return_s', 'UPS return ramp (s)', 1, 30, 1, 8),
+                                ('charge_MW', 'Separate BESS charging limit (MW)', 0, 80, 5, 40),
+                                ('room_kWh', 'Available charging room (kWh)', 0, 600, 5, 120)],
+                     'aim': 'Start at 100 MW. Hold cooling at 20 MW while part of the 80 MW UPS input '
+                            'transfers to stored energy. Predict the grid reading when voltage '
+                            'recovers at 0.2 s.',
+                     'eq': 'Grid import = 20 MW + UPS input + separate battery charging. After '
+                           'clearance the battery absorbs the smaller of the missing MW and its '
+                           'charging limit, until its available energy room is full. Integrate MW × '
+                           'seconds ÷ 3.6 for kWh.',
+                     'compare': ('No separate battery',
+                                 {'charge_MW': 0},
+                                 'Little charging room',
+                                 {'room_kWh': 20}),
+                     'read': 'Compare minimum import after clearance and the energy absorbed. A second '
+                             'drop occurs if charging room runs out before the UPS returns. A flat '
+                             'meter can mask a UPS that is still on battery.',
+                     'limit': 'Illustrative control objective only. The BESS is idle during the dip. '
+                              'The calculation uses ideal conversion and instantaneous commands. Check '
+                              'permitted import, actual ramp rates, current limits, protection, UPS '
+                              'reserve and later energy recovery separately.',
+                     'source': 'chapter-03.html#import-recovery',
+                     'source_title': 'Why charge a battery after a voltage dip?',
+                     'null': 'Unavailable'},
+ 'voltage-fluctuation': {'title': 'Does a voltage swing predict flicker?',
+                         'lesson': 'oscillations-and-shafts',
+                         'chapter': 4,
+                         'unit': ('Time (s)', 'Voltage change (%)'),
+                         'fields': [('fault_MVA',
+                                     'Short-circuit strength (MVA)',
+                                     1000,
+                                     10000,
+                                     100,
+                                     2000),
+                                    ('xr', 'Network X/R ratio', 1, 20, 1, 5),
+                                    ('swing_MW', 'Real power peak (MW)', 0, 30, 1, 10),
+                                    ('swing_Mvar', 'Reactive power peak, signed (MVAr)', -15, 15, 1, 0),
+                                    ('frequency_Hz', 'Repetition frequency (Hz)', 0.5, 15, 0.5, 2)],
+                         'aim': 'Change the repetition frequency without changing the peak MW. Does '
+                                'equal voltage amplitude imply equal flicker severity?',
+                         'eq': 'Near 1 pu, peak signed ΔV (%) ≈ −100 × [ΔP + (X/R) ΔQ] ÷ '
+                               '[short-circuit MVA × √(1 + (X/R)²)]. Demand is positive. Both power '
+                               'components follow the same sine, with signed amplitudes.',
+                         'compare': ('Faster repetition',
+                                     {'frequency_Hz': 8},
+                                     'Offset at source',
+                                     {'swing_Mvar': -2}),
+                         'read': 'The two-second window shows more cycles as frequency increases. With '
+                                 'the default network, a 2 MVAr opposing swing cancels the first-order '
+                                 'term. The real system can still fluctuate. Use a suitable voltage '
+                                 'record and a compliant flickermeter for severity.',
+                         'limit': 'Small balanced changes around nominal voltage, fixed source and '
+                                  'constant impedance. This screen omits controls, frequency weighting '
+                                  'and background fluctuations. It calculates neither short-term Pst '
+                                  'nor long-term Plt and gives no compliance verdict.',
+                         'source': 'chapter-04.html#voltage-fluctuation',
+                         'source_title': 'Does a voltage swing predict flicker?',
+                         'null': 'Unavailable'}})
+GROUPS.update({'storage-coordination': 'Mitigation', 'import-recovery': 'Facility', 'voltage-fluctuation': 'Oscillations'})
+READINGS.update({'import-recovery': ['NERC · Risk Mitigation for Emerging Large Loads',
+                     'https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf'],
+ 'storage-coordination': ['ESIG · Large Loads, Behaviors, Capabilities, and '
+                          'Limitations',
+                          'https://www.esig.energy/reports-briefs/large-loads-behaviors-capabilities/'],
+ 'voltage-fluctuation': ['IEC 61000-4-15 · Flickermeter',
+                         'https://webstore.iec.ch/en/publication/4173']})
+
 def page(title, body, asset="", script=""):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Data Center Grid Integration</title><meta name="description" content="{escape(title)}. Open engineering exercises with explicit assumptions, reproducible calculations and links to the book."><link rel="stylesheet" href="{asset}lab.css"></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a href="../index.html">Data Center Grid Integration</a><a href="../course/index.html">Course</a><a href="index.html">Engineering labs</a><a href="../course/capstone-300.html">Advanced capstone</a></nav></header><main id="main">{body}</main>{script}</body></html>'''
+    canonical="https://mshams8.github.io/data-center-grid-integration/labs/"+("bench.html" if script else "")
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Data Center Grid Integration</title><meta name="description" content="{escape(title)}. Open engineering exercises with explicit assumptions, reproducible calculations and links to the book."><link rel="stylesheet" href="{asset}lab.css"><link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}"><script defer src="../assets/readership-live.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a href="../index.html">Data Center Grid Integration</a><a href="../course/index.html">Course</a><a href="index.html">Engineering labs</a><a href="../course/capstone-300.html">Advanced capstone</a></nav></header><main id="main">{body}</main>{script}</body></html>'''
 
 def main():
     # Match the per-lab download byte-for-byte and keep builds reproducible.
@@ -59,6 +164,7 @@ def main():
         for p in sorted((HERE/"python").glob("*.py")):
             member=ZipInfo(p.name,(2026,12, 9,0,0,0)); member.compress_type=ZIP_DEFLATED
             out.writestr(member,p.read_bytes())
+    (ROOT/"assets/Python-experiments.zip").write_bytes((ROOT/"course/assets/Python-experiments.zip").read_bytes())
     classic_ids={"campus-power-paths":"campus","ride-through-and-return":"dip","oscillations-and-shafts":"spectrum",
                  "select-mitigation":"converter","dispatch-and-recovery":"dispatch","models-and-validation":"perc1",
                  "capacity-and-investment":"headroom","rates-and-recovery":"billing","investment-deferral":"deferral"}
@@ -73,7 +179,7 @@ def main():
     for group in ("Facility","Oscillations","Assessment","Mitigation","Validation","Operations","Affordability"):
         links="".join(f'<li><a href="{url}">{escape(title)}</a><small><a href="{method}">Model and ranges</a> · <a href="{script}" download>Python</a></small></li>' for g,title,url,method,script in records if group==g)
         tiles+=f'<section><h2>{group}</h2><ul>{links}</ul></section>'
-    body=f'''<p class="kicker">Engineering labs</p><h1>What changes at the grid connection?</h1><p class="lead">Choose a question, predict an outcome and test it. The 20 labs cover the power path, dynamic response, model evidence and investment decisions.</p><p><a href="../course/assets/Python-experiments.zip" download>Download all 20 Python experiments (ZIP)</a> · <a href="../course/index.html#competency-levels">Choose a learning level</a></p><div class="catalog">{tiles}</div>'''
+    body=f'''<p class="kicker">Engineering labs</p><h1>What changes at the grid connection?</h1><p class="lead">Choose a question, predict an outcome and test it. The {len(records)} labs cover the power path, dynamic response, model evidence and investment decisions.</p><p><a href="../course/assets/Python-experiments.zip" download>Download all {len(records)} Python experiments (ZIP)</a> · <a href="../course/index.html#paths">Choose a learning path</a></p><div class="catalog">{tiles}</div>'''
     (HERE/"index.html").write_text(page("Engineering labs",body),encoding="utf-8")
     data={k:dict(v,reading=READINGS[k],source_code=(HERE/"python"/(k+".py")).read_text(encoding="utf-8").split('if __name__')[0].rstrip()) for k,v in LABS.items()}
     payload=json.dumps(data,ensure_ascii=False).replace("</","<\\/")

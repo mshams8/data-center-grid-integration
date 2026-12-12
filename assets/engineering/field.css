@@ -1,0 +1,16 @@
+.grid-decision{box-sizing:border-box;border-block:1px solid #87aba5;padding:1.55rem 0;margin:2.5rem 0;clear:both;min-width:0}
+.grid-decision .case-label{font:700 .8rem/1.5 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#00635e}
+.grid-decision h2{margin:.5em 0;line-height:1.18}
+.grid-decision img{display:block;width:100%;height:auto;max-width:760px;margin:1rem auto .3rem}
+.grid-decision .enlarge,.grid-decision .public-reading{font:normal .94rem/1.55 Arial,sans-serif;overflow-wrap:anywhere}
+.grid-decision .tool{display:inline-block;background:#005953;color:#fff!important;padding:.7em 1em;text-decoration:none;border-radius:4px;margin:.6rem 0;font:700 1rem/1.4 Arial,sans-serif}
+.grid-decision details{background:#edf5f4;color:#123849;padding:1em;margin-block:1em}
+.grid-decision summary{cursor:pointer;font-weight:bold;line-height:1.4}
+.grid-decision .choice{display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:12px;padding:13px 6px;border-bottom:1px solid #cadeda;font:1rem/1.5 Arial,sans-serif}
+.grid-decision .choice span:last-child{color:#87411c}.grid-decision .choice b{color:#005953}
+.grid-decision .motion button{margin:4px 8px 4px 0;padding:10px 14px;cursor:pointer;background:white;color:#005953;border:1px solid;border-radius:4px}
+.grid-decision .motion button[aria-pressed=true]{color:#fff;background:#005953}
+.grid-decision .motion output{display:block;font:1rem/1.5 Arial,sans-serif;margin:8px 0}
+.grid-decision svg{width:100%;height:auto;display:block}
+@media(max-width:680px){.grid-decision .choice{grid-template-columns:1fr;gap:4px}}
+@media(prefers-color-scheme:dark){.grid-decision .choice span:last-child,.grid-decision .choice b,.grid-decision .case-label{color:inherit}}

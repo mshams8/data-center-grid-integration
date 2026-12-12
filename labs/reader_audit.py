@@ -131,7 +131,7 @@ class Quiet(SimpleHTTPRequestHandler):
 def run(site):
     capstone(site)
     hub=BeautifulSoup((site/"labs/index.html").read_text(encoding="utf8"),"html.parser")
-    cards=hub.select(".catalog li"); assert len(cards)==20
+    cards=hub.select(".catalog li"); assert len(cards)==23
     with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=site)) as srv:
         th=threading.Thread(target=srv.serve_forever,daemon=True);th.start()
         try:

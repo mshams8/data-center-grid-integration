@@ -14,6 +14,17 @@
   el("bench").innerHTML = '<p id="equation"></p><div class="columns"><section class="panel"><h2>Set the study case</h2><form id="fields"></form><div id="presets"></div></section><section class="panel"><h2>Response</h2><div id="metrics" class="metrics"></div><div id="plot"></div><p id="status" class="status" role="status"></p><button id="export" type="button" disabled>Download results (CSV)</button></section></div><h2>Interpret the result</h2><p id="read"></p><h2>Model limits</h2><p id="limit"></p><p id="back"></p><details><summary>Read or edit the Python calculation</summary><p>The graph runs the Python below in a local browser worker. Edit it to test a different assumption, then run it again.</p><textarea id="code" aria-label="Python model source" spellcheck="false"></textarea><button id="run" type="button">Run edited Python</button> <a id="download" download>Download original Python</a></details>';
   for (const [key,value] of Object.entries({equation:cfg.eq,read:cfg.read,limit:cfg.limit})) el(key).textContent=value;
   el("back").innerHTML = '<a href="../course/'+cfg.lesson+'.html">Open the related lesson</a> · <a href="../'+cfg.source+'">Book and sources: '+cfg.source_title+'</a>';
+  if(['storage-coordination','import-recovery'].includes(id)){
+    const key=document.createElement('p');
+    key.textContent='Solid teal shows grid demand with compensation. Dashed brown shows the same load without it. The CSV contains the compensated trace.';
+    key.style.fontSize='0.94rem';
+    el('plot').after(key);
+  }
+  if (cfg.chapter && ['storage-coordination','import-recovery','voltage-fluctuation'].includes(id)) {
+    const back=el("back").querySelector("a");
+    back.href+="#"+id;
+    back.textContent="Return to Lesson "+cfg.chapter;
+  }
   const reference=document.createElement("a");reference.href=cfg.reading[1];reference.textContent=cfg.reading[0];
   el("back").append(" · ",reference);
   el("download").href="python/"+id+".py"; el("code").value=cfg.source_code;
@@ -45,10 +56,14 @@
   const fmt=n=>n===null?cfg.null:Number(n.toPrecision(6)).toLocaleString("en-US",{maximumSignificantDigits:6});
   function svgTrace(series, params, metrics){
     const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
-    const w=Math.max(275,Math.min(540,el("plot").clientWidth)),h=300,l=59,r=16,t=18,b=60;
+    const w=Math.max(275,Math.min(540,el("plot").clientWidth)),h=300,l=79,r=24,t=18,b=60;
     function add(tag,attrs,value){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(value!==undefined)e.textContent=value;svg.append(e);return e}
     svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.setAttribute("role","img");svg.setAttribute("aria-label",cfg.unit[1]+" versus "+cfg.unit[0]+". Numerical data are available in the CSV.");
     const xs=series.map(p=>p[0]),ys=series.filter(p=>p[1]!==null).map(p=>p[1]);
+    let baseline;
+    if(id==='storage-coordination')baseline=x=>params.swing_MW*Math.sin(2*Math.PI*params.frequency_Hz*x);
+    if(id==='import-recovery')baseline=x=>x<0 ? 100 : 100-(80-params.retained_MW)*Math.max(0,1-Math.max(0,x-.2-params.hold_s)/params.return_s);
+    if(baseline)ys.push(...xs.map(baseline));
     if(!ys.length){add("text",{x:18,y:50},"No feasible points in the displayed range.");return svg}
     const minX=Math.min(...xs),maxX=Math.max(...xs), low=Math.min(...ys),high=Math.max(...ys);
     const pad=high===low?Math.max(.01,Math.abs(high)*.02):.06*(high-low);
@@ -56,11 +71,16 @@
     for(let i=0;i<5;i++){
       const xv=minX+(maxX-minX)*i/4,yv=minY+(maxY-minY)*i/4;
       add("line",{x1:l,x2:w-r,y1:Y(yv),y2:Y(yv),stroke:"#d6e2e1"});
-      add("text",{x:l-6,y:Y(yv)+4,"text-anchor":"end","font-size":12},Number(yv.toPrecision(4)));
+      add("text",{x:l-6,y:Y(yv)+4,"text-anchor":"end","font-size":12},Number(yv.toPrecision(3)));
       add("text",{x:X(xv),y:h-b+19,"text-anchor":"middle","font-size":12},Number(xv.toPrecision(3)));
     }
     add("text",{x:(l+w-r)/2,y:h-18,"text-anchor":"middle","font-size":14},cfg.unit[0]);
     add("text",{transform:"translate(14 "+(h-b+t)/2+") rotate(-90)","text-anchor":"middle","font-size":13},cfg.unit[1]);
+    if(baseline){
+      const xy=xs.map((x,i)=>[x, id==='import-recovery'&&i===1?100:baseline(x)]);
+      const points=xy.map(([x,y])=>X(x)+','+Y(y)).join(' ');
+      add('polyline',{points,fill:'none',stroke:'#9a441e','stroke-width':2.8,'stroke-dasharray':'7 5'});
+    }
     let path="",gap=true;for(const [x,y] of series){if(y===null){gap=true;continue}path+=(gap?" M":" L")+X(x)+" "+Y(y);gap=false}
     add("path",{d:path,fill:"none",stroke:"#007577","stroke-width":3});
     let mark;
