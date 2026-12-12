@@ -8,10 +8,7 @@ Book 2.0. Published online on December 9, 2026.
 - [Structured index](agent-index.json)
 - [Published book 1.13 archive](https://doi.org/10.5281/zenodo.24990934)
 
-- [Appendix A · Worked quantities and assumptions](appendix-a.html)
-- [Appendix B · Commissioning and change record](appendix-b.html)
-- [Appendix C · Terms and units](appendix-c.html)
-- [Appendix D · Connection rules and cost recovery by jurisdiction](appendix-d.html)
+- [Preface · Reading a connection request](preface.html)
 - [Chapter 1 · Data centers, workloads and demand growth](chapter-01.html)
 - [Chapter 2 · Inside the campus](chapter-02.html)
 - [Chapter 3 · When the servers stay online but grid demand falls](chapter-03.html)
@@ -25,7 +22,10 @@ Book 2.0. Published online on December 9, 2026.
 - [Chapter 11 · Who pays when demand grows or fails to arrive](chapter-11.html)
 - [Chapter 12 · Cost recovery and investment deferral](chapter-12.html)
 - [Chapter 13 · Connection decisions and open research questions](chapter-13.html)
-- [Preface · Reading a connection request](preface.html)
+- [Appendix A · Worked quantities and assumptions](appendix-a.html)
+- [Appendix B · Commissioning and change record](appendix-b.html)
+- [Appendix C · Terms and units](appendix-c.html)
+- [Appendix D · Connection rules and cost recovery by jurisdiction](appendix-d.html)
 - [References · References and topic finder](references.html)
 
 - [Laboratory catalogue](labs/index.html)

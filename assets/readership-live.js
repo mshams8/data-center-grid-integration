@@ -1,4 +1,4 @@
-// Count one online page view. Use the published canonical URL, never a reader's input.
+// Count page views and three fixed learning actions. Exclude reader input and query text.
 (() => {
   'use strict';
   const host = 'mshams8.github.io';
@@ -20,7 +20,9 @@
     if (ref.protocol === 'https:' && ref.hostname !== host) source = ref.origin + '/';
   } catch {}
   const title = document.title;
-  window.bookViewOnly = (type, p) => type === 'event' && !p.name ? {
+  const allowed = new Set(['course-start','experiment-start','lesson-complete']);
+  window.bookViewOnly = (type, p) => type === 'event' && (!p.name || allowed.has(p.name)) ? {
+    ...(p.name ? {name:p.name} : {}),
     website: p.website, hostname: host, url: page.href, title, referrer: source,
     screen: p.screen, language: p.language
   } : null;
@@ -33,6 +35,35 @@
     autoTrack: 'false', beforeSend: 'bookViewOnly', doNotTrack: 'true',
     excludeHash: 'true', excludeSearch: 'true', errors: 'false', performance: 'false'
   });
-  tag.onload = () => window.umami?.track();
+  // Count actions once per page. Never send input values, user IDs or form text.
+  const counted = new Set();
+  let ready = false;
+  function count(name) {
+    if (counted.has(name)) return;
+    counted.add(name);
+    if (ready) window.umami?.track(name);
+  }
+  document.addEventListener('input', e => {
+    if (e.isTrusted && e.target.matches('input[type=range], input[type=number], select, input[type=checkbox], input[type=radio]') &&
+        e.target.closest('.lab, .sys-lab, .grid-lab, .grid-study, #experiment, #connection-lab, [data-lab], .field-unit, #bench'))
+      count('experiment-start');
+  }, true);
+  document.addEventListener('click', e => {
+    if (!e.isTrusted) return;
+    if (e.target.closest('.forecast .pick button, #bench button[type="submit"], .sys-lab [data-preset]')) count('experiment-start');
+    if (!page.pathname.startsWith(root+'course/')) return;
+    const mark = e.target.closest('.toggle-read');
+    if (mark?.getAttribute('aria-pressed') === 'true') count('lesson-complete');
+  });
+  const path = new URLSearchParams(location.search).get('path');
+  const route = window.DCGI?.paths?.find(p=>p[0]===path);
+  const unit = window.DCGI?.entries?.find(e=>e.file===page.pathname.split('/').pop());
+  if (window.DCGI?.course && !location.hash && route && unit && route[3][0]===unit.number)
+    count('course-start');
+  tag.onload = () => {
+    ready = true;
+    window.umami?.track();
+    for (const name of counted) window.umami?.track(name);
+  };
   document.head.appendChild(tag);
 })();

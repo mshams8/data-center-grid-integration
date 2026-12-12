@@ -18,167 +18,16 @@
   "citation_record": "CITATION.cff",
   "entries": [
     {
-      "label": "Appendix A",
-      "title": "Worked quantities and assumptions",
-      "url": "appendix-a.html",
-      "sections": [
-        {
-          "heading": "Reproducing the decision",
-          "url": "appendix-a.html#reproducing-the-decision"
-        },
-        {
-          "heading": "Less usable energy and a shorter deferral",
-          "url": "appendix-a.html#less-usable-energy-and-a-shorter-deferral"
-        },
-        {
-          "heading": "Checking the 5 MW standby example",
-          "url": "appendix-a.html#checking-the-5-mw-standby-example"
-        },
-        {
-          "heading": "Reproduce the engineering examples",
-          "url": "appendix-a.html#engineering-resources"
-        }
-      ],
-      "csl": "assets/citations/book-2-0-appendix-a.json",
-      "sources": [],
-      "event_decisions": [],
-      "figures": [],
-      "source_anchors": []
-    },
-    {
-      "label": "Appendix B",
-      "title": "Commissioning and change record",
-      "url": "appendix-b.html",
-      "sections": [
-        {
-          "heading": "A handover question for each owner",
-          "url": "appendix-b.html#a-handover-question-for-each-owner"
-        },
-        {
-          "heading": "Example entry P1-R  |  Phase-one recharge",
-          "url": "appendix-b.html#example-entry-p1-r-phase-one-recharge"
-        },
-        {
-          "heading": "Example entry O1  |  Unexpected loss of battery capability",
-          "url": "appendix-b.html#example-entry-o1-unexpected-loss-of-battery-capability"
-        },
-        {
-          "heading": "Working test records",
-          "url": "appendix-b.html#commissioning-downloads"
-        }
-      ],
-      "csl": "assets/citations/book-2-0-appendix-b.json",
-      "sources": [],
-      "event_decisions": [],
-      "figures": [],
-      "source_anchors": [
-        "references.html#Source_19",
-        "references.html#Source_9"
-      ]
-    },
-    {
-      "label": "Appendix C",
-      "title": "Terms and units",
-      "url": "appendix-c.html",
+      "label": "Preface",
+      "title": "Reading a connection request",
+      "url": "preface.html",
       "sections": [],
-      "csl": "assets/citations/book-2-0-appendix-c.json",
+      "csl": "assets/citations/book-2-0-preface.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
-      "source_anchors": []
-    },
-    {
-      "label": "Appendix D",
-      "title": "Connection rules and cost recovery by jurisdiction",
-      "url": "appendix-d.html",
-      "sections": [
-        {
-          "heading": "NERC  |  Bulk power system reliability",
-          "url": "appendix-d.html#nerc-bulk-power-system-reliability"
-        },
-        {
-          "heading": "ERCOT and the Public Utility Commission of Texas",
-          "url": "appendix-d.html#ercot-and-the-public-utility-commission-of-texas"
-        },
-        {
-          "heading": "Ontario  |  IESO, the transmitter and the regulator",
-          "url": "appendix-d.html#ontario-ieso-the-transmitter-and-the-regulator"
-        },
-        {
-          "heading": "PJM and its serving utilities  |  Regional planning and retail service",
-          "url": "appendix-d.html#pjm-and-its-serving-utilities-regional-planning-and-retail-service"
-        },
-        {
-          "heading": "European Union  |  The network code and national charging rules",
-          "url": "appendix-d.html#european-union-the-network-code-and-national-charging-rules"
-        },
-        {
-          "heading": "Ireland  |  A national decision for data centers",
-          "url": "appendix-d.html#ireland-a-national-decision-for-data-centers"
-        },
-        {
-          "heading": "Irish disturbance performance.",
-          "url": "appendix-d.html#irish-return"
-        },
-        {
-          "heading": "Singapore  |  Transmission Code and SP Group connection agreement",
-          "url": "appendix-d.html#singapore-transmission-code-and-sp-group-connection-agreement"
-        },
-        {
-          "heading": "Saudi Arabia  |  Transmission connection and service charges",
-          "url": "appendix-d.html#saudi-arabia-transmission-connection-and-service-charges"
-        },
-        {
-          "heading": "After the November 29 comparison",
-          "url": "appendix-d.html#policy-update"
-        },
-        {
-          "heading": "Checking a rule before use",
-          "url": "appendix-d.html#engineering-resources"
-        }
-      ],
-      "csl": "assets/citations/book-2-0-appendix-d.json",
-      "sources": [
-        "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
-        "https://prod.nerc.com/initiatives/large-loads-action-plan",
-        "https://www.cru.ie/en-ie/publications/29222/",
-        "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/grid-code-modifications",
-        "https://www.eirgrid.ie/sites/default/files/publications/FRT-APR-Study-Assessment-Guide-for-Demand-Facilities.pdf#page=10",
-        "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
-        "https://www.ieso.ca/Sector-Participants/Engagement-Initiatives/Engagements/Technical-Requirements-for-Large-Computational-Loads-Connecting-to-the-Ontario-Power-System",
-        "https://www.ola.org/en/legislative-business/bills/parliament-44/session-1/bill-158",
-        "https://www.ontario.ca/files/2026-11/medjct-data-centre-playbook-en-2026-11-30.pdf#page=10"
-      ],
-      "event_decisions": [],
-      "figures": [],
-      "source_anchors": [
-        "references.html#Source_27",
-        "references.html#Source_28",
-        "references.html#Source_35",
-        "references.html#Source_36",
-        "references.html#Source_37",
-        "references.html#Source_38",
-        "references.html#Source_49",
-        "references.html#Source_50",
-        "references.html#Source_51",
-        "references.html#Source_52",
-        "references.html#Source_53",
-        "references.html#Source_54",
-        "references.html#Source_55",
-        "references.html#Source_56",
-        "references.html#Source_57",
-        "references.html#Source_58",
-        "references.html#Source_59",
-        "references.html#Source_60",
-        "references.html#Source_61",
-        "references.html#Source_62",
-        "references.html#Source_63",
-        "references.html#Source_64",
-        "references.html#Source_65",
-        "references.html#Source_66",
-        "references.html#Source_67",
-        "references.html#Source_74"
-      ]
+      "source_anchors": [],
+      "position": 1
     },
     {
       "label": "Chapter 1",
@@ -257,7 +106,8 @@
         "references.html#Source_31",
         "references.html#Source_39",
         "references.html#Source_8"
-      ]
+      ],
+      "position": 2
     },
     {
       "label": "Chapter 2",
@@ -354,7 +204,8 @@
         "references.html#Source_8",
         "references.html#Source_9"
       ],
-      "reproduction_inputs": "assets/research/baseline-2.json"
+      "reproduction_inputs": "assets/research/baseline-2.json",
+      "position": 3
     },
     {
       "label": "Chapter 3",
@@ -500,7 +351,8 @@
         "references.html#Source_5",
         "references.html#Source_9"
       ],
-      "reproduction_inputs": "assets/research/baseline-3.json"
+      "reproduction_inputs": "assets/research/baseline-3.json",
+      "position": 4
     },
     {
       "label": "Chapter 4",
@@ -620,7 +472,8 @@
         "references.html#Source_71",
         "references.html#Source_72"
       ],
-      "reproduction_inputs": "assets/research/baseline-4.json"
+      "reproduction_inputs": "assets/research/baseline-4.json",
+      "position": 5
     },
     {
       "label": "Chapter 5",
@@ -711,7 +564,8 @@
         "references.html#Source_55",
         "references.html#Source_58",
         "references.html#Source_59"
-      ]
+      ],
+      "position": 6
     },
     {
       "label": "Chapter 6",
@@ -808,7 +662,8 @@
         "references.html#Source_73",
         "references.html#Source_9"
       ],
-      "reproduction_inputs": "assets/research/baseline-6.json"
+      "reproduction_inputs": "assets/research/baseline-6.json",
+      "position": 7
     },
     {
       "label": "Chapter 7",
@@ -910,7 +765,8 @@
         "references.html#Source_34",
         "references.html#Source_46"
       ],
-      "reproduction_inputs": "assets/research/baseline-7.json"
+      "reproduction_inputs": "assets/research/baseline-7.json",
+      "position": 8
     },
     {
       "label": "Chapter 8",
@@ -1015,7 +871,8 @@
         "references.html#Source_48",
         "references.html#Source_5"
       ],
-      "reproduction_inputs": "assets/research/baseline-8.json"
+      "reproduction_inputs": "assets/research/baseline-8.json",
+      "position": 9
     },
     {
       "label": "Chapter 9",
@@ -1097,7 +954,8 @@
         "references.html#Source_12",
         "references.html#Source_23",
         "references.html#Source_9"
-      ]
+      ],
+      "position": 10
     },
     {
       "label": "Chapter 10",
@@ -1192,7 +1050,8 @@
         "references.html#Source_69",
         "references.html#Source_74"
       ],
-      "reproduction_inputs": "assets/research/baseline-10.json"
+      "reproduction_inputs": "assets/research/baseline-10.json",
+      "position": 11
     },
     {
       "label": "Chapter 11",
@@ -1292,7 +1151,8 @@
         "references.html#Source_28",
         "references.html#Source_70"
       ],
-      "reproduction_inputs": "assets/research/baseline-11.json"
+      "reproduction_inputs": "assets/research/baseline-11.json",
+      "position": 12
     },
     {
       "label": "Chapter 12",
@@ -1409,7 +1269,8 @@
         "references.html#Source_45",
         "references.html#Source_75"
       ],
-      "reproduction_inputs": "assets/research/baseline-12.json"
+      "reproduction_inputs": "assets/research/baseline-12.json",
+      "position": 13
     },
     {
       "label": "Chapter 13",
@@ -1480,18 +1341,175 @@
         "references.html#Source_25",
         "references.html#Source_30",
         "references.html#Source_9"
-      ]
+      ],
+      "position": 14
     },
     {
-      "label": "Preface",
-      "title": "Reading a connection request",
-      "url": "preface.html",
-      "sections": [],
-      "csl": "assets/citations/book-2-0-preface.json",
+      "label": "Appendix A",
+      "title": "Worked quantities and assumptions",
+      "url": "appendix-a.html",
+      "sections": [
+        {
+          "heading": "Reproducing the decision",
+          "url": "appendix-a.html#reproducing-the-decision"
+        },
+        {
+          "heading": "Less usable energy and a shorter deferral",
+          "url": "appendix-a.html#less-usable-energy-and-a-shorter-deferral"
+        },
+        {
+          "heading": "Checking the 5 MW standby example",
+          "url": "appendix-a.html#checking-the-5-mw-standby-example"
+        },
+        {
+          "heading": "Reproduce the engineering examples",
+          "url": "appendix-a.html#engineering-resources"
+        }
+      ],
+      "csl": "assets/citations/book-2-0-appendix-a.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
-      "source_anchors": []
+      "source_anchors": [],
+      "position": 15
+    },
+    {
+      "label": "Appendix B",
+      "title": "Commissioning and change record",
+      "url": "appendix-b.html",
+      "sections": [
+        {
+          "heading": "A handover question for each owner",
+          "url": "appendix-b.html#a-handover-question-for-each-owner"
+        },
+        {
+          "heading": "Example entry P1-R  |  Phase-one recharge",
+          "url": "appendix-b.html#example-entry-p1-r-phase-one-recharge"
+        },
+        {
+          "heading": "Example entry O1  |  Unexpected loss of battery capability",
+          "url": "appendix-b.html#example-entry-o1-unexpected-loss-of-battery-capability"
+        },
+        {
+          "heading": "Working test records",
+          "url": "appendix-b.html#commissioning-downloads"
+        }
+      ],
+      "csl": "assets/citations/book-2-0-appendix-b.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": [
+        "references.html#Source_19",
+        "references.html#Source_9"
+      ],
+      "position": 16
+    },
+    {
+      "label": "Appendix C",
+      "title": "Terms and units",
+      "url": "appendix-c.html",
+      "sections": [],
+      "csl": "assets/citations/book-2-0-appendix-c.json",
+      "sources": [],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": [],
+      "position": 17
+    },
+    {
+      "label": "Appendix D",
+      "title": "Connection rules and cost recovery by jurisdiction",
+      "url": "appendix-d.html",
+      "sections": [
+        {
+          "heading": "NERC  |  Bulk power system reliability",
+          "url": "appendix-d.html#nerc-bulk-power-system-reliability"
+        },
+        {
+          "heading": "ERCOT and the Public Utility Commission of Texas",
+          "url": "appendix-d.html#ercot-and-the-public-utility-commission-of-texas"
+        },
+        {
+          "heading": "Ontario  |  IESO, the transmitter and the regulator",
+          "url": "appendix-d.html#ontario-ieso-the-transmitter-and-the-regulator"
+        },
+        {
+          "heading": "PJM and its serving utilities  |  Regional planning and retail service",
+          "url": "appendix-d.html#pjm-and-its-serving-utilities-regional-planning-and-retail-service"
+        },
+        {
+          "heading": "European Union  |  The network code and national charging rules",
+          "url": "appendix-d.html#european-union-the-network-code-and-national-charging-rules"
+        },
+        {
+          "heading": "Ireland  |  A national decision for data centers",
+          "url": "appendix-d.html#ireland-a-national-decision-for-data-centers"
+        },
+        {
+          "heading": "Irish disturbance performance.",
+          "url": "appendix-d.html#irish-return"
+        },
+        {
+          "heading": "Singapore  |  Transmission Code and SP Group connection agreement",
+          "url": "appendix-d.html#singapore-transmission-code-and-sp-group-connection-agreement"
+        },
+        {
+          "heading": "Saudi Arabia  |  Transmission connection and service charges",
+          "url": "appendix-d.html#saudi-arabia-transmission-connection-and-service-charges"
+        },
+        {
+          "heading": "After the November 29 comparison",
+          "url": "appendix-d.html#policy-update"
+        },
+        {
+          "heading": "Checking a rule before use",
+          "url": "appendix-d.html#engineering-resources"
+        }
+      ],
+      "csl": "assets/citations/book-2-0-appendix-d.json",
+      "sources": [
+        "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
+        "https://prod.nerc.com/initiatives/large-loads-action-plan",
+        "https://www.cru.ie/en-ie/publications/29222/",
+        "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/grid-code-modifications",
+        "https://www.eirgrid.ie/sites/default/files/publications/FRT-APR-Study-Assessment-Guide-for-Demand-Facilities.pdf#page=10",
+        "https://www.ercot.com/files/docs/2026/11/29/December-1-2026-Nodal-Operating-Guide.pdf",
+        "https://www.ieso.ca/Sector-Participants/Engagement-Initiatives/Engagements/Technical-Requirements-for-Large-Computational-Loads-Connecting-to-the-Ontario-Power-System",
+        "https://www.ola.org/en/legislative-business/bills/parliament-44/session-1/bill-158",
+        "https://www.ontario.ca/files/2026-11/medjct-data-centre-playbook-en-2026-11-30.pdf#page=10"
+      ],
+      "event_decisions": [],
+      "figures": [],
+      "source_anchors": [
+        "references.html#Source_27",
+        "references.html#Source_28",
+        "references.html#Source_35",
+        "references.html#Source_36",
+        "references.html#Source_37",
+        "references.html#Source_38",
+        "references.html#Source_49",
+        "references.html#Source_50",
+        "references.html#Source_51",
+        "references.html#Source_52",
+        "references.html#Source_53",
+        "references.html#Source_54",
+        "references.html#Source_55",
+        "references.html#Source_56",
+        "references.html#Source_57",
+        "references.html#Source_58",
+        "references.html#Source_59",
+        "references.html#Source_60",
+        "references.html#Source_61",
+        "references.html#Source_62",
+        "references.html#Source_63",
+        "references.html#Source_64",
+        "references.html#Source_65",
+        "references.html#Source_66",
+        "references.html#Source_67",
+        "references.html#Source_74"
+      ],
+      "position": 18
     },
     {
       "label": "References",
@@ -1592,7 +1610,8 @@
       ],
       "event_decisions": [],
       "figures": [],
-      "source_anchors": []
+      "source_anchors": [],
+      "position": 19
     }
   ],
   "files": [

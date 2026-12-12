@@ -29,7 +29,12 @@
   }
   load();
   const thisUnit=here?.number;
+  // An experiment preview is independent of every saved learning path.
+  let preview=course&&thisUnit===3&&!safeBranch&&
+    (new URLSearchParams(location.search).get("preview")==="1"||location.hash==="#experiment");
+  if(preview&&one("#preview-route"))one("#preview-route").hidden=false;
   function remember(hash){
+    if(preview)return;
     if(!thisUnit)return;
     state.recent={file:here.file,hash:safeHash(hash),path:safeBranch};
     if(course)state.bookmarks[safeBranch||"full"]=state.recent;
@@ -97,10 +102,7 @@
       if(summary&&active){
         const remaining=ids.filter(n=>!state.done.includes(n));
         summary.replaceChildren();
-        const a=document.createElement("a");
-        a.href=target?resume.getAttribute("href"):unitFor(ids[0]).file+"?path="+active[0];
-        a.textContent=target?"Continue with Lesson "+target.number+" →":"Review this path →";
-        summary.append(active[1]+" · "+(ids.length-remaining.length)+" of "+ids.length+" complete. ",a);
+        summary.append(active[1]+" · "+(ids.length-remaining.length)+" of "+ids.length+" complete. ");
         if(remaining.length)summary.append(" Only lessons you mark complete count here.");
       }
     }
@@ -134,7 +136,7 @@
         const target=unitFor(unmarked(full[3],last.number));
         begin.textContent=target?"Continue full course · Lesson "+target.number+" →":"Review full course →";
         begin.href=(target||unitFor(1)).file+"?path=full"+(target===last?safeHash(saved.hash):"");
-        if(resume&&resume.getAttribute("href")===begin.getAttribute("href"))begin.hidden=true;
+        if(resume&&!resume.hidden&&(!state.recent?.path||state.recent.path==="full"||resume.href===begin.href))begin.hidden=true;
         else begin.hidden=false;
       }else if(begin){
         begin.hidden=false;begin.href=unitFor(1).file+"?path=full";begin.textContent="Start the full course →";
@@ -168,6 +170,8 @@
   };
   one(".toggle-read")?.addEventListener("click",()=>{
     if(persistent)load();
+    preview=false;
+    if(one("#preview-route"))one("#preview-route").hidden=true;
     state.done=state.done.includes(thisUnit)?state.done.filter(n=>n!==thisUnit):[...state.done,thisUnit];
     if(dirty)rememberSection();else remember(state.recent?.file===here.file?state.recent.hash:location.hash);save();showState();
   });
