@@ -45,12 +45,12 @@
   }
   document.addEventListener('input', e => {
     if (e.isTrusted && e.target.matches('input[type=range], input[type=number], select, input[type=checkbox], input[type=radio]') &&
-        e.target.closest('.lab, .sys-lab, .grid-lab, .grid-study, #experiment, #connection-lab, [data-lab], .field-unit, #bench'))
+        e.target.closest('.lab, .sys-lab, .grid-lab, .grid-study, #experiment, #connection-lab, [data-lab], .field-unit, #replay-virginia, #bench'))
       count('experiment-start');
   }, true);
   document.addEventListener('click', e => {
     if (!e.isTrusted) return;
-    if (e.target.closest('.forecast .pick button, #bench button[type="submit"], .sys-lab [data-preset]')) count('experiment-start');
+    if (e.target.closest('.forecast .pick button, #bench button[type="submit"], .sys-lab [data-preset], #replay-virginia button')) count('experiment-start');
     if (!page.pathname.startsWith(root+'course/')) return;
     const mark = e.target.closest('.toggle-read');
     if (mark?.getAttribute('aria-pressed') === 'true') count('lesson-complete');
