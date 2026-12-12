@@ -1,0 +1,28 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Read the demand behind a connection request",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "1",
+    "id": "course-2-4-lesson-1",
+    "edition": "Self-paced course 2.4",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/workload-and-demand.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          12
+        ]
+      ]
+    }
+  }
+]

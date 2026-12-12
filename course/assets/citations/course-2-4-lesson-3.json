@@ -1,0 +1,28 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Distinguish IT ride-through from grid load retention",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "3",
+    "id": "course-2-4-lesson-3",
+    "edition": "Self-paced course 2.4",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/ride-through-and-return.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          12
+        ]
+      ]
+    }
+  }
+]

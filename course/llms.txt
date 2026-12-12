@@ -1,10 +1,10 @@
 # Data Center Grid Integration
 
-Course 2.3. Published online on December 9, 2026.
+Course 2.4. Published online on December 12, 2026.
 
 - [Book PDF · 134 pages](../Data-Center-Grid-Integration.pdf)
-- [Cite this edition](assets/citations/course-2-3.json)
-- [Shared Zenodo archive for book 2.0 and course 2.3](https://doi.org/10.5281/zenodo.25026207)
+- [Cite this edition](assets/citations/course-2-4.json)
+- [Shared Zenodo archive for book 2.1 and course 2.4](https://doi.org/10.5281/zenodo.25118687)
 - [Structured index](agent-index.json)
 - [Published book 1.13 archive](https://doi.org/10.5281/zenodo.24990934)
 

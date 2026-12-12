@@ -1,0 +1,28 @@
+[
+  {
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Data centers, workloads and demand growth",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "1",
+    "id": "book-2-1-chapter-1",
+    "edition": "Illustrated web edition 2.1",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/chapter-01.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          12
+        ]
+      ]
+    }
+  }
+]

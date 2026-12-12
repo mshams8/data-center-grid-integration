@@ -1,0 +1,28 @@
+[
+  {
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Operating the grid with large data centers",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "9",
+    "id": "book-2-1-chapter-9",
+    "edition": "Illustrated web edition 2.1",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/chapter-09.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          12
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Follow grid power to the rack",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration",
+    "chapter-number": "2",
+    "id": "course-2-4-lesson-2",
+    "edition": "Self-paced course 2.4",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/campus-power-paths.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          12
+        ]
+      ]
+    }
+  }
+]
