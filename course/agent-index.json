@@ -1084,11 +1084,29 @@
       "url": "../labs/bench.html?lab=voltage-fluctuation",
       "python": "../labs/python/voltage-fluctuation.py",
       "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Why did two Ohio sites respond differently?",
+      "url": "../labs/bench.html?lab=ohio-dips",
+      "python": "../labs/python/ohio-dips.py",
+      "evidence": "NERC Appendix B field summaries and a separate illustrative counter"
+    },
+    {
+      "name": "When does the recovery clock start?",
+      "url": "../labs/bench.html?lab=recovery-clock",
+      "python": "../labs/python/recovery-clock.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Could a campus become a power exporter?",
+      "url": "../labs/bench.html?lab=shared-connection",
+      "python": "../labs/python/shared-connection.py",
+      "evidence": "Illustrative engineering calculation"
     }
   ],
   "field_studies": "../studies.html",
   "public_url": "https://mshams8.github.io/data-center-grid-integration/course/",
-  "lastReviewed": "2026-12-09",
+  "lastReviewed": "2026-12-16",
   "reader_pdf": "../Data-Center-Grid-Integration.pdf",
   "pdf_pages": 134,
   "public_archive": {
@@ -1097,7 +1115,7 @@
   },
   "chapters": 13,
   "lessons": 13,
-  "experiment_count": 23,
+  "experiment_count": 26,
   "additional_resources": [
     {
       "title": "Laboratory catalogue",

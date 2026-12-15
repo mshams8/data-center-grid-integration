@@ -1,0 +1,520 @@
+{
+  "labs": {
+    "ohio-dips": {
+      "title": "Why did two Ohio sites respond differently?",
+      "lesson": "ride-through-and-return",
+      "chapter": 3,
+      "unit": [
+        "Seconds from first dip",
+        "Counted dips"
+      ],
+      "fields": [
+        [
+          "sags",
+          "Successive dips",
+          1,
+          8,
+          1,
+          3
+        ],
+        [
+          "voltage_pu",
+          "Voltage during each dip (pu)",
+          0.4,
+          1,
+          0.0001,
+          0.8202
+        ],
+        [
+          "depth_limit",
+          "Count below (pu)",
+          0.5,
+          1,
+          0.01,
+          0.85
+        ],
+        [
+          "duration_ms",
+          "Duration of each dip (ms)",
+          10,
+          500,
+          10,
+          120
+        ],
+        [
+          "minimum_ms",
+          "Minimum duration (ms)",
+          10,
+          500,
+          10,
+          100
+        ],
+        [
+          "spacing_s",
+          "Time between starts (s)",
+          1,
+          60,
+          1,
+          20
+        ],
+        [
+          "min_gap_s",
+          "Minimum start spacing (s)",
+          0,
+          10,
+          1,
+          3
+        ],
+        [
+          "window_s",
+          "Rolling window (s)",
+          5,
+          120,
+          1,
+          55
+        ],
+        [
+          "strikes",
+          "Count to transfer",
+          1,
+          8,
+          1,
+          3
+        ]
+      ],
+      "aim": "Select a field event and compare sites. Then test whether changing just one setting in a fictional controller can change the result.",
+      "eq": "A dip counts below the voltage threshold, at or above the duration threshold and far enough from the previous accepted start. Count accepted starts within the rolling window, including both ends. Evaluate each dip at its end.",
+      "compare": [
+        "Lower threshold",
+        {
+          "depth_limit": 0.8
+        },
+        "Longer spacing",
+        {
+          "spacing_s": 30
+        }
+      ],
+      "read": "The graph shows the count at the end of each dip. A threshold crossing latches a transfer in the example. Subsequent counts are diagnostic. Try Site A’s minimum of 0.8207 pu with the same controller as Site F. Can this explain both outcomes?",
+      "limit": "The field table gives the worst voltage and the total sag count. Individual times, durations and controller states are unavailable. The experiment uses equally spaced, identical dips. It cannot recover site settings or predict the MW of a transfer.",
+      "source": "chapter-03.html#disturbance-evidence",
+      "source_title": "Chapter 3",
+      "null": "No transfer",
+      "events": [
+        {
+          "date": "February 9, 2025",
+          "rows": [
+            [
+              "A",
+              "3",
+              "0",
+              "100%",
+              "82.07%"
+            ],
+            [
+              "B",
+              "3",
+              "0",
+              "100%",
+              "82.35%"
+            ],
+            [
+              "C",
+              "3",
+              "70",
+              "0%",
+              "76.80%"
+            ],
+            [
+              "D",
+              "3",
+              "60",
+              "0%",
+              "76.00%"
+            ],
+            [
+              "E",
+              "4",
+              "0",
+              "100%",
+              "64.89%"
+            ],
+            [
+              "F",
+              "3",
+              "65",
+              "0%",
+              "82.02%"
+            ],
+            [
+              "G",
+              "3",
+              "78",
+              "0%",
+              "82.90%"
+            ],
+            [
+              "H",
+              "3",
+              "82",
+              "0%",
+              "76.80%"
+            ],
+            [
+              "I",
+              "3",
+              "0",
+              "100%",
+              "78.68%"
+            ],
+            [
+              "J",
+              "3",
+              "73",
+              "0%",
+              "76.80%"
+            ]
+          ],
+          "total": 428
+        },
+        {
+          "date": "February 20, 2025",
+          "rows": [
+            [
+              "A",
+              "1",
+              "0",
+              "100%",
+              "79.70%"
+            ],
+            [
+              "B",
+              "1",
+              "0",
+              "100%",
+              "78.20%"
+            ],
+            [
+              "C",
+              "1",
+              "5",
+              "93%",
+              "67.20%"
+            ],
+            [
+              "D",
+              "1",
+              "0",
+              "100%",
+              "77.80%"
+            ],
+            [
+              "E",
+              "1",
+              "0",
+              "100%",
+              "65.70%"
+            ],
+            [
+              "F",
+              "1",
+              "0",
+              "100%",
+              "78.75%"
+            ],
+            [
+              "G",
+              "1",
+              "6",
+              "92%",
+              "78.26%"
+            ],
+            [
+              "H",
+              "1",
+              "0",
+              "100%",
+              "71.40%"
+            ],
+            [
+              "I",
+              "1",
+              "0",
+              "100%",
+              "78%"
+            ],
+            [
+              "J",
+              "1",
+              "14",
+              "81%",
+              "68.30%"
+            ]
+          ],
+          "total": 25
+        },
+        {
+          "date": "March 11, 2025",
+          "rows": [
+            [
+              "A",
+              "2",
+              "0",
+              "100%",
+              "86.42%"
+            ],
+            [
+              "B",
+              "2",
+              "0",
+              "100%",
+              "87.50%"
+            ],
+            [
+              "C",
+              "4",
+              "73",
+              "0%",
+              "79.27%"
+            ],
+            [
+              "D",
+              "2",
+              "0",
+              "100%",
+              "83.74%"
+            ],
+            [
+              "E",
+              "2",
+              "0",
+              "100%",
+              "86.42%"
+            ],
+            [
+              "F",
+              "2",
+              "0",
+              "100%",
+              "86.42%"
+            ],
+            [
+              "G",
+              "2",
+              "0",
+              "100%",
+              "86.42%"
+            ],
+            [
+              "H",
+              "4",
+              "80",
+              "0%",
+              "81.48%"
+            ],
+            [
+              "I",
+              "N/A",
+              "N/A",
+              "N/A",
+              "N/A"
+            ],
+            [
+              "J",
+              "4",
+              "74",
+              "0%",
+              "81.48%"
+            ]
+          ],
+          "total": 227
+        }
+      ]
+    },
+    "recovery-clock": {
+      "title": "When does the recovery clock start?",
+      "lesson": "connection-assessment",
+      "chapter": 5,
+      "unit": [
+        "Seconds from event onset",
+        "Grid import (MW)"
+      ],
+      "fields": [
+        [
+          "voltage_pu",
+          "Event voltage (pu)",
+          0,
+          1.4,
+          0.01,
+          0.6
+        ],
+        [
+          "duration_ms",
+          "Event duration (ms)",
+          20,
+          2000,
+          10,
+          150
+        ],
+        [
+          "retained_MW",
+          "Grid import in B or C (MW)",
+          0,
+          100,
+          1,
+          60
+        ],
+        [
+          "delay_s",
+          "Delay after recovery (s)",
+          0,
+          3,
+          0.1,
+          0
+        ],
+        [
+          "ramp",
+          "Return rate (MW/s)",
+          5,
+          100,
+          5,
+          10
+        ],
+        [
+          "deadline_s",
+          "Time allowed after recovery (s)",
+          0.5,
+          10,
+          0.5,
+          2
+        ]
+      ],
+      "aim": "For a 100 MW site, distinguish the power retained during a disturbance from the power restored after voltage returns to normal. Change voltage, duration or ramp and watch both checks.",
+      "eq": "Illustrative envelope only. Voltage returns to 1.0 pu at clearance. The clock starts then. Time to 90 MW = delay + (90 − retained MW) ÷ ramp when retained import is below 90 MW, otherwise zero. The region guide below supplies invented boundaries for this exercise.",
+      "compare": [
+        "Deep dip, no import",
+        {
+          "voltage_pu": 0.3,
+          "retained_MW": 0,
+          "ramp": 50
+        },
+        "Outside envelope",
+        {
+          "duration_ms": 1500
+        }
+      ],
+      "read": "In B, compare the selected import with the illustrated minimum. In C, zero import is possible while connected. In both cases check recovery independently. In D the example disconnects and leaves return to the operator.",
+      "limit": "One rectangular event. The duration selects a region for the whole event. D shows a chosen disconnection at the boundary crossing and zero import thereafter. No permission to reconnect is inferred. This exercise omits phase imbalance, losses, current limits, state of charge and protection. It does not test compliance.",
+      "source": "chapter-05.html#disturbance-evidence",
+      "source_title": "Chapter 5",
+      "null": "Outside check"
+    },
+    "shared-connection": {
+      "title": "Could a campus become a power exporter?",
+      "lesson": "operating-handover",
+      "chapter": 9,
+      "unit": [
+        "Time from event (s)",
+        "Net import (MW)"
+      ],
+      "fields": [
+        [
+          "load_drop",
+          "Campus demand reduction (MW)",
+          0,
+          100,
+          5,
+          80
+        ],
+        [
+          "gen_drop",
+          "Parallel generation lost (MW)",
+          0,
+          60,
+          5,
+          0
+        ],
+        [
+          "load_start",
+          "Load return starts (s)",
+          0,
+          15,
+          1,
+          6
+        ],
+        [
+          "gen_start",
+          "Generation return starts (s)",
+          0,
+          15,
+          1,
+          2
+        ],
+        [
+          "battery_MW",
+          "Battery MW (+ charge, − discharge)",
+          -50,
+          50,
+          5,
+          30
+        ],
+        [
+          "room_kWh",
+          "Available AC energy in selected direction (kWh)",
+          0,
+          300,
+          5,
+          50
+        ],
+        [
+          "pulse_s",
+          "Battery command duration (s)",
+          1,
+          15,
+          1,
+          8
+        ]
+      ],
+      "aim": "Start with 100 MW of demand, 60 MW of parallel generation and an idle battery. The meter imports 40 MW. Change which resource trips or choose a different order of return.",
+      "eq": "Net import = demand − parallel generation + battery charging − battery discharge. After simultaneous changes at zero, each affected resource returns linearly over five seconds from its own start time. The battery stops at the earlier of its command end or AC energy limit.",
+      "compare": [
+        "Generation trip only",
+        {
+          "load_drop": 0,
+          "gen_drop": 60,
+          "battery_MW": 0
+        },
+        "Generation returns early",
+        {
+          "gen_drop": 60,
+          "gen_start": 1,
+          "load_start": 10,
+          "battery_MW": 0
+        }
+      ],
+      "read": "Below zero the site exports. Above 40 MW the grid supplies more than before. Compare both extremes with the limits for each direction. Try reversing the battery sign or reducing its energy room.",
+      "limit": "Teaching dispatch with a fixed power command and an AC energy budget. All load and generation losses occur together at the start if selected. Start times refer to restoration. The model assumes ideal ramps and no reactive limits, auxiliary losses, protection or export restrictions. Net behavior alone cannot establish individual equipment compliance.",
+      "source": "chapter-09.html#disturbance-evidence",
+      "source_title": "Chapter 9",
+      "null": "Outside check"
+    }
+  },
+  "groups": {
+    "ohio-dips": "Facility",
+    "recovery-clock": "Assessment",
+    "shared-connection": "Operations"
+  },
+  "readings": {
+    "ohio-dips": [
+      "NERC white paper · PDF 61",
+      "https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf#page=61"
+    ],
+    "recovery-clock": [
+      "NERC white paper · PDF 43",
+      "https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf#page=43"
+    ],
+    "shared-connection": [
+      "NERC white paper · PDF 48",
+      "https://www.nerc.com/globalassets/our-work/white-papers/white-paper-large-load-disturbance-performance.pdf#page=48"
+    ]
+  }
+}

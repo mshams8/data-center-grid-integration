@@ -66,3 +66,8 @@ Book 2.1. Published online on December 12, 2026.
 - [Chapter 10 · Compare the same service before comparing cost](chapter-10.html#alternative-investments)
 - [Chapter 11 · Separate the project cost from the bill](chapter-11.html#payer-ledger)
 - [Chapter 12 · How much is a four-year delay worth?](chapter-12.html#deferral-check)
+
+## Disturbance investigations
+- [Ohio dip records](labs/bench.html?lab=ohio-dips)
+- [Ride-through and recovery](labs/bench.html?lab=recovery-clock)
+- [Shared connection flows](labs/bench.html?lab=shared-connection)

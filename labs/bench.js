@@ -13,7 +13,7 @@
   el("title").textContent = cfg.title; el("aim").textContent = cfg.aim;
   el("bench").innerHTML = '<p id="equation"></p><div class="columns"><section class="panel"><h2>Set the study case</h2><form id="fields"></form><div id="presets"></div></section><section class="panel"><h2>Response</h2><div id="metrics" class="metrics"></div><div id="plot"></div><p id="status" class="status" role="status"></p><button id="export" type="button" disabled>Download results (CSV)</button></section></div><h2>Interpret the result</h2><p id="read"></p><h2>Model limits</h2><p id="limit"></p><p id="back"></p><details><summary>Read or edit the Python calculation</summary><p>The graph runs the Python below in a local browser worker. Edit it to test a different assumption, then run it again.</p><textarea id="code" aria-label="Python model source" spellcheck="false"></textarea><button id="run" type="button">Run edited Python</button> <a id="download" download>Download original Python</a></details>';
   for (const [key,value] of Object.entries({equation:cfg.eq,read:cfg.read,limit:cfg.limit})) el(key).textContent=value;
-  el("back").innerHTML = '<a href="../course/'+cfg.lesson+'.html">Open the related lesson</a> · <a href="../'+cfg.source+'">Book and sources: '+cfg.source_title+'</a>';
+  el("back").innerHTML = '<a href="../course/'+cfg.lesson+'.html'+(cfg.source.includes('#disturbance-evidence')?'#disturbance-evidence':'')+'">Open the related lesson</a> · <a href="../'+cfg.source+'">Book and sources: '+cfg.source_title+'</a>';
   if(['storage-coordination','import-recovery'].includes(id)){
     const key=document.createElement('p');
     key.textContent='Solid teal shows grid demand with compensation. Dashed brown shows the same load without it. The CSV contains the compensated trace.';
@@ -28,6 +28,7 @@
   const reference=document.createElement("a");reference.href=cfg.reading[1];reference.textContent=cfg.reading[0];
   el("back").append(" · ",reference);
   el("download").href="python/"+id+".py"; el("code").value=cfg.source_code;
+  const view = window.disturbancePanel(id,cfg);
   const form=el("fields"), exportBtn=el("export"), controls={};
   for (const [name,label,min,max,step,value] of cfg.fields) {
     const wrap=document.createElement("label");wrap.textContent=label;
@@ -63,6 +64,7 @@
     let baseline;
     if(id==='storage-coordination')baseline=x=>params.swing_MW*Math.sin(2*Math.PI*params.frequency_Hz*x);
     if(id==='import-recovery')baseline=x=>x<0 ? 100 : 100-(80-params.retained_MW)*Math.max(0,1-Math.max(0,x-.2-params.hold_s)/params.return_s);
+    if(id==="recovery-clock")ys.push(0,100);
     if(baseline)ys.push(...xs.map(baseline));
     if(!ys.length){add("text",{x:18,y:50},"No feasible points in the displayed range.");return svg}
     const minX=Math.min(...xs),maxX=Math.max(...xs), low=Math.min(...ys),high=Math.max(...ys);
@@ -83,6 +85,15 @@
     }
     let path="",gap=true;for(const [x,y] of series){if(y===null){gap=true;continue}path+=(gap?" M":" L")+X(x)+" "+Y(y);gap=false}
     add("path",{d:path,fill:"none",stroke:"#007577","stroke-width":3});
+    if(id==="ohio-dips"){
+      for (const [x,y] of series.slice(1)) add("circle",{cx:X(x),cy:Y(y),r:4,fill:"#075b60"});
+    }
+    if(id==="recovery-clock" && [2,3].includes(metrics["Region (1=A to 4=D)"])){
+      const deadline=params.duration_ms/1000+params.deadline_s;
+      add("line",{x1:X(params.duration_ms/1000),x2:X(deadline),y1:Y(90),y2:Y(90),stroke:"#99470c","stroke-dasharray":"5 3","stroke-width":2});
+      add("circle",{cx:X(deadline),cy:Y(metrics["At deadline (MW)"]),r:4,fill:"#99470c"});
+    }
+    if(id==="shared-connection" && low<0) add("line",{x1:l,x2:w-r,y1:Y(0),y2:Y(0),stroke:"#99470c","stroke-dasharray":"5 4","stroke-width":2});
     let mark;
     if(id==="weak-grid")mark=[params.load_P_pu,metrics["Voltage at selected load (pu)"]];
     if(id==="risk-deferral")mark=[params.failure_percent,metrics["Expected saving PV (million USD)"]];
@@ -96,7 +107,7 @@
     return svg;
   }
   function clear(){
-    ++seq;worker?.terminate();worker=null;clearTimeout(timer);clearTimeout(timeout);last=null;exportBtn.disabled=true;
+    view.clear();++seq;worker?.terminate();worker=null;clearTimeout(timer);clearTimeout(timeout);last=null;exportBtn.disabled=true;
     el("metrics").replaceChildren();el("plot").replaceChildren();
   }
   function schedule(){clear();if(!form.checkValidity()){el("status").textContent="Enter a value within each field’s range.";return}
@@ -117,7 +128,7 @@
           el("status").textContent="Return metrics and [x,y] points with finite values. Use None for unavailable values.";return;
         }
         for(const[k,v]of Object.entries(q.metrics)){const box=document.createElement("div"),val=document.createElement("b");box.textContent=k;val.textContent=fmt(v);box.append(val);el("metrics").append(box)}
-        el("plot").replaceChildren(svgTrace(q.series,params,q.metrics));last={params,q};exportBtn.disabled=false;
+        el("plot").replaceChildren(svgTrace(q.series,params,q.metrics));last={params,q};view.draw(params,q);exportBtn.disabled=false;
         el("status").textContent="Calculation complete.";
       };
       timeout=setTimeout(()=>{stop();el("status").textContent="Calculation timed out. Reset the model or shorten its loops."},12000);

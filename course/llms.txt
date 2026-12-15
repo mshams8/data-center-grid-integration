@@ -60,3 +60,8 @@ Course 2.4. Published online on December 12, 2026.
 - [Lesson 10 · Compare the same service before comparing cost](capacity-and-investment.html#alternative-investments)
 - [Lesson 11 · Separate the project cost from the bill](rates-and-recovery.html#payer-ledger)
 - [Lesson 12 · How much is a four-year delay worth?](investment-deferral.html#deferral-check)
+
+## Disturbance investigations
+- [Ohio dip records](../labs/bench.html?lab=ohio-dips)
+- [Ride-through and recovery](../labs/bench.html?lab=recovery-clock)
+- [Shared connection flows](../labs/bench.html?lab=shared-connection)
