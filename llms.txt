@@ -71,3 +71,11 @@ Book 2.1. Published online on December 12, 2026.
 - [Ohio dip records](labs/bench.html?lab=ohio-dips)
 - [Ride-through and recovery](labs/bench.html?lab=recovery-clock)
 - [Shared connection flows](labs/bench.html?lab=shared-connection)
+
+## Operating studies
+- [Compare the three UPS architectures](chapter-02.html#ups-paths)
+- [PSCAD replay and Octave checks](research/operating-cases/)
+- [When can converter controls destabilize the bus?](labs/bench.html?lab=impedance-scan)
+- [Can a model fitted to one dip predict another?](labs/bench.html?lab=model-holdout)
+- [Forced oscillation or negative damping?](labs/bench.html?lab=ringdown)
+- [How long can cooling demand be reduced?](labs/bench.html?lab=cooling-shift)

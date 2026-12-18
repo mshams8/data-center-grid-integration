@@ -28,7 +28,7 @@
   const reference=document.createElement("a");reference.href=cfg.reading[1];reference.textContent=cfg.reading[0];
   el("back").append(" · ",reference);
   el("download").href="python/"+id+".py"; el("code").value=cfg.source_code;
-  const view = window.disturbancePanel(id,cfg);
+  const view = window.studyPanel(id,cfg);
   const form=el("fields"), exportBtn=el("export"), controls={};
   for (const [name,label,min,max,step,value] of cfg.fields) {
     const wrap=document.createElement("label");wrap.textContent=label;
@@ -55,7 +55,7 @@
     });return loaded;
   }
   const fmt=n=>n===null?cfg.null:Number(n.toPrecision(6)).toLocaleString("en-US",{maximumSignificantDigits:6});
-  function svgTrace(series, params, metrics){
+  function svgTrace(series, params, metrics, other=[]){
     const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
     const w=Math.max(275,Math.min(540,el("plot").clientWidth)),h=300,l=79,r=24,t=18,b=60;
     function add(tag,attrs,value){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(value!==undefined)e.textContent=value;svg.append(e);return e}
@@ -65,11 +65,13 @@
     if(id==='storage-coordination')baseline=x=>params.swing_MW*Math.sin(2*Math.PI*params.frequency_Hz*x);
     if(id==='import-recovery')baseline=x=>x<0 ? 100 : 100-(80-params.retained_MW)*Math.max(0,1-Math.max(0,x-.2-params.hold_s)/params.return_s);
     if(id==="recovery-clock")ys.push(0,100);
+    if(id==="model-holdout")for(const trace of other)for(const row of trace)ys.push(row[1]);
+    if(id==="cooling-shift")ys.push(28);
     if(baseline)ys.push(...xs.map(baseline));
     if(!ys.length){add("text",{x:18,y:50},"No feasible points in the displayed range.");return svg}
     const minX=Math.min(...xs),maxX=Math.max(...xs), low=Math.min(...ys),high=Math.max(...ys);
     const pad=high===low?Math.max(.01,Math.abs(high)*.02):.06*(high-low);
-    const minY=low-pad,maxY=high+pad, X=n=>l+(n-minX)/(maxX-minX||1)*(w-l-r),Y=n=>h-b-(n-minY)/(maxY-minY)*(h-b-t);
+    const minY=id==="impedance-scan" && low>=0 ? 0 : low-pad,maxY=high+pad, X=n=>l+(n-minX)/(maxX-minX||1)*(w-l-r),Y=n=>h-b-(n-minY)/(maxY-minY)*(h-b-t);
     for(let i=0;i<5;i++){
       const xv=minX+(maxX-minX)*i/4,yv=minY+(maxY-minY)*i/4;
       add("line",{x1:l,x2:w-r,y1:Y(yv),y2:Y(yv),stroke:"#d6e2e1"});
@@ -94,6 +96,12 @@
       add("circle",{cx:X(deadline),cy:Y(metrics["At deadline (MW)"]),r:4,fill:"#99470c"});
     }
     if(id==="shared-connection" && low<0) add("line",{x1:l,x2:w-r,y1:Y(0),y2:Y(0),stroke:"#99470c","stroke-dasharray":"5 4","stroke-width":2});
+    if(id==="model-holdout")other.forEach((data,i)=>add("polyline",{points:data.map(([x,y])=>X(x)+","+Y(y)).join(" "),fill:"none",stroke:i?"#694497":"#973811","stroke-dasharray":i?"2 4":"8 6","stroke-width":2.4}));
+    if(["model-holdout","ringdown","cooling-shift"].includes(id)){
+      const x=X(params.stop_s??params.minutes??params.duration_ms);
+      add("line",{x1:x,x2:x,y1:t,y2:h-b,stroke:"#465364","stroke-width":1.8,"stroke-dasharray":"6 4"});
+      if(id==="cooling-shift")add("line",{x1:l,x2:w-r,y1:Y(28),y2:Y(28),stroke:"#973811","stroke-width":2,"stroke-dasharray":"4 4"});
+    }
     let mark;
     if(id==="weak-grid")mark=[params.load_P_pu,metrics["Voltage at selected load (pu)"]];
     if(id==="risk-deferral")mark=[params.failure_percent,metrics["Expected saving PV (million USD)"]];
@@ -122,13 +130,13 @@
         if(ticket!==seq)return;stop();
         if(data.error){el("status").textContent=data.error;return}
         const q=data.result;
-        if(!q?.metrics||!Array.isArray(q.series)||!q.series.length||
+        if((q?.other!==undefined&&(!Array.isArray(q.other)||q.other.length!==2||!q.other.every(series=>Array.isArray(series)&&series.length===q.series?.length&&series.every((p,i)=>Array.isArray(p)&&p[0]===q.series[i][0]&&Number.isFinite(p[1])))))||!q?.metrics||!Array.isArray(q.series)||!q.series.length||
            !Object.values(q.metrics).every(n=>n===null||Number.isFinite(n))||
            !q.series.every(a=>Array.isArray(a)&&Number.isFinite(a[0])&&(a[1]===null||Number.isFinite(a[1])))){
           el("status").textContent="Return metrics and [x,y] points with finite values. Use None for unavailable values.";return;
         }
         for(const[k,v]of Object.entries(q.metrics)){const box=document.createElement("div"),val=document.createElement("b");box.textContent=k;val.textContent=fmt(v);box.append(val);el("metrics").append(box)}
-        el("plot").replaceChildren(svgTrace(q.series,params,q.metrics));last={params,q};view.draw(params,q);exportBtn.disabled=false;
+        el("plot").replaceChildren(svgTrace(q.series,params,q.metrics,q.other));last={params,q};view.draw(params,q);exportBtn.disabled=false;
         el("status").textContent="Calculation complete.";
       };
       timeout=setTimeout(()=>{stop();el("status").textContent="Calculation timed out. Reset the model or shorten its loops."},12000);
@@ -138,10 +146,15 @@
   exportBtn.onclick=()=>{
     if(!last)return;const {params,q}=last;
     const rows=[["Experiment",id],["Input (key includes unit)","Value"],...Object.entries(params),[],["Result","Value"],...Object.entries(q.metrics),[],cfg.unit,...q.series];
+    if(id==="model-holdout"&&q.other){
+      const start=rows.indexOf(cfg.unit);
+      rows[start]=[cfg.unit[0],"Averaged EMT (MW)","PERC1-like (MW)","PERC2-like (MW)"];
+      q.series.forEach((pair,i)=>rows[start+1+i]=[...pair,q.other[0][i][1],q.other[1][i][1]]);
+    }
     const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
     const a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=url;a.download=id+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
-  window.addEventListener("resize",()=>{if(last)el("plot").replaceChildren(svgTrace(last.q.series,last.params,last.q.metrics))});
+  window.addEventListener("resize",()=>{if(last)el("plot").replaceChildren(svgTrace(last.q.series,last.params,last.q.metrics,last.q.other))});
   form.oninput=schedule;el("code").oninput=()=>{clear();el("status").textContent="Python edited. Run the calculation to update the graph."};
   el("run").onclick=schedule;schedule();
 })();

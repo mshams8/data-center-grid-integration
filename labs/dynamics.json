@@ -1,0 +1,262 @@
+{
+  "labs": {
+    "impedance-scan": {
+      "title": "When can converter controls destabilize the bus?",
+      "lesson": "oscillations-and-shafts",
+      "chapter": 4,
+      "unit": [
+        "Frequency (Hz)",
+        "Impedance magnitude (pu)"
+      ],
+      "fields": [
+        [
+          "scr",
+          "Short-circuit ratio",
+          1.5,
+          10,
+          0.5,
+          3
+        ],
+        [
+          "bandwidth_Hz",
+          "Load control bandwidth (Hz)",
+          10,
+          300,
+          5,
+          80
+        ],
+        [
+          "bypass",
+          "UPS path (0 online, 1 bypass)",
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "aim": "Predict whether bypass will change damping. Sweep the same bus with two assumed load admittances, then change grid strength.",
+      "eq": "Zbus = Zgrid / (1 + Zgrid × Yload). The plot samples its magnitude every hertz. The cubic pole test below decides small-signal stability for this model.",
+      "compare": [
+        "Bypass path",
+        {
+          "bypass": 1
+        },
+        "Stronger grid",
+        {
+          "scr": 9,
+          "bypass": 1
+        }
+      ],
+      "read": "Compare the peak with the sign of the Routh margin. A negative margin indicates instability in this linear circuit even if every plotted point is finite. A peak alone cannot establish stability.",
+      "limit": "One scalar mode on a 60 Hz base. Bypass changes an assumed incremental slope, not a measured device curve. No sequence coupling, saturation, protection, switching or shaft model. An unstable scan is formal frequency response, not a sustained sinusoidal test.",
+      "source": "chapter-04.html#impedance-scan",
+      "source_title": "Chapter 4",
+      "null": "Not triggered"
+    },
+    "model-holdout": {
+      "title": "Can a model fitted to one dip predict another?",
+      "lesson": "models-and-validation",
+      "chapter": 8,
+      "unit": [
+        "Time from onset (ms)",
+        "Campus import (MW)"
+      ],
+      "fields": [
+        [
+          "voltage_pu",
+          "Voltage during dip (pu)",
+          0.2,
+          0.9,
+          0.05,
+          0.4
+        ],
+        [
+          "duration_ms",
+          "Dip duration (ms)",
+          100,
+          500,
+          25,
+          200
+        ],
+        [
+          "long_wait_ms",
+          "Two-zone long wait (ms)",
+          100,
+          800,
+          50,
+          400
+        ]
+      ],
+      "aim": "Start with the 200 ms calibration dip. Predict the 400 ms holdout before opening it. Compare two simplified recovery rules against a balanced averaged EMT reference.",
+      "eq": "100 MW before the fault = 80 MW UPS + 20 MW cooling. Cooling varies with V². The UPS command is limited to 1.2 pu, multiplied by the fraction online.",
+      "compare": [
+        "Unseen longer dip",
+        {
+          "duration_ms": 400
+        },
+        "Shallow dip",
+        {
+          "voltage_pu": 0.7,
+          "duration_ms": 400
+        }
+      ],
+      "read": "Compare post-clearance root mean square error (RMSE) over 1.2 s at 5 ms spacing. A good fit to the first dip leaves the long wait unidentified. Changing it after seeing the holdout turns that case into calibration data.",
+      "limit": "PERC1-like and PERC2-like refer only to a single wait versus a duration-dependent second wait. These are teaching reductions, not vendor implementations. The synthetic reference shares assumptions with both. No network feedback, physical current clamp, unbalance, switching or field validation.",
+      "source": "chapter-08.html#model-holdout",
+      "source_title": "Chapter 8",
+      "null": "Not triggered"
+    },
+    "ringdown": {
+      "title": "Forced oscillation or negative damping?",
+      "lesson": "oscillations-and-shafts",
+      "chapter": 4,
+      "unit": [
+        "Time (s)",
+        "Modal response (MW)"
+      ],
+      "fields": [
+        [
+          "mode_Hz",
+          "Natural frequency (Hz)",
+          2,
+          20,
+          1,
+          8
+        ],
+        [
+          "forcing_Hz",
+          "Workload frequency (Hz)",
+          2,
+          20,
+          1,
+          8
+        ],
+        [
+          "damping_pct",
+          "Damping ratio (%)",
+          -1,
+          8,
+          0.5,
+          2
+        ],
+        [
+          "stop_s",
+          "Remove forcing at (s)",
+          1,
+          4,
+          1,
+          2
+        ]
+      ],
+      "aim": "A large oscillation can occur even with positive damping. Turn off a sinusoidal input and inspect the next two seconds.",
+      "eq": "The forcing is a sine wave of 1 MW amplitude from zero to the marked time. The free modal envelope changes by exp(−ζ × 2π × natural frequency × elapsed time).",
+      "compare": [
+        "Negative damping",
+        {
+          "damping_pct": -0.5
+        },
+        "Off resonance",
+        {
+          "forcing_Hz": 11
+        }
+      ],
+      "read": "Follow successive peaks after the dashed line. At resonance a stable system can amplify a persistent input. After removal, a nonzero free response decays for positive damping and grows for negative damping.",
+      "limit": "One ideal linear mode, initially at rest. Exact convolution sampled at 200 Hz. The envelope ratio describes a free mode, even when its initial amplitude is zero. Real records can contain multiple modes, other forcing, noise and control changes.",
+      "source": "chapter-04.html#ringdown",
+      "source_title": "Chapter 4",
+      "null": "Not triggered"
+    },
+    "cooling-shift": {
+      "title": "How long can cooling demand be reduced?",
+      "lesson": "dispatch-and-recovery",
+      "chapter": 7,
+      "unit": [
+        "Elapsed time (min)",
+        "Effective temperature (°C)"
+      ],
+      "fields": [
+        [
+          "cut_MW",
+          "Cooling power reduction (MW)",
+          1,
+          10,
+          0.5,
+          5
+        ],
+        [
+          "minutes",
+          "Dispatch length (min)",
+          5,
+          45,
+          5,
+          20
+        ],
+        [
+          "extra_MW",
+          "Extra cooling after dispatch (MW)",
+          1,
+          10,
+          1,
+          5
+        ],
+        [
+          "capacity",
+          "Thermal capacity (MWh thermal per °C)",
+          1,
+          8,
+          0.5,
+          2
+        ],
+        [
+          "cop",
+          "Cooling coefficient of performance",
+          4,
+          6,
+          0.5,
+          4
+        ]
+      ],
+      "aim": "Reduce cooling power at a 100 MW campus. Check both the temperature during dispatch and the import peak needed to remove stored heat.",
+      "eq": "Stored heat = COP × curtailed electrical energy. Temperature rise = stored heat ÷ thermal capacity. Start at 24 °C and test an illustrative 28 °C ceiling.",
+      "compare": [
+        "Long dispatch",
+        {
+          "minutes": 40
+        },
+        "Slower catch-up",
+        {
+          "extra_MW": 2
+        }
+      ],
+      "read": "Check temperature first. Then compare the MWh shifted with the MWh used during catch-up. Increasing recovery power shortens the rebound but raises peak import.",
+      "limit": "One well-mixed heat store with fixed heat gain of 80 MW thermal. Baseline chiller power is 80/COP MW. Other electrical loads keep the baseline at 100 MW. Assumes spare cooling capacity, constant COP and no losses. The trace continues beyond the illustrative ceiling to show infeasible requests. It is not a rack inlet forecast.",
+      "source": "chapter-07.html#cooling-shift",
+      "source_title": "Chapter 7",
+      "null": "Not triggered"
+    }
+  },
+  "groups": {
+    "impedance-scan": "Oscillations",
+    "model-holdout": "Validation",
+    "ringdown": "Oscillations",
+    "cooling-shift": "Operations"
+  },
+  "readings": {
+    "impedance-scan": [
+      "MathWorks · stability workflow",
+      "https://github.com/simscape/Data-Center-Simscape"
+    ],
+    "model-holdout": [
+      "PowerWorld · PERC2 logic",
+      "https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20PERC2.htm"
+    ],
+    "ringdown": [
+      "Chapter 4 · oscillations and generator exposure",
+      "../chapter-04.html"
+    ],
+    "cooling-shift": [
+      "MathWorks · thermal design workflows",
+      "https://github.com/simscape/Data-Center-Simscape"
+    ]
+  }
+}

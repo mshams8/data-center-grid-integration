@@ -83,11 +83,14 @@ def workbenches(page,base):
             page.wait_for_function("()=>document.querySelector('#status').textContent==='Calculation complete.'",timeout=16000)
             rows=download_rows(page,page.locator("#export"))
             before=rows.index(["Result","Value"]);params={k:float(v) for k,v in rows[2:before-1]}
-            expect=calc(params); series=rows.index(c["unit"] if isinstance(c["unit"],list) else list(c["unit"]))
+            expect=calc(params); series=rows.index([c["unit"][0],"Averaged EMT (MW)","PERC1-like (MW)","PERC2-like (MW)"] if name=="model-holdout" else list(c["unit"]))
             actual={k:(float(v) if v else None) for k,v in rows[before+1:series-1]}
             for k,v in expect["metrics"].items():close(v,actual[k])
             curve=rows[series+1:];assert len(curve)==len(expect["series"])
-            for (x,y),(xx,yy) in zip(expect["series"],curve):
+            for idx,((x,y),(xx,yy,*extra)) in enumerate(zip(expect["series"],curve)):
+                if name=="model-holdout":
+                    assert len(extra)==2
+                    for k in range(2):close(expect["other"][k][idx][1],float(extra[k]))
                 close(x,float(xx));close(y,None if yy=="" else float(yy))
             assert page.locator("#plot svg").count()==1
             checked+=1
@@ -165,7 +168,7 @@ def main():
         thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start();base="http://127.0.0.1:"+str(srv.server_port)
         try:
             with sync_playwright() as pw, ZipFile(ROOT/"course/assets/Python-experiments.zip") as files:
-                assert sum(n.endswith(".py") for n in files.namelist())==26
+                assert sum(n.endswith(".py") for n in files.namelist())==30
                 for name in files.namelist():
                     assert files.read(name)==(path/name).read_bytes(),name
                 b=pw.chromium.launch(channel="chrome",headless=True)

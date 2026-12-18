@@ -1855,11 +1855,35 @@
       "url": "labs/bench.html?lab=shared-connection",
       "python": "labs/python/shared-connection.py",
       "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "When can converter controls destabilize the bus?",
+      "url": "labs/bench.html?lab=impedance-scan",
+      "python": "labs/python/impedance-scan.py",
+      "evidence": "Illustrative Python model with independent Octave calculation"
+    },
+    {
+      "name": "Can a model fitted to one dip predict another?",
+      "url": "labs/bench.html?lab=model-holdout",
+      "python": "labs/python/model-holdout.py",
+      "evidence": "Illustrative Python model with independent Octave calculation"
+    },
+    {
+      "name": "Forced oscillation or negative damping?",
+      "url": "labs/bench.html?lab=ringdown",
+      "python": "labs/python/ringdown.py",
+      "evidence": "Illustrative Python model with independent Octave calculation"
+    },
+    {
+      "name": "How long can cooling demand be reduced?",
+      "url": "labs/bench.html?lab=cooling-shift",
+      "python": "labs/python/cooling-shift.py",
+      "evidence": "Illustrative Python model with independent Octave calculation"
     }
   ],
   "field_studies": "studies.html",
   "public_url": "https://mshams8.github.io/data-center-grid-integration/",
-  "lastReviewed": "2026-12-16",
+  "lastReviewed": "2026-12-18",
   "pdf_pages": 134,
   "public_archive": {
     "edition": "2.0",
@@ -1867,7 +1891,7 @@
   },
   "chapters": 13,
   "lessons": 13,
-  "experiment_count": 26,
+  "experiment_count": 30,
   "additional_resources": [
     {
       "title": "Laboratory catalogue",
