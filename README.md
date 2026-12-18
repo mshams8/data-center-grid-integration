@@ -2,14 +2,14 @@
 
 [Read the book](https://mshams8.github.io/data-center-grid-integration/) · [Take the course](https://mshams8.github.io/data-center-grid-integration/course/) · [Teach](https://mshams8.github.io/data-center-grid-integration/teach/) · [Explore 30 laboratories](https://mshams8.github.io/data-center-grid-integration/labs/) · [Advanced 300 MW connection project](https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html)
 
-Book 2.1 and course 2.4, December 12, 2026. Cite this edition using [10.5281/zenodo.25118687](https://doi.org/10.5281/zenodo.25118687). The same archive includes the complete companion course. [Previous edition on Zenodo](https://doi.org/10.5281/zenodo.25026207).
+Book 2.2 and course 2.5, December 18, 2026. Cite this edition using [10.5281/zenodo.25368519](https://doi.org/10.5281/zenodo.25368519). The same archive includes the complete companion course. [Previous edition on Zenodo](https://doi.org/10.5281/zenodo.25118687).
 
-The live web edition adds an [interactive Virginia event replay](chapter-03.html#event-investigation) and sensitivity model. The deposited PDF and offline archive retain the original edition.
+The new edition includes an [interactive Virginia event replay](chapter-03.html#event-investigation) and sensitivity model. The 144-page PDF links all 30 experiments and Python files on pages 135–136.
 
 © Mohamed Shamseldein. All rights reserved for original material. The Dominion Energy load-return slide appears with permission in the book only. Source publications and third-party components retain their own terms. [Skulpt licence](assets/Skulpt-LICENSE.txt).
 
 ## Disturbance investigations
 
-The December 16 online supplement adds three [interactive studies](labs/index.html) with Python downloads. The archived December 12 release remains unchanged.
+The December 16 online supplement adds three [interactive studies](labs/index.html) with Python downloads.
 
-The December 18 online supplement includes four additional studies and a [reproducible Octave check](research/operating-cases/). The archive remains unchanged.
+The December 18 online supplement includes four additional studies and a [reproducible Octave check](research/operating-cases/).
