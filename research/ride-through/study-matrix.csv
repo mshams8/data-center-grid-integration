@@ -1,0 +1,10 @@
+Case,Status,Change,Hold fixed,Measure,Decision criterion,Result,Next action
+REF,Simulated,Native balanced dip,DC_EMT_demo 10 us,Retention over 5.4 to 5.9 s,Descriptive only,21.045%,Compare 5 us
+STEP,Simulated,5 us,Same model and clock,Mode times,Within one 100 us sample,Same transitions,Check other extrema separately
+BASE,Proposed,No disturbance,Initial state and load,Drift and balance,Set before running,,
+3PH,Proposed,Depth and duration,Initial state and load,PCC V P Q and current,Set before running,,
+SLG,Proposed,Ground fault and sequence network,Initial state and load,Phase pickup,Set before running,,
+LL,Proposed,Line-to-line fault,Initial state and load,DC ripple and protection,Set before running,,
+SWELL,Proposed,Post-clearing topology,Initial state and load,Overvoltage and second transfer,Set before running,,
+MULTI,Proposed,Repeated dips without reset,Initial state and load,Stored energy and counter,Set before running,,
+MIT,Proposed,Change mitigation only,Initial state and load,Retained MW and return,Set before running,,

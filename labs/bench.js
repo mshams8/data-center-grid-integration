@@ -28,7 +28,24 @@
   const reference=document.createElement("a");reference.href=cfg.reading[1];reference.textContent=cfg.reading[0];
   el("back").append(" · ",reference);
   el("download").href="python/"+id+".py"; el("code").value=cfg.source_code;
+  if(['dip-envelope','source-recovery','repeat-reserve','retain-import'].includes(id)){
+    const note=document.createElement('p');
+    note.textContent=({'dip-envelope':'Dot = selected dip. The line shows timer expiry. No cessation to the left of the minimum timer or at 0.80 pu and above.','source-recovery':'Dashed line = chosen voltage target. Check it at one second and after full current returns.','repeat-reserve':'Falling segments supply IT. Rising segments restore reserve between dips.','retain-import':'Solid = retained input. Dashed = full cessation. CSV reports the retained case.'})[id];
+    el('plot').after(note);
+  }
   const view = window.studyPanel(id,cfg);
+  if(id==='retain-import'){
+    const output=document.createElement('p');
+    output.setAttribute('aria-live','polite');
+    el('plot').after(output);
+    view.clear=()=>output.replaceChildren();
+    view.draw=(p,result)=>{
+      if(el('code').value.trim()!==cfg.source_code.trim())return;
+      const v=Math.min(1,p.voltage_pu+p.support_pu);
+      const active=(result.metrics["Campus during dip (MW)"]-20)/(80*v);
+      output.textContent='During the dip, the UPS draws '+Math.hypot(active,p.reactive_pu).toFixed(3)+' pu current at '+v.toFixed(2)+' pu voltage. The battery supplies '+result.metrics["Battery peak (MW)"].toFixed(1)+' MW and then ramps down to zero. Check both current and energy limits.';
+    };
+  }
   const form=el("fields"), exportBtn=el("export"), controls={};
   for (const [name,label,min,max,step,value] of cfg.fields) {
     const wrap=document.createElement("label");wrap.textContent=label;
@@ -62,6 +79,9 @@
     svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.setAttribute("role","img");svg.setAttribute("aria-label",cfg.unit[1]+" versus "+cfg.unit[0]+". Numerical data are available in the CSV.");
     const xs=series.map(p=>p[0]),ys=series.filter(p=>p[1]!==null).map(p=>p[1]);
     let baseline;
+    if(id==='dip-envelope'){xs.push(0);ys.push(0,1)}
+    if(id==='source-recovery')baseline=()=>params.threshold_pu;
+    if(id==='retain-import')baseline=x=>x<0?100:20+80*Math.min(1,Math.max(0,x-params.duration_ms/1000)/params.return_s);
     if(id==='storage-coordination')baseline=x=>params.swing_MW*Math.sin(2*Math.PI*params.frequency_Hz*x);
     if(id==='import-recovery')baseline=x=>x<0 ? 100 : 100-(80-params.retained_MW)*Math.max(0,1-Math.max(0,x-.2-params.hold_s)/params.return_s);
     if(id==="recovery-clock")ys.push(0,100);
@@ -81,7 +101,7 @@
     add("text",{x:(l+w-r)/2,y:h-18,"text-anchor":"middle","font-size":14},cfg.unit[0]);
     add("text",{transform:"translate(14 "+(h-b+t)/2+") rotate(-90)","text-anchor":"middle","font-size":13},cfg.unit[1]);
     if(baseline){
-      const xy=xs.map((x,i)=>[x, id==='import-recovery'&&i===1?100:baseline(x)]);
+      const xy=xs.map((x,i)=>[x, ['import-recovery','retain-import'].includes(id)&&i===1?100:baseline(x)]);
       const points=xy.map(([x,y])=>X(x)+','+Y(y)).join(' ');
       add('polyline',{points,fill:'none',stroke:'#9a441e','stroke-width':2.8,'stroke-dasharray':'7 5'});
     }
@@ -104,6 +124,7 @@
     }
     let mark;
     if(id==="weak-grid")mark=[params.load_P_pu,metrics["Voltage at selected load (pu)"]];
+    if(id==="dip-envelope")mark=[params.duration_ms,params.voltage_pu];
     if(id==="risk-deferral")mark=[params.failure_percent,metrics["Expected saving PV (million USD)"]];
     if(id==="dc-hold-up")mark=[metrics["Time to threshold (ms)"],params.initial_V*params.threshold_percent/100];
     if(id==="sampled-spectrum")mark=[metrics["Largest bin (Hz)"],metrics["Apparent peak amplitude (MW)"]];

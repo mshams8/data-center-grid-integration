@@ -1,0 +1,285 @@
+{
+  "labs": {
+    "dip-envelope": {
+      "title": "When does the UPS stop drawing power?",
+      "lesson": "models-and-validation",
+      "chapter": 8,
+      "unit": [
+        "Dip duration (ms)",
+        "Boundary voltage (pu)"
+      ],
+      "fields": [
+        [
+          "voltage_pu",
+          "Retained voltage (pu)",
+          0,
+          1,
+          0.01,
+          0.55
+        ],
+        [
+          "duration_ms",
+          "Dip duration (ms)",
+          10,
+          800,
+          10,
+          270
+        ],
+        [
+          "delay_ms",
+          "Minimum timer (ms)",
+          10,
+          100,
+          10,
+          50
+        ]
+      ],
+      "compare": [
+        "Just clears",
+        {
+          "duration_ms": 260
+        },
+        "Deeper dip",
+        {
+          "voltage_pu": 0.4,
+          "duration_ms": 270
+        }
+      ],
+      "aim": "Predict whether the input timer expires. Move the dip across the curve, then check the boundary itself.",
+      "eq": "For V < 0.80 pu, delay = d + 400 × V ms. At or above 0.80 pu the timer is inactive. Equality in time triggers cessation.",
+      "read": "The curve is the highest voltage that can trigger the timer for each duration. Below it the input ceases. The upper edge at 0.80 pu is excluded. At 0.55 pu and d = 50 ms, clearance at 270 ms is too late.",
+      "limit": "Illustrative logic for a single rectangular dip. The clock starts at dip onset and has no filtering. Cessation refers only to grid input. The battery and server state require separate evidence.",
+      "source": "research/ride-through/#lab31",
+      "source_title": "Ride-through study 31",
+      "null": "Unavailable"
+    },
+    "source-recovery": {
+      "title": "How does grid strength change voltage during recovery?",
+      "lesson": "models-and-validation",
+      "chapter": 8,
+      "unit": [
+        "Time from clearing (s)",
+        "PCC voltage (pu)"
+      ],
+      "fields": [
+        [
+          "strength",
+          "Grid short-circuit MVA / base MVA",
+          2,
+          10,
+          0.5,
+          3
+        ],
+        [
+          "support_pu",
+          "Reactive current injection (pu)",
+          0,
+          0.4,
+          0.05,
+          0
+        ],
+        [
+          "return_s",
+          "Active current ramp (s)",
+          0.1,
+          2,
+          0.1,
+          0.6
+        ],
+        [
+          "threshold_pu",
+          "Voltage to check at 1 s (pu)",
+          0.85,
+          1,
+          0.01,
+          0.95
+        ]
+      ],
+      "compare": [
+        "Weaker source",
+        {
+          "strength": 2
+        },
+        "Inject reactive current",
+        {
+          "support_pu": 0.15
+        }
+      ],
+      "aim": "As active current returns, will the connection voltage fall back below your target? Compare the same demand command on two networks.",
+      "eq": "X = 1 / strength. E rises from 0.85 to 1 pu in 0.4 s. V = √(E² − (X Iₚ)²) + X Iq. Positive Iq supplies reactive power.",
+      "read": "The source recovers first. Active current starts at 0.2 pu and ramps to 1 pu. Slowing the ramp can mask a low final voltage. Compare 1 s with 2 s and check the peak when applying continuous support.",
+      "limit": "Balanced phasor snapshots on a single base. Current follows the local voltage angle. No resistance, converter dynamics or current saturation. A separate device supplies Iq. This is a sensitivity screen, not an EMT result.",
+      "source": "research/ride-through/#lab32",
+      "source_title": "Ride-through study 32",
+      "null": "Unavailable"
+    },
+    "repeat-reserve": {
+      "title": "Will the battery cover the third dip?",
+      "lesson": "models-and-validation",
+      "chapter": 8,
+      "unit": [
+        "Time (s)",
+        "Usable reserve (kWh)"
+      ],
+      "fields": [
+        [
+          "gap_s",
+          "Clear interval between dips (s)",
+          0.1,
+          5,
+          0.1,
+          0.5
+        ],
+        [
+          "duration_ms",
+          "Each of three dips (ms)",
+          100,
+          900,
+          50,
+          450
+        ],
+        [
+          "deficit_MW",
+          "IT shortfall during a dip (MW)",
+          10,
+          80,
+          5,
+          60
+        ],
+        [
+          "reserve_kWh",
+          "Usable fast reserve (kWh)",
+          5,
+          80,
+          1,
+          18
+        ],
+        [
+          "charge_MW",
+          "Net recharge in each gap (MW)",
+          0,
+          10,
+          1,
+          3
+        ]
+      ],
+      "compare": [
+        "Longer gap",
+        {
+          "gap_s": 4
+        },
+        "No recharge",
+        {
+          "charge_MW": 0
+        }
+      ],
+      "aim": "A single event fits within the reserve. Check the third event without resetting the stored energy.",
+      "eq": "Each dip uses deficit × duration / 3.6 kWh, with MW and seconds. Each clear interval restores at most charge × gap / 3.6 kWh.",
+      "read": "Follow the available energy to zero. A positive shortfall means another supply or a reduction in IT load is needed. A reserve that reaches exactly zero at clearance still covers that dip.",
+      "limit": "An illustrative AC-deliverable energy budget with unlimited discharge power and constant recharge after losses. The reserve is the portion allocated to this service. No switching, timer memory, or other backup supply is modeled.",
+      "source": "research/ride-through/#lab33",
+      "source_title": "Ride-through study 33",
+      "null": "Unavailable"
+    },
+    "retain-import": {
+      "title": "Which mitigation preserves grid demand?",
+      "lesson": "models-and-validation",
+      "chapter": 8,
+      "unit": [
+        "Time from dip (s)",
+        "Campus import (MW)"
+      ],
+      "fields": [
+        [
+          "voltage_pu",
+          "UPS input voltage (pu)",
+          0.2,
+          1,
+          0.05,
+          0.5
+        ],
+        [
+          "duration_ms",
+          "Dip length (ms)",
+          100,
+          800,
+          50,
+          300
+        ],
+        [
+          "current_pu",
+          "UPS current ceiling (pu)",
+          1,
+          1.5,
+          0.05,
+          1.2
+        ],
+        [
+          "reactive_pu",
+          "UPS reactive current magnitude (pu)",
+          0,
+          0.8,
+          0.1,
+          0
+        ],
+        [
+          "support_pu",
+          "Voltage uplift at UPS (pu)",
+          0,
+          0.2,
+          0.05,
+          0
+        ],
+        [
+          "return_s",
+          "Return ramp (s)",
+          0.1,
+          1.5,
+          0.1,
+          0.5
+        ]
+      ],
+      "compare": [
+        "Support voltage",
+        {
+          "support_pu": 0.15
+        },
+        "Reserve reactive current",
+        {
+          "reactive_pu": 0.6
+        }
+      ],
+      "aim": "Compare full input cessation with a rectifier that stays active. Both can protect the servers. Which one retains more grid MW?",
+      "eq": "The UPS serves 80 MW on 80 MVA. Active current headroom = √(Imax² − Iq²). UPS input = min(80, 80 × V × headroom). Add 20 MW for cooling.",
+      "read": "Solid teal shows current-limited operation. Rust dashes show full cessation with the same recovery time. The battery supplies the missing IT MW through the dip and linear return. The energy figure excludes later recharge.",
+      "limit": "Unity efficiency, fixed grid-fed cooling, ideal storage, external voltage uplift capped at nominal voltage. Reactive current lasts only during the dip. Voltage is imposed independently of current. Recheck both with the network and protection in PSCAD.",
+      "source": "research/ride-through/#lab34",
+      "source_title": "Ride-through study 34",
+      "null": "Unavailable"
+    }
+  },
+  "groups": {
+    "dip-envelope": "Assessment",
+    "source-recovery": "Assessment",
+    "repeat-reserve": "Facility",
+    "retain-import": "Mitigation"
+  },
+  "readings": {
+    "dip-envelope": [
+      "PSCAD trace replay",
+      "../research/ride-through/#replay"
+    ],
+    "source-recovery": [
+      "PSCAD trace replay",
+      "../research/ride-through/#replay"
+    ],
+    "repeat-reserve": [
+      "PSCAD trace replay",
+      "../research/ride-through/#replay"
+    ],
+    "retain-import": [
+      "PSCAD trace replay",
+      "../research/ride-through/#replay"
+    ]
+  }
+}

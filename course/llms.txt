@@ -73,3 +73,10 @@ Course 2.5. Published online on December 18, 2026.
 - [Can a model fitted to one dip predict another?](../labs/bench.html?lab=model-holdout)
 - [Forced oscillation or negative damping?](../labs/bench.html?lab=ringdown)
 - [How long can cooling demand be reduced?](../labs/bench.html?lab=cooling-shift)
+
+## December 19 online supplement (outside the December 18 DOI archive)
+- [PSCAD ride-through guide and six synchronized traces](../research/ride-through/)
+- [When does the UPS stop drawing power?](../labs/bench.html?lab=dip-envelope)
+- [How does grid strength change voltage during recovery?](../labs/bench.html?lab=source-recovery)
+- [Will the battery cover the third dip?](../labs/bench.html?lab=repeat-reserve)
+- [Which mitigation preserves grid demand?](../labs/bench.html?lab=retain-import)

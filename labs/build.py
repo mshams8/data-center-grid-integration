@@ -162,6 +162,10 @@ studies = json.loads((HERE / "dynamics.json").read_text(encoding="utf8"))
 LABS.update(studies["labs"])
 GROUPS.update(studies["groups"])
 READINGS.update(studies["readings"])
+ride=json.loads((HERE/"ride.json").read_text(encoding="utf8"))
+LABS.update(ride["labs"])
+GROUPS.update(ride["groups"])
+READINGS.update(ride["readings"])
 
 def page(title, body, asset="", script=""):
     canonical="https://mshams8.github.io/data-center-grid-integration/labs/"+("bench.html" if script else "")
@@ -188,12 +192,12 @@ def main():
     for group in ("Facility","Oscillations","Assessment","Mitigation","Validation","Operations","Affordability"):
         links="".join(f'<li><a href="{url}">{escape(title)}</a><small><a href="{method}">Model and ranges</a> · <a href="{script}" download>Python</a></small></li>' for g,title,url,method,script in records if group==g)
         tiles+=f'<section><h2>{group}</h2><ul>{links}</ul></section>'
-    body=f'''<p class="kicker">Engineering labs</p><h1>What changes at the grid connection?</h1><p class="lead">Choose a question, predict an outcome and test it. The {len(records)} labs cover the power path, dynamic response, model evidence and investment decisions.</p><p><a href="../course/assets/Python-experiments.zip" download>Download all {len(records)} Python experiments (ZIP)</a> · <a href="../course/index.html#paths">Choose a learning path</a></p><p><a href="../chapter-03.html#event-investigation">Replay the Virginia disturbance</a> · <a href="../teach/">Teaching plan</a></p><div class="catalog">{tiles}</div>'''
+    body=f'''<p class="kicker">Engineering labs</p><p><a href="../research/ride-through/">PSCAD ride-through guide · experiments 31–34</a></p><h1>What changes at the grid connection?</h1><p class="lead">Choose a question, predict an outcome and test it. The {len(records)} labs cover the power path, dynamic response, model evidence and investment decisions.</p><p><a href="../course/assets/Python-experiments.zip" download>Download all {len(records)} Python experiments (ZIP)</a> · <a href="../course/index.html#paths">Choose a learning path</a></p><p><a href="../chapter-03.html#event-investigation">Replay the Virginia disturbance</a> · <a href="../teach/">Teaching plan</a></p><div class="catalog">{tiles}</div>'''
     (HERE/"index.html").write_text(page("Engineering labs",body),encoding="utf-8")
     data={k:dict(v,reading=READINGS[k],source_code=(HERE/"python"/(k+".py")).read_text(encoding="utf-8").split('if __name__')[0].rstrip()) for k,v in LABS.items()}
     payload=json.dumps(data,ensure_ascii=False).replace("</","<\\/")
     body='''<a href="index.html">All engineering labs</a><p class="kicker">Python workbench</p><h1 id="title">Engineering experiment</h1><p class="lead" id="aim"></p><div id="bench"></div><noscript>Interactive controls require JavaScript. <a href="../course/assets/Python-experiments.zip">Download the standalone Python files</a> to calculate offline.</noscript>'''
-    script=f'<script type="application/json" id="models">{payload}</script><script defer src="disturbance.js"></script><script defer src="study.js"></script><script defer src="bench.js?v=30"></script>'
+    script=f'<script type="application/json" id="models">{payload}</script><script defer src="disturbance.js"></script><script defer src="study.js"></script><script defer src="bench.js?v=34a"></script>'
     (HERE/"bench.html").write_text(page("Interactive engineering workbench",body,script=script),encoding="utf-8")
 
 if __name__=="__main__":

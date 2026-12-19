@@ -1879,6 +1879,30 @@
       "url": "labs/bench.html?lab=cooling-shift",
       "python": "labs/python/cooling-shift.py",
       "evidence": "Illustrative Python model with independent Octave calculation"
+    },
+    {
+      "name": "When does the UPS stop drawing power?",
+      "url": "labs/bench.html?lab=dip-envelope",
+      "python": "labs/python/dip-envelope.py",
+      "evidence": "Teaching calculation checked in GNU Octave. No PSCAD solver runs in the browser."
+    },
+    {
+      "name": "How does grid strength change voltage during recovery?",
+      "url": "labs/bench.html?lab=source-recovery",
+      "python": "labs/python/source-recovery.py",
+      "evidence": "Teaching calculation checked in GNU Octave. No PSCAD solver runs in the browser."
+    },
+    {
+      "name": "Will the battery cover the third dip?",
+      "url": "labs/bench.html?lab=repeat-reserve",
+      "python": "labs/python/repeat-reserve.py",
+      "evidence": "Teaching calculation checked in GNU Octave. No PSCAD solver runs in the browser."
+    },
+    {
+      "name": "Which mitigation preserves grid demand?",
+      "url": "labs/bench.html?lab=retain-import",
+      "python": "labs/python/retain-import.py",
+      "evidence": "Teaching calculation checked in GNU Octave. No PSCAD solver runs in the browser."
     }
   ],
   "field_studies": "studies.html",
@@ -1891,7 +1915,7 @@
   },
   "chapters": 13,
   "lessons": 13,
-  "experiment_count": 30,
+  "experiment_count": 34,
   "additional_resources": [
     {
       "title": "Laboratory catalogue",
@@ -1992,10 +2016,36 @@
     {
       "title": "Advanced capstone reference solution",
       "url": "course/capstone-data/solution.html"
+    },
+    {
+      "title": "When does the UPS stop drawing power?",
+      "url": "labs/bench.html?lab=dip-envelope"
+    },
+    {
+      "title": "How does grid strength change voltage during recovery?",
+      "url": "labs/bench.html?lab=source-recovery"
+    },
+    {
+      "title": "Will the battery cover the third dip?",
+      "url": "labs/bench.html?lab=repeat-reserve"
+    },
+    {
+      "title": "Which mitigation preserves grid demand?",
+      "url": "labs/bench.html?lab=retain-import"
     }
   ],
   "edition_doi": "10.5281/zenodo.25368519",
   "datePublished": "2026-12-18",
   "base_url": "https://mshams8.github.io/data-center-grid-integration/",
-  "archive_doi": "10.5281/zenodo.25368519"
+  "archive_doi": "10.5281/zenodo.25368519",
+  "online_supplement": {
+    "title": "Assessing data center ride-through in PSCAD",
+    "url": "research/ride-through/",
+    "pdf": "research/ride-through/PSCAD-ride-through.pdf",
+    "combined_pdf": "research/ride-through/Book-with-PSCAD-guide.pdf",
+    "kit": "research/ride-through/ride-through-kit.zip",
+    "date": "2026-12-19",
+    "archive_experiments": 30,
+    "archive_includes_supplement": false
+  }
 }
