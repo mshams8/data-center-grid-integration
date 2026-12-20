@@ -1,0 +1,51 @@
+The same load takes a little over a second to recover. Would you accept it? The answer depends on which clock you're actually using.
+
+Let's build two rows of a test matrix. Put the source and date in the first column. Then add the voltage condition, the measurement point, and the recovery target.
+
+These are small teaching models. The signal equations are built into the block. The point is to learn the measurement before using a detailed plant model.
+
+Open a working copy of the project shown here. Hold down Control and press the letter O. Check the name on the active tab.
+
+Select Project on the ribbon. The run duration is five seconds. There are two other settings here that are easy to mix up.
+
+The simulation advances every fifty microseconds. We save every tenth point, so the plot step is five hundred microseconds.
+
+Find the block on the left. Double click it to see the study setting. For this first run, leave the value as shown.
+
+Here the voltage signal is prescribed. In a network study, record the delivered voltage at the connection point as well. Don't start a clock from the fault switch alone.
+
+Set the import ramp to one and a half seconds. That setting describes the entire climb back to full demand. We're looking for an earlier point on that climb.
+
+At one second the voltage falls to point four five per unit. Demand drops to twenty percent of its starting value. Which instant starts our recovery clock?
+
+Select Home. Look for the green triangle marked Run. Click once, and wait for the simulation to finish.
+
+Check the build messages. If the graph only shows the first second, select the graph and press the X key to fit the time axis.
+
+To repeat the measurement yourself, open the index file in the build folder. Match each channel by name. The order can change when you rebuild.
+
+The first column of the output file is time in seconds. The next columns follow that index, even when the order on screen looks different.
+
+Here are the four signals from that run. Watch the time cursor and read the values on the right.
+
+Voltage returns at one point one two seconds. Put the first cursor there. Starting at fault inception would add a hundred and twenty milliseconds to the result.
+
+At the second cursor, one second later, we're only at seventy three percent. Keep going to the first sample that reaches ninety percent.
+
+We have to regain seventy out of eighty percentage points. That's seven eighths of the ramp. Multiply by one and a half and you get about one point three one seconds.
+
+For this deep voltage dip, the Southwest Power Pool manual gives a default of one second. Check the weak grid provision and any exceptions.
+
+Now look at the Texas guide. The ordinary two second check gives a different answer. Keep the special stabilization scheme on a different row.
+
+Save the output and index files in a baseline folder. Then change just one setting and run again. Otherwise you could overwrite your first result.
+
+Try a ramp lasting one second. How soon will demand reach ninety percent? Mark the crossing before you look at the answer.
+
+Read across from ninety percent. Both ramps start at the same time. The shorter ramp crosses the target before the first deadline.
+
+Seven eighths of a second is eight hundred and seventy five milliseconds. Now both timing comparisons are inside their windows.
+
+I would report the two timing results, and leave compliance open. We still need the applicable profile, the project scope, and evidence from the actual load.
+
+Next we'll see how the voltage measurement itself can hide a deep dip on one phase.

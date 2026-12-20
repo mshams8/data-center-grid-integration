@@ -1,0 +1,272 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:03.830
+The first dip clears
+and demand starts coming back.
+
+2
+00:00:03.830 --> 00:00:09.340
+What happens if another fault arrives
+before the load has finished returning?
+
+3
+00:00:10.180 --> 00:00:14.260
+We'll compare two histories
+inside the same run.
+
+4
+00:00:14.260 --> 00:00:18.680
+One branch sees a single
+dip and the other sees two.
+
+5
+00:00:18.680 --> 00:00:21.740
+The recovery settings are identical.
+
+6
+00:00:22.580 --> 00:00:25.530
+Open a working copy
+of the project shown here.
+
+7
+00:00:25.530 --> 00:00:30.340
+Hold down Control and press the letter
+O. Check the name on the active tab.
+
+8
+00:00:31.180 --> 00:00:35.158
+Select Project on the ribbon.
+The run duration is five seconds.
+
+9
+00:00:35.158 --> 00:00:38.820
+There are two other settings
+here that are easy to mix up.
+
+10
+00:00:39.580 --> 00:00:43.966
+The simulation advances
+every fifty microseconds.
+
+11
+00:00:43.966 --> 00:00:50.500
+We save every tenth point, so the plot
+step is five hundred microseconds.
+
+12
+00:00:51.380 --> 00:00:56.706
+Find the block on the left. Double
+click it to see the study setting.
+
+13
+00:00:56.706 --> 00:01:00.180
+For this first run,
+leave the value as shown.
+
+14
+00:01:00.980 --> 00:01:03.665
+The second dip starts at two seconds.
+
+15
+00:01:03.665 --> 00:01:09.180
+This is an absolute time on the plot.
+The dead time between dips is shorter.
+
+16
+00:01:09.980 --> 00:01:13.231
+The voltage steps down
+at one second and rebounds
+
+17
+00:01:13.231 --> 00:01:15.884
+above nominal when the first dip clears.
+
+18
+00:01:15.884 --> 00:01:20.860
+Here the swell is deliberately too
+short to change our programmed response.
+
+19
+00:01:21.780 --> 00:01:25.369
+Watch the two demand traces
+as we approach the second dip.
+
+20
+00:01:25.369 --> 00:01:28.340
+How much of the original
+demand is already back?
+
+21
+00:01:31.780 --> 00:01:36.205
+Select Home. Look for
+the green triangle marked Run.
+
+22
+00:01:36.205 --> 00:01:40.460
+Click once, and wait for
+the simulation to finish.
+
+23
+00:01:41.380 --> 00:01:45.561
+Check the build messages. If
+the graph only shows the first second,
+
+24
+00:01:45.561 --> 00:01:49.180
+select the graph and press
+the X key to fit the time axis.
+
+25
+00:01:49.980 --> 00:01:55.889
+To repeat the measurement yourself,
+open the index file in the build folder.
+
+26
+00:01:55.889 --> 00:02:01.020
+Match each channel by name. The
+order can change when you rebuild.
+
+27
+00:02:01.780 --> 00:02:05.760
+The first column of the output
+file is time in seconds. The next
+
+28
+00:02:05.760 --> 00:02:10.300
+columns follow that index, even when
+the order on screen looks different.
+
+29
+00:02:11.180 --> 00:02:14.262
+Here are the four signals from that run.
+
+30
+00:02:14.262 --> 00:02:18.500
+Watch the time cursor and read
+the values on the right.
+
+31
+00:02:19.380 --> 00:02:24.389
+The first ramp starts at one point two
+seconds. Eight tenths of a second later,
+
+32
+00:02:24.389 --> 00:02:28.700
+we're two thirds of the way up
+a ramp lasting one point two seconds.
+
+33
+00:02:29.580 --> 00:02:32.943
+About seventy three percent
+of demand has returned.
+
+34
+00:02:32.943 --> 00:02:35.646
+Now watch the second
+voltage disturbance.
+
+35
+00:02:35.646 --> 00:02:38.020
+Demand drops back to twenty percent.
+
+36
+00:02:38.780 --> 00:02:42.226
+Subtract the repeated case
+from the single event.
+
+37
+00:02:42.226 --> 00:02:44.827
+The largest gap comes a little later,
+
+38
+00:02:44.827 --> 00:02:49.820
+because the single event case keeps
+climbing while the other one waits.
+
+39
+00:02:50.580 --> 00:02:55.523
+At two point two seconds, the gap is
+about sixty seven percentage points.
+
+40
+00:02:55.523 --> 00:02:59.180
+The two traces meet again
+at three point four seconds.
+
+41
+00:02:59.980 --> 00:03:03.196
+NERC discusses disturbance performance.
+
+42
+00:03:03.196 --> 00:03:08.309
+For an actual reclosing study,
+preserve the protection timers,
+
+43
+00:03:08.309 --> 00:03:13.340
+stored energy, and restart logic
+through the entire sequence.
+
+44
+00:03:14.180 --> 00:03:18.361
+Save the output and index
+files in a baseline folder.
+
+45
+00:03:18.361 --> 00:03:21.753
+Then change just one
+setting and run again.
+
+46
+00:03:21.753 --> 00:03:25.540
+Otherwise you could
+overwrite your first result.
+
+47
+00:03:26.380 --> 00:03:28.857
+Move the second dip to three seconds.
+
+48
+00:03:28.857 --> 00:03:32.540
+What happens to the demand
+immediately before that dip?
+
+49
+00:03:35.980 --> 00:03:41.272
+Look just before three seconds. The
+later dip hits a fully restored load.
+
+50
+00:03:41.272 --> 00:03:44.100
+That changes the size of the next drop.
+
+51
+00:03:44.980 --> 00:03:49.196
+This time the load is fully
+restored before the second fault.
+
+52
+00:03:49.196 --> 00:03:54.380
+Now we lose eighty percentage points.
+More recovery can mean a larger loss.
+
+53
+00:03:55.180 --> 00:03:59.791
+Here the restart is prescribed. Test
+the overvoltage on its own, then repeat
+
+54
+00:03:59.791 --> 00:04:04.220
+the entire sequence with realistic
+controls and check the charging power.
+
+55
+00:04:04.980 --> 00:04:07.758
+That's voltage. Can
+we get a large drop in
+
+56
+00:04:07.758 --> 00:04:11.660
+consumption if voltage is fine
+and the breaker never opens?

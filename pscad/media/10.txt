@@ -1,0 +1,49 @@
+Here's a growing oscillation without a rotating shaft. How could a change in converter controls reverse the trend?
+
+We'll use a series circuit to illustrate one mechanism behind subsynchronous control interaction. An inductor and a capacitor exchange energy. Resistance determines whether that energy fades.
+
+These are small teaching models. The signal equations are built into the block. The point is to learn the measurement before using a detailed plant model.
+
+Open a working copy of the project shown here. Hold down Control and press the letter O. Check the name on the active tab.
+
+Select Project on the ribbon. The run duration is five seconds. There are two other settings here that are easy to mix up.
+
+The simulation advances every fifty microseconds. We save every tenth point, so the plot step is five hundred microseconds.
+
+Find the block on the left. Double click it to see the study setting. For this first run, leave the value as shown.
+
+The passive resistance is point two ohms. Our controller contributes an incremental resistance of minus point two one ohms near this mode.
+
+Use the sign convention of current entering the load. Add those contributions in series. With ten millihenries and four millifarads, the natural frequency is about twenty five hertz.
+
+The controller cancels just a little more than the circuit loses. Will that small difference matter over four seconds?
+
+Select Home. Look for the green triangle marked Run. Click once, and wait for the simulation to finish.
+
+Check the build messages. If the graph only shows the first second, select the graph and press the X key to fit the time axis.
+
+To repeat the measurement yourself, open the index file in the build folder. Match each channel by name. The order can change when you rebuild.
+
+Here are the four signals from that run. Watch the time cursor and read the values on the right.
+
+Start with the resistance channel. The total is minus one hundredth of an ohm. The growth rate is minus that total divided by twice the inductance.
+
+That gives positive point five per second. The current starts its free response at one second with an envelope of ten milliamps.
+
+At three seconds the envelope has grown by a factor of about two point seven. At five seconds it's almost seventy four milliamps.
+
+Check the period between two adjacent positive peaks. It's about forty milliseconds. The oscillation frequency and the growth rate tell us different things.
+
+This is a closed form circuit response. Real converter impedance varies with frequency, operating point and the reference frame. A single resistance cannot capture all of that.
+
+Save the output and index files in a baseline folder. Then change just one setting and run again. Otherwise you could overwrite your first result.
+
+Change the control contribution to minus point one nine ohms. Before you run it, predict the sign of the total resistance.
+
+At the start, both curves read ten milliamps. Look at them four seconds later. The sign of the net resistance makes all the difference.
+
+Now the net resistance is positive. The oscillation decays at half a unit per second. Four seconds after release the envelope is about one point four milliamps.
+
+For a converter study, verify the separate subsystems, scan both axes at the interface, check the stability criterion and confirm the critical cases in EMT.
+
+We changed damping here. In the next study we'll reduce the size of the driving signal instead.

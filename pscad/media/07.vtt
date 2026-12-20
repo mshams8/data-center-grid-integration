@@ -1,0 +1,257 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:03.454
+The breaker is closed
+for the entire test.
+
+2
+00:00:03.454 --> 00:00:08.364
+At the same time, three quarters
+of the grid demand disappears.
+
+3
+00:00:08.364 --> 00:00:10.780
+Let's see how both can be true.
+
+4
+00:00:11.580 --> 00:00:15.653
+We'll apply a frequency command
+to a simplified transfer rule.
+
+5
+00:00:15.653 --> 00:00:20.580
+The breaker status and the power drawn
+by the load are independent outputs.
+
+6
+00:00:21.380 --> 00:00:24.330
+Open a working copy
+of the project shown here.
+
+7
+00:00:24.330 --> 00:00:29.140
+Hold down Control and press the letter
+O. Check the name on the active tab.
+
+8
+00:00:29.980 --> 00:00:33.958
+Select Project on the ribbon.
+The run duration is five seconds.
+
+9
+00:00:33.958 --> 00:00:37.620
+There are two other settings
+here that are easy to mix up.
+
+10
+00:00:38.380 --> 00:00:42.766
+The simulation advances
+every fifty microseconds.
+
+11
+00:00:42.766 --> 00:00:49.300
+We save every tenth point, so the plot
+step is five hundred microseconds.
+
+12
+00:00:50.180 --> 00:00:55.506
+Find the block on the left. Double
+click it to see the study setting.
+
+13
+00:00:55.506 --> 00:00:58.980
+For this first run,
+leave the value as shown.
+
+14
+00:00:59.780 --> 00:01:05.653
+Set the low point to fifty eight
+and a half hertz. We start at sixty,
+
+15
+00:01:05.653 --> 00:01:11.100
+ramp down for one second, hold
+for one second, and ramp back up.
+
+16
+00:01:11.980 --> 00:01:15.371
+Our transfer threshold
+is fifty nine hertz.
+
+17
+00:01:15.371 --> 00:01:20.181
+Below it, the grid supplies
+a quarter of the original demand.
+
+18
+00:01:20.181 --> 00:01:23.020
+This is an invented control setting.
+
+19
+00:01:23.780 --> 00:01:25.761
+Which signal will change first,
+
+20
+00:01:25.761 --> 00:01:28.700
+the frequency slope or
+the power at the meter?
+
+21
+00:01:32.180 --> 00:01:36.605
+Select Home. Look for
+the green triangle marked Run.
+
+22
+00:01:36.605 --> 00:01:40.860
+Click once, and wait for
+the simulation to finish.
+
+23
+00:01:41.780 --> 00:01:45.961
+Check the build messages. If
+the graph only shows the first second,
+
+24
+00:01:45.961 --> 00:01:49.580
+select the graph and press
+the X key to fit the time axis.
+
+25
+00:01:50.380 --> 00:01:56.289
+To repeat the measurement yourself,
+open the index file in the build folder.
+
+26
+00:01:56.289 --> 00:02:01.420
+Match each channel by name. The
+order can change when you rebuild.
+
+27
+00:02:02.180 --> 00:02:05.262
+Here are the four signals from that run.
+
+28
+00:02:05.262 --> 00:02:09.500
+Watch the time cursor and read
+the values on the right.
+
+29
+00:02:10.380 --> 00:02:14.940
+At one second, frequency starts
+falling. The slope is minus
+
+30
+00:02:14.940 --> 00:02:20.660
+one and a half hertz per second. That's
+the rate of change of the command.
+
+31
+00:02:21.580 --> 00:02:25.958
+It takes two thirds of a second
+to lose one hertz. Just after
+
+32
+00:02:25.958 --> 00:02:31.340
+that crossing the import falls, even
+though the breaker trace stays at one.
+
+33
+00:02:32.180 --> 00:02:38.735
+Look at the flat section. Frequency
+is still low, but the slope is zero.
+
+34
+00:02:38.735 --> 00:02:44.380
+A rate relay and an underfrequency
+relay need different tests.
+
+35
+00:02:45.180 --> 00:02:49.143
+On the way back up, the load
+returns when the command reaches
+
+36
+00:02:49.143 --> 00:02:53.820
+fifty nine hertz. Our simple rule has
+no dead band and no restart timer.
+
+37
+00:02:54.580 --> 00:02:59.056
+Look at the time bands in the Texas
+guide. Five seconds of data cannot
+
+38
+00:02:59.056 --> 00:03:03.980
+establish sustained performance over
+several minutes. Check the duration too.
+
+39
+00:03:04.780 --> 00:03:08.961
+Save the output and index
+files in a baseline folder.
+
+40
+00:03:08.961 --> 00:03:12.353
+Then change just one
+setting and run again.
+
+41
+00:03:12.353 --> 00:03:16.140
+Otherwise you could
+overwrite your first result.
+
+42
+00:03:16.980 --> 00:03:20.338
+Raise the low point to fifty
+nine and a half hertz.
+
+43
+00:03:20.338 --> 00:03:23.300
+Predict both the slope
+and the lowest import.
+
+44
+00:03:26.780 --> 00:03:31.297
+The yellow trace never falls
+below the transfer threshold.
+
+45
+00:03:31.297 --> 00:03:37.060
+Check the import channel as well. The
+breaker alone tells you very little.
+
+46
+00:03:37.980 --> 00:03:42.755
+The downward slope is now half
+a hertz per second in magnitude.
+
+47
+00:03:42.755 --> 00:03:48.060
+We never cross the threshold, so
+demand remains at its starting value.
+
+48
+00:03:48.980 --> 00:03:52.883
+For an equipment assessment, use
+a phase continuous voltage source.
+
+49
+00:03:52.883 --> 00:03:55.679
+Compare its command with
+the measured frequency,
+
+50
+00:03:55.679 --> 00:03:58.300
+including the estimator
+window and filtering.
+
+51
+00:03:59.180 --> 00:04:01.872
+Keep the breaker trace,
+but add active power.
+
+52
+00:04:01.872 --> 00:04:06.300
+Next we'll look at demand that swings
+repeatedly instead of dropping once.

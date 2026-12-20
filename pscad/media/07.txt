@@ -1,0 +1,47 @@
+The breaker is closed for the entire test. At the same time, three quarters of the grid demand disappears. Let's see how both can be true.
+
+We'll apply a frequency command to a simplified transfer rule. The breaker status and the power drawn by the load are independent outputs.
+
+Open a working copy of the project shown here. Hold down Control and press the letter O. Check the name on the active tab.
+
+Select Project on the ribbon. The run duration is five seconds. There are two other settings here that are easy to mix up.
+
+The simulation advances every fifty microseconds. We save every tenth point, so the plot step is five hundred microseconds.
+
+Find the block on the left. Double click it to see the study setting. For this first run, leave the value as shown.
+
+Set the low point to fifty eight and a half hertz. We start at sixty, ramp down for one second, hold for one second, and ramp back up.
+
+Our transfer threshold is fifty nine hertz. Below it, the grid supplies a quarter of the original demand. This is an invented control setting.
+
+Which signal will change first, the frequency slope or the power at the meter?
+
+Select Home. Look for the green triangle marked Run. Click once, and wait for the simulation to finish.
+
+Check the build messages. If the graph only shows the first second, select the graph and press the X key to fit the time axis.
+
+To repeat the measurement yourself, open the index file in the build folder. Match each channel by name. The order can change when you rebuild.
+
+Here are the four signals from that run. Watch the time cursor and read the values on the right.
+
+At one second, frequency starts falling. The slope is minus one and a half hertz per second. That's the rate of change of the command.
+
+It takes two thirds of a second to lose one hertz. Just after that crossing the import falls, even though the breaker trace stays at one.
+
+Look at the flat section. Frequency is still low, but the slope is zero. A rate relay and an underfrequency relay need different tests.
+
+On the way back up, the load returns when the command reaches fifty nine hertz. Our simple rule has no dead band and no restart timer.
+
+Look at the time bands in the Texas guide. Five seconds of data cannot establish sustained performance over several minutes. Check the duration too.
+
+Save the output and index files in a baseline folder. Then change just one setting and run again. Otherwise you could overwrite your first result.
+
+Raise the low point to fifty nine and a half hertz. Predict both the slope and the lowest import.
+
+The yellow trace never falls below the transfer threshold. Check the import channel as well. The breaker alone tells you very little.
+
+The downward slope is now half a hertz per second in magnitude. We never cross the threshold, so demand remains at its starting value.
+
+For an equipment assessment, use a phase continuous voltage source. Compare its command with the measured frequency, including the estimator window and filtering.
+
+Keep the breaker trace, but add active power. Next we'll look at demand that swings repeatedly instead of dropping once.

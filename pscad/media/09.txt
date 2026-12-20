@@ -1,0 +1,49 @@
+The generator speed looks almost steady. Could two sections of the shaft still be twisting against each other? Let's measure the difference between them.
+
+In subsynchronous torsional interaction, electrical torque can add energy to a mechanical mode. We'll examine the signature of that interaction with one assumed mode.
+
+These are small teaching models. The signal equations are built into the block. The point is to learn the measurement before using a detailed plant model.
+
+Open a working copy of the project shown here. Hold down Control and press the letter O. Check the name on the active tab.
+
+Select Project on the ribbon. The run duration is five seconds. There are two other settings here that are easy to mix up.
+
+The simulation advances every fifty microseconds. We save every tenth point, so the plot step is five hundred microseconds.
+
+Find the block on the left. Double click it to see the study setting. For this first run, leave the value as shown.
+
+Think of two rotating masses linked by an elastic shaft. Relative twist is the difference in their angles. Relative speed is the rate of change of that twist.
+
+Set the net decay rate to minus point two per second. The minus sign matters. The block uses the negative of this number in the exponent.
+
+At sixteen hertz, one cycle takes just over sixty milliseconds. Do you expect the largest elastic torque at maximum twist, or at maximum relative speed?
+
+Select Home. Look for the green triangle marked Run. Click once, and wait for the simulation to finish.
+
+Check the build messages. If the graph only shows the first second, select the graph and press the X key to fit the time axis.
+
+To repeat the measurement yourself, open the index file in the build folder. Match each channel by name. The order can change when you rebuild.
+
+Here are the four signals from that run. Watch the time cursor and read the values on the right.
+
+At one second we start the free response. Our elastic torque is stiffness times twist. On their own normalized scales, those two curves coincide.
+
+Relative speed is nearly a quarter cycle away. Near maximum twist the speed difference is close to zero. A single speed measurement can miss the picture.
+
+Compare the envelope at one and four seconds. It grows from one to about one point eight two. That's three seconds of growth.
+
+Take the natural log of the ratio and divide by three. The growth rate is positive point two per second. That's the opposite sign to the decay setting.
+
+Here the growth is an input assumption. It cannot identify the equipment responsible, establish fatigue life, or tell us the torque in a real coupling.
+
+Save the output and index files in a baseline folder. Then change just one setting and run again. Otherwise you could overwrite your first result.
+
+Reverse the sign of the decay setting to positive point two. Keep the same disturbance and compare the same two times.
+
+Read the two curves at four seconds. Both started at one. We changed only the sign of the decay setting.
+
+The envelope now falls to about point five five. The natural frequency barely tells these cases apart. The direction of energy exchange does.
+
+For a plant assessment, obtain the validated shaft model, section stiffnesses, inertias and damping. Match the operating point and compare electrical torque with each shaft torque.
+
+Next we'll remove the shaft entirely. Can an electrical interaction produce a similar growing signal?

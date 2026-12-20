@@ -1,0 +1,51 @@
+The meter reaches ninety megawatts and then overshoots the import limit. Would you recommend connecting this site? Let’s look at the whole record.
+
+In this exercise, the campus needs a hundred megawatts. The agreed import ceiling is a hundred and five. That leaves five megawatts for charging at full load.
+
+Open a working copy of the project shown here. Hold down Control and press the letter O. Check the name on the active tab.
+
+Select Project on the ribbon. The run duration is five seconds. There are two other settings here that are easy to mix up.
+
+The simulation advances every fifty microseconds. We save every tenth point, so the plot step is five hundred microseconds.
+
+Find the block on the left. Double click it to see the study setting. For this first run, leave the value as shown.
+
+During the dip, the grid supplies sixty megawatts for a fifth of a second. Storage covers the gap. Then the grid contribution ramps back over one second.
+
+Start with ten megawatts of charging. We'll score three things separately. Recovery time, maximum import, and the energy still missing at the end.
+
+Which limit would you expect to catch a problem if you stopped the simulation as soon as the load reached ninety percent?
+
+Select Home. Look for the green triangle marked Run. Click once, and wait for the simulation to finish.
+
+Check the build messages. If the graph only shows the first second, select the graph and press the X key to fit the time axis.
+
+To repeat the measurement yourself, open the index file in the build folder. Match each channel by name. The order can change when you rebuild.
+
+The first column of the output file is time in seconds. The next columns follow that index, even when the order on screen looks different.
+
+Here are the four signals from that run. Watch the time cursor and read the values on the right.
+
+The ramp starts at one point two seconds. To reach ninety megawatts we need thirty of the missing forty. That's three quarters of the ramp.
+
+At one point nine five seconds the site reaches the target. But keep watching. Charging begins when the original demand has fully returned.
+
+The meter now reads a hundred and ten megawatts. That's five above our illustrative limit, for one point eight seconds.
+
+The initial rectangle represents eight megajoules. The triangle adds another twenty. Storage has delivered twenty eight megajoules.
+
+Charging at ten megawatts for one point eight seconds only returns eighteen megajoules. Even before losses, we're ten megajoules short.
+
+Save the output and index files in a baseline folder. Then change just one setting and run again. Otherwise you could overwrite your first result.
+
+Reduce the charging power to five megawatts. Keep the same stop time and check the peak and the energy balance again.
+
+Look at the area above a hundred megawatts. With half the power and the same charging time, we get only half the energy back.
+
+The meter reaches the ceiling without exceeding it. But only nine megajoules come back. At five megawatts, full replacement would take five point six seconds of charging.
+
+Before you move on, save both outputs under different names. Record the setting, the time window, and the observation that changed your mind.
+
+My recommendation is to limit charging, extend the charging window and repeat the disturbance with realistic losses and reserve. Keep approval open until the retest is documented.
+
+Save the profile, model version, meter location and results. The next engineer should be able to reproduce your decision and see exactly what still needs testing.

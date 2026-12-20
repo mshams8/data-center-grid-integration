@@ -1,0 +1,47 @@
+The grid sees a smaller power swing. Does that mean a small battery converter will do the job? There's a phase shift hiding in that question.
+
+Start with a hundred megawatts of demand. A repeating workload adds and subtracts ten megawatts twice every second.
+
+Open a working copy of the project shown here. Hold down Control and press the letter O. Check the name on the active tab.
+
+Select Project on the ribbon. The run duration is five seconds. There are two other settings here that are easy to mix up.
+
+The simulation advances every fifty microseconds. We save every tenth point, so the plot step is five hundred microseconds.
+
+Find the block on the left. Double click it to see the study setting. For this first run, leave the value as shown.
+
+We're using the steady state response of a first order filter. Set the time constant to one tenth of a second. The grid follows the filtered command.
+
+The buffer supplies the difference between the load and the grid. Positive power is discharge. Negative power means the buffer is absorbing energy.
+
+If the grid swing falls from ten to about six megawatts, would a four megawatt buffer be enough?
+
+Select Home. Look for the green triangle marked Run. Click once, and wait for the simulation to finish.
+
+Check the build messages. If the graph only shows the first second, select the graph and press the X key to fit the time axis.
+
+To repeat the measurement yourself, open the index file in the build folder. Match each channel by name. The order can change when you rebuild.
+
+Here are the four signals from that run. Watch the time cursor and read the values on the right.
+
+Read the workload and grid peaks. The grid amplitude is about six point two three megawatts. The peaks occur at different times.
+
+The gain is one divided by the square root of one plus the squared product of angular frequency and time constant. That gives about point six two.
+
+The grid wave also lags by about fifty two degrees. Subtract the signals at the same instant. Subtracting their peak heights misses that delay.
+
+The buffer delivers about seven point eight two megawatts at its peak. Over the discharge half cycle, that works out to about one and a quarter megajoules.
+
+That's about a third of a kilowatt hour of usable swing in this ideal cycle. A small energy swing can still demand a large converter.
+
+Save the output and index files in a baseline folder. Then change just one setting and run again. Otherwise you could overwrite your first result.
+
+Double the time constant to two tenths of a second. What happens to the swings at the grid and at the buffer?
+
+Compare the buffer peaks. Smoother demand at the meter actually requires more power from storage. Check both directions.
+
+Now we see about three point seven megawatts of variation on the grid side. Storage handles about nine point three megawatts. That's a bigger job for the converter.
+
+Check current limits, losses, reserve and state of charge. Reactive support alone cannot supply this active power. And smoothing the input doesn't prove better damping.
+
+There's another catch. What happens at the meter when the battery needs to recharge?

@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:02.977
+The grid sees a smaller power swing.
+
+2
+00:00:02.977 --> 00:00:07.406
+Does that mean a small battery
+converter will do the job?
+
+3
+00:00:07.406 --> 00:00:10.980
+There's a phase shift
+hiding in that question.
+
+4
+00:00:11.780 --> 00:00:14.801
+Start with a hundred
+megawatts of demand.
+
+5
+00:00:14.801 --> 00:00:20.180
+A repeating workload adds and subtracts
+ten megawatts twice every second.
+
+6
+00:00:20.980 --> 00:00:23.930
+Open a working copy
+of the project shown here.
+
+7
+00:00:23.930 --> 00:00:28.740
+Hold down Control and press the letter
+O. Check the name on the active tab.
+
+8
+00:00:29.580 --> 00:00:33.558
+Select Project on the ribbon.
+The run duration is five seconds.
+
+9
+00:00:33.558 --> 00:00:37.220
+There are two other settings
+here that are easy to mix up.
+
+10
+00:00:37.980 --> 00:00:42.366
+The simulation advances
+every fifty microseconds.
+
+11
+00:00:42.366 --> 00:00:48.900
+We save every tenth point, so the plot
+step is five hundred microseconds.
+
+12
+00:00:49.780 --> 00:00:55.106
+Find the block on the left. Double
+click it to see the study setting.
+
+13
+00:00:55.106 --> 00:00:58.580
+For this first run,
+leave the value as shown.
+
+14
+00:00:59.380 --> 00:01:04.441
+We're using the steady state
+response of a first order filter.
+
+15
+00:01:04.441 --> 00:01:08.278
+Set the time constant
+to one tenth of a second.
+
+16
+00:01:08.278 --> 00:01:11.380
+The grid follows the filtered command.
+
+17
+00:01:12.180 --> 00:01:16.358
+The buffer supplies the difference
+between the load and the grid.
+
+18
+00:01:16.358 --> 00:01:18.158
+Positive power is discharge.
+
+19
+00:01:18.158 --> 00:01:21.500
+Negative power means
+the buffer is absorbing energy.
+
+20
+00:01:22.380 --> 00:01:26.176
+If the grid swing falls from
+ten to about six megawatts,
+
+21
+00:01:26.176 --> 00:01:28.820
+would a four megawatt buffer be enough?
+
+22
+00:01:32.380 --> 00:01:36.805
+Select Home. Look for
+the green triangle marked Run.
+
+23
+00:01:36.805 --> 00:01:41.060
+Click once, and wait for
+the simulation to finish.
+
+24
+00:01:41.980 --> 00:01:46.161
+Check the build messages. If
+the graph only shows the first second,
+
+25
+00:01:46.161 --> 00:01:49.780
+select the graph and press
+the X key to fit the time axis.
+
+26
+00:01:50.580 --> 00:01:56.489
+To repeat the measurement yourself,
+open the index file in the build folder.
+
+27
+00:01:56.489 --> 00:02:01.620
+Match each channel by name. The
+order can change when you rebuild.
+
+28
+00:02:02.380 --> 00:02:05.462
+Here are the four signals from that run.
+
+29
+00:02:05.462 --> 00:02:09.700
+Watch the time cursor and read
+the values on the right.
+
+30
+00:02:10.580 --> 00:02:14.134
+Read the workload and grid
+peaks. The grid amplitude
+
+31
+00:02:14.134 --> 00:02:19.260
+is about six point two three megawatts.
+The peaks occur at different times.
+
+32
+00:02:20.180 --> 00:02:25.406
+The gain is one divided by the square
+root of one plus the squared product
+
+33
+00:02:25.406 --> 00:02:30.420
+of angular frequency and time constant.
+That gives about point six two.
+
+34
+00:02:31.180 --> 00:02:34.551
+The grid wave also lags by
+about fifty two degrees.
+
+35
+00:02:34.551 --> 00:02:37.261
+Subtract the signals
+at the same instant.
+
+36
+00:02:37.261 --> 00:02:40.500
+Subtracting their peak
+heights misses that delay.
+
+37
+00:02:41.380 --> 00:02:46.854
+The buffer delivers about seven point
+eight two megawatts at its peak. Over
+
+38
+00:02:46.854 --> 00:02:52.620
+the discharge half cycle, that works out
+to about one and a quarter megajoules.
+
+39
+00:02:53.380 --> 00:02:59.299
+That's about a third of a kilowatt hour
+of usable swing in this ideal cycle.
+
+40
+00:02:59.299 --> 00:03:03.660
+A small energy swing can still
+demand a large converter.
+
+41
+00:03:04.580 --> 00:03:08.761
+Save the output and index
+files in a baseline folder.
+
+42
+00:03:08.761 --> 00:03:12.153
+Then change just one
+setting and run again.
+
+43
+00:03:12.153 --> 00:03:15.940
+Otherwise you could
+overwrite your first result.
+
+44
+00:03:16.780 --> 00:03:20.256
+Double the time constant
+to two tenths of a second.
+
+45
+00:03:20.256 --> 00:03:24.140
+What happens to the swings
+at the grid and at the buffer?
+
+46
+00:03:27.580 --> 00:03:30.198
+Compare the buffer
+peaks. Smoother demand at
+
+47
+00:03:30.198 --> 00:03:34.660
+the meter actually requires more power
+from storage. Check both directions.
+
+48
+00:03:35.580 --> 00:03:41.006
+Now we see about three point seven
+megawatts of variation on the grid side.
+
+49
+00:03:41.006 --> 00:03:44.551
+Storage handles about nine
+point three megawatts.
+
+50
+00:03:44.551 --> 00:03:47.300
+That's a bigger job for the converter.
+
+51
+00:03:48.180 --> 00:03:52.862
+Check current limits, losses,
+reserve and state of charge.
+
+52
+00:03:52.862 --> 00:03:57.302
+Reactive support alone cannot
+supply this active power.
+
+53
+00:03:57.302 --> 00:04:01.580
+And smoothing the input
+doesn't prove better damping.
+
+54
+00:04:02.380 --> 00:04:03.970
+There's another catch.
+
+55
+00:04:03.970 --> 00:04:08.380
+What happens at the meter when
+the battery needs to recharge?

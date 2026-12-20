@@ -1,0 +1,289 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:03.602
+Here's a growing oscillation
+without a rotating shaft.
+
+2
+00:00:03.602 --> 00:00:07.340
+How could a change in converter
+controls reverse the trend?
+
+3
+00:00:08.180 --> 00:00:13.601
+We'll use a series circuit to illustrate
+one mechanism behind subsynchronous
+
+4
+00:00:13.601 --> 00:00:18.237
+control interaction. An inductor
+and a capacitor exchange energy.
+
+5
+00:00:18.237 --> 00:00:21.660
+Resistance determines
+whether that energy fades.
+
+6
+00:00:22.580 --> 00:00:25.031
+These are small teaching models.
+
+7
+00:00:25.031 --> 00:00:28.553
+The signal equations are
+built into the block.
+
+8
+00:00:28.553 --> 00:00:34.220
+The point is to learn the measurement
+before using a detailed plant model.
+
+9
+00:00:34.980 --> 00:00:37.930
+Open a working copy
+of the project shown here.
+
+10
+00:00:37.930 --> 00:00:42.740
+Hold down Control and press the letter
+O. Check the name on the active tab.
+
+11
+00:00:43.580 --> 00:00:47.558
+Select Project on the ribbon.
+The run duration is five seconds.
+
+12
+00:00:47.558 --> 00:00:51.220
+There are two other settings
+here that are easy to mix up.
+
+13
+00:00:51.980 --> 00:00:56.366
+The simulation advances
+every fifty microseconds.
+
+14
+00:00:56.366 --> 00:01:02.900
+We save every tenth point, so the plot
+step is five hundred microseconds.
+
+15
+00:01:03.780 --> 00:01:09.106
+Find the block on the left. Double
+click it to see the study setting.
+
+16
+00:01:09.106 --> 00:01:12.580
+For this first run,
+leave the value as shown.
+
+17
+00:01:13.380 --> 00:01:17.092
+The passive resistance is
+point two ohms. Our controller
+
+18
+00:01:17.092 --> 00:01:22.460
+contributes an incremental resistance of
+minus point two one ohms near this mode.
+
+19
+00:01:23.380 --> 00:01:27.455
+Use the sign convention
+of current entering the load.
+
+20
+00:01:27.455 --> 00:01:33.452
+Add those contributions in series. With
+ten millihenries and four millifarads,
+
+21
+00:01:33.452 --> 00:01:37.220
+the natural frequency is
+about twenty five hertz.
+
+22
+00:01:37.980 --> 00:01:42.669
+The controller cancels just a little
+more than the circuit loses.
+
+23
+00:01:42.669 --> 00:01:46.420
+Will that small difference
+matter over four seconds?
+
+24
+00:01:49.980 --> 00:01:54.405
+Select Home. Look for
+the green triangle marked Run.
+
+25
+00:01:54.405 --> 00:01:58.660
+Click once, and wait for
+the simulation to finish.
+
+26
+00:01:59.580 --> 00:02:03.761
+Check the build messages. If
+the graph only shows the first second,
+
+27
+00:02:03.761 --> 00:02:07.380
+select the graph and press
+the X key to fit the time axis.
+
+28
+00:02:08.180 --> 00:02:14.089
+To repeat the measurement yourself,
+open the index file in the build folder.
+
+29
+00:02:14.089 --> 00:02:19.220
+Match each channel by name. The
+order can change when you rebuild.
+
+30
+00:02:19.980 --> 00:02:23.062
+Here are the four signals from that run.
+
+31
+00:02:23.062 --> 00:02:27.300
+Watch the time cursor and read
+the values on the right.
+
+32
+00:02:28.180 --> 00:02:33.266
+Start with the resistance channel. The
+total is minus one hundredth of an ohm.
+
+33
+00:02:33.266 --> 00:02:37.700
+The growth rate is minus that total
+divided by twice the inductance.
+
+34
+00:02:38.580 --> 00:02:41.897
+That gives positive point
+five per second. The current
+
+35
+00:02:41.897 --> 00:02:46.380
+starts its free response at one second
+with an envelope of ten milliamps.
+
+36
+00:02:47.180 --> 00:02:52.714
+At three seconds the envelope has grown
+by a factor of about two point seven.
+
+37
+00:02:52.714 --> 00:02:56.380
+At five seconds it's almost
+seventy four milliamps.
+
+38
+00:02:57.180 --> 00:03:00.649
+Check the period between
+two adjacent positive peaks.
+
+39
+00:03:00.649 --> 00:03:02.613
+It's about forty milliseconds.
+
+40
+00:03:02.613 --> 00:03:07.260
+The oscillation frequency and the growth
+rate tell us different things.
+
+41
+00:03:08.180 --> 00:03:11.544
+This is a closed form circuit
+response. Real converter
+
+42
+00:03:11.544 --> 00:03:16.092
+impedance varies with frequency,
+operating point and the reference frame.
+
+43
+00:03:16.092 --> 00:03:19.020
+A single resistance cannot
+capture all of that.
+
+44
+00:03:19.780 --> 00:03:23.961
+Save the output and index
+files in a baseline folder.
+
+45
+00:03:23.961 --> 00:03:27.353
+Then change just one
+setting and run again.
+
+46
+00:03:27.353 --> 00:03:31.140
+Otherwise you could
+overwrite your first result.
+
+47
+00:03:31.980 --> 00:03:35.973
+Change the control contribution
+to minus point one nine ohms.
+
+48
+00:03:35.973 --> 00:03:39.900
+Before you run it, predict
+the sign of the total resistance.
+
+49
+00:03:43.380 --> 00:03:47.061
+At the start, both curves
+read ten milliamps.
+
+50
+00:03:47.061 --> 00:03:49.679
+Look at them four seconds later.
+
+51
+00:03:49.679 --> 00:03:54.260
+The sign of the net resistance
+makes all the difference.
+
+52
+00:03:55.180 --> 00:03:57.413
+Now the net resistance is positive.
+
+53
+00:03:57.413 --> 00:04:00.539
+The oscillation decays
+at half a unit per second.
+
+54
+00:04:00.539 --> 00:04:05.260
+Four seconds after release the envelope
+is about one point four milliamps.
+
+55
+00:04:06.180 --> 00:04:10.290
+For a converter study, verify
+the separate subsystems,
+
+56
+00:04:10.290 --> 00:04:12.725
+scan both axes at the interface,
+
+57
+00:04:12.725 --> 00:04:17.900
+check the stability criterion
+and confirm the critical cases in EMT.
+
+58
+00:04:18.780 --> 00:04:20.486
+We changed damping here.
+
+59
+00:04:20.486 --> 00:04:25.460
+In the next study we'll reduce
+the size of the driving signal instead.

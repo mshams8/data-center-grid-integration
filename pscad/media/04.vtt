@@ -1,0 +1,302 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:03.676
+The same load takes a little
+over a second to recover.
+
+2
+00:00:03.676 --> 00:00:08.660
+Would you accept it? The answer depends
+on which clock you're actually using.
+
+3
+00:00:09.580 --> 00:00:12.176
+Let's build two rows of a test matrix.
+
+4
+00:00:12.176 --> 00:00:17.369
+Put the source and date in the first
+column. Then add the voltage condition,
+
+5
+00:00:17.369 --> 00:00:20.580
+the measurement point,
+and the recovery target.
+
+6
+00:00:21.380 --> 00:00:23.831
+These are small teaching models.
+
+7
+00:00:23.831 --> 00:00:27.353
+The signal equations are
+built into the block.
+
+8
+00:00:27.353 --> 00:00:33.020
+The point is to learn the measurement
+before using a detailed plant model.
+
+9
+00:00:33.780 --> 00:00:36.730
+Open a working copy
+of the project shown here.
+
+10
+00:00:36.730 --> 00:00:41.540
+Hold down Control and press the letter
+O. Check the name on the active tab.
+
+11
+00:00:42.380 --> 00:00:46.358
+Select Project on the ribbon.
+The run duration is five seconds.
+
+12
+00:00:46.358 --> 00:00:50.020
+There are two other settings
+here that are easy to mix up.
+
+13
+00:00:50.780 --> 00:00:55.166
+The simulation advances
+every fifty microseconds.
+
+14
+00:00:55.166 --> 00:01:01.700
+We save every tenth point, so the plot
+step is five hundred microseconds.
+
+15
+00:01:02.580 --> 00:01:07.906
+Find the block on the left. Double
+click it to see the study setting.
+
+16
+00:01:07.906 --> 00:01:11.380
+For this first run,
+leave the value as shown.
+
+17
+00:01:12.180 --> 00:01:14.883
+Here the voltage signal is prescribed.
+
+18
+00:01:14.883 --> 00:01:20.645
+In a network study, record the delivered
+voltage at the connection point as well.
+
+19
+00:01:20.645 --> 00:01:24.060
+Don't start a clock from
+the fault switch alone.
+
+20
+00:01:24.980 --> 00:01:28.138
+Set the import ramp
+to one and a half seconds.
+
+21
+00:01:28.138 --> 00:01:32.256
+That setting describes the entire
+climb back to full demand.
+
+22
+00:01:32.256 --> 00:01:35.620
+We're looking for an earlier
+point on that climb.
+
+23
+00:01:36.380 --> 00:01:40.866
+At one second the voltage falls
+to point four five per unit.
+
+24
+00:01:40.866 --> 00:01:44.829
+Demand drops to twenty
+percent of its starting value.
+
+25
+00:01:44.829 --> 00:01:47.820
+Which instant starts our recovery clock?
+
+26
+00:01:51.380 --> 00:01:55.805
+Select Home. Look for
+the green triangle marked Run.
+
+27
+00:01:55.805 --> 00:02:00.060
+Click once, and wait for
+the simulation to finish.
+
+28
+00:02:00.980 --> 00:02:05.161
+Check the build messages. If
+the graph only shows the first second,
+
+29
+00:02:05.161 --> 00:02:08.780
+select the graph and press
+the X key to fit the time axis.
+
+30
+00:02:09.580 --> 00:02:15.489
+To repeat the measurement yourself,
+open the index file in the build folder.
+
+31
+00:02:15.489 --> 00:02:20.620
+Match each channel by name. The
+order can change when you rebuild.
+
+32
+00:02:21.380 --> 00:02:25.360
+The first column of the output
+file is time in seconds. The next
+
+33
+00:02:25.360 --> 00:02:29.900
+columns follow that index, even when
+the order on screen looks different.
+
+34
+00:02:30.780 --> 00:02:33.862
+Here are the four signals from that run.
+
+35
+00:02:33.862 --> 00:02:38.100
+Watch the time cursor and read
+the values on the right.
+
+36
+00:02:38.980 --> 00:02:42.033
+Voltage returns at one
+point one two seconds.
+
+37
+00:02:42.033 --> 00:02:45.086
+Put the first cursor
+there. Starting at fault
+
+38
+00:02:45.086 --> 00:02:49.700
+inception would add a hundred
+and twenty milliseconds to the result.
+
+39
+00:02:50.580 --> 00:02:56.120
+At the second cursor, one second later,
+we're only at seventy three percent.
+
+40
+00:02:56.120 --> 00:03:00.420
+Keep going to the first sample
+that reaches ninety percent.
+
+41
+00:03:01.180 --> 00:03:05.056
+We have to regain seventy out
+of eighty percentage points.
+
+42
+00:03:05.056 --> 00:03:07.261
+That's seven eighths of the ramp.
+
+43
+00:03:07.261 --> 00:03:12.140
+Multiply by one and a half and you
+get about one point three one seconds.
+
+44
+00:03:12.980 --> 00:03:17.082
+For this deep voltage dip,
+the Southwest Power Pool manual
+
+45
+00:03:17.082 --> 00:03:22.740
+gives a default of one second. Check the
+weak grid provision and any exceptions.
+
+46
+00:03:23.580 --> 00:03:25.316
+Now look at the Texas guide.
+
+47
+00:03:25.316 --> 00:03:28.726
+The ordinary two second check
+gives a different answer.
+
+48
+00:03:28.726 --> 00:03:32.260
+Keep the special stabilization
+scheme on a different row.
+
+49
+00:03:33.180 --> 00:03:37.361
+Save the output and index
+files in a baseline folder.
+
+50
+00:03:37.361 --> 00:03:40.753
+Then change just one
+setting and run again.
+
+51
+00:03:40.753 --> 00:03:44.540
+Otherwise you could
+overwrite your first result.
+
+52
+00:03:45.380 --> 00:03:50.544
+Try a ramp lasting one second. How
+soon will demand reach ninety percent?
+
+53
+00:03:50.544 --> 00:03:53.940
+Mark the crossing before
+you look at the answer.
+
+54
+00:03:57.380 --> 00:04:01.680
+Read across from ninety percent.
+Both ramps start at the same time.
+
+55
+00:04:01.680 --> 00:04:05.660
+The shorter ramp crosses the target
+before the first deadline.
+
+56
+00:04:06.580 --> 00:04:11.238
+Seven eighths of a second is eight
+hundred and seventy five milliseconds.
+
+57
+00:04:11.238 --> 00:04:14.620
+Now both timing comparisons
+are inside their windows.
+
+58
+00:04:15.380 --> 00:04:19.255
+I would report the two timing
+results, and leave compliance open.
+
+59
+00:04:19.255 --> 00:04:22.593
+We still need the applicable
+profile, the project scope,
+
+60
+00:04:22.593 --> 00:04:24.620
+and evidence from the actual load.
+
+61
+00:04:25.380 --> 00:04:27.941
+Next we'll see how
+the voltage measurement
+
+62
+00:04:27.941 --> 00:04:30.380
+itself can hide a deep dip on one phase.

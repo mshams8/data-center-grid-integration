@@ -1,0 +1,292 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:05.940
+The meter reaches ninety megawatts
+and then overshoots the import limit.
+
+2
+00:00:05.940 --> 00:00:11.780
+Would you recommend connecting this
+site? Let’s look at the whole record.
+
+3
+00:00:12.580 --> 00:00:16.585
+In this exercise, the campus
+needs a hundred megawatts.
+
+4
+00:00:16.585 --> 00:00:20.081
+The agreed import ceiling
+is a hundred and five.
+
+5
+00:00:20.081 --> 00:00:23.940
+That leaves five megawatts
+for charging at full load.
+
+6
+00:00:24.780 --> 00:00:27.730
+Open a working copy
+of the project shown here.
+
+7
+00:00:27.730 --> 00:00:32.540
+Hold down Control and press the letter
+O. Check the name on the active tab.
+
+8
+00:00:33.380 --> 00:00:37.358
+Select Project on the ribbon.
+The run duration is five seconds.
+
+9
+00:00:37.358 --> 00:00:41.020
+There are two other settings
+here that are easy to mix up.
+
+10
+00:00:41.780 --> 00:00:46.166
+The simulation advances
+every fifty microseconds.
+
+11
+00:00:46.166 --> 00:00:52.700
+We save every tenth point, so the plot
+step is five hundred microseconds.
+
+12
+00:00:53.580 --> 00:00:58.906
+Find the block on the left. Double
+click it to see the study setting.
+
+13
+00:00:58.906 --> 00:01:02.380
+For this first run,
+leave the value as shown.
+
+14
+00:01:03.180 --> 00:01:08.379
+During the dip, the grid supplies sixty
+megawatts for a fifth of a second.
+
+15
+00:01:08.379 --> 00:01:13.860
+Storage covers the gap. Then the grid
+contribution ramps back over one second.
+
+16
+00:01:14.780 --> 00:01:19.863
+Start with ten megawatts of charging.
+We'll score three things separately.
+
+17
+00:01:19.863 --> 00:01:24.740
+Recovery time, maximum import,
+and the energy still missing at the end.
+
+18
+00:01:25.580 --> 00:01:27.977
+Which limit would you
+expect to catch a problem
+
+19
+00:01:27.977 --> 00:01:31.700
+if you stopped the simulation as soon
+as the load reached ninety percent?
+
+20
+00:01:35.180 --> 00:01:39.605
+Select Home. Look for
+the green triangle marked Run.
+
+21
+00:01:39.605 --> 00:01:43.860
+Click once, and wait for
+the simulation to finish.
+
+22
+00:01:44.780 --> 00:01:48.961
+Check the build messages. If
+the graph only shows the first second,
+
+23
+00:01:48.961 --> 00:01:52.580
+select the graph and press
+the X key to fit the time axis.
+
+24
+00:01:53.380 --> 00:01:59.289
+To repeat the measurement yourself,
+open the index file in the build folder.
+
+25
+00:01:59.289 --> 00:02:04.420
+Match each channel by name. The
+order can change when you rebuild.
+
+26
+00:02:05.180 --> 00:02:09.160
+The first column of the output
+file is time in seconds. The next
+
+27
+00:02:09.160 --> 00:02:13.700
+columns follow that index, even when
+the order on screen looks different.
+
+28
+00:02:14.580 --> 00:02:17.662
+Here are the four signals from that run.
+
+29
+00:02:17.662 --> 00:02:21.900
+Watch the time cursor and read
+the values on the right.
+
+30
+00:02:22.780 --> 00:02:25.557
+The ramp starts at one
+point two seconds.
+
+31
+00:02:25.557 --> 00:02:29.757
+To reach ninety megawatts we
+need thirty of the missing forty.
+
+32
+00:02:29.757 --> 00:02:32.060
+That's three quarters of the ramp.
+
+33
+00:02:32.980 --> 00:02:37.153
+At one point nine five seconds
+the site reaches the target.
+
+34
+00:02:37.153 --> 00:02:42.740
+But keep watching. Charging begins when
+the original demand has fully returned.
+
+35
+00:02:43.580 --> 00:02:46.346
+The meter now reads
+a hundred and ten megawatts.
+
+36
+00:02:46.346 --> 00:02:50.380
+That's five above our illustrative
+limit, for one point eight seconds.
+
+37
+00:02:51.180 --> 00:02:54.854
+The initial rectangle
+represents eight megajoules.
+
+38
+00:02:54.854 --> 00:02:57.280
+The triangle adds another twenty.
+
+39
+00:02:57.280 --> 00:03:00.660
+Storage has delivered
+twenty eight megajoules.
+
+40
+00:03:01.580 --> 00:03:06.116
+Charging at ten megawatts for
+one point eight seconds only
+
+41
+00:03:06.116 --> 00:03:12.060
+returns eighteen megajoules. Even before
+losses, we're ten megajoules short.
+
+42
+00:03:12.980 --> 00:03:17.161
+Save the output and index
+files in a baseline folder.
+
+43
+00:03:17.161 --> 00:03:20.553
+Then change just one
+setting and run again.
+
+44
+00:03:20.553 --> 00:03:24.340
+Otherwise you could
+overwrite your first result.
+
+45
+00:03:25.180 --> 00:03:28.048
+Reduce the charging
+power to five megawatts.
+
+46
+00:03:28.048 --> 00:03:32.740
+Keep the same stop time and check
+the peak and the energy balance again.
+
+47
+00:03:36.180 --> 00:03:40.190
+Look at the area above
+a hundred megawatts. With
+
+48
+00:03:40.190 --> 00:03:46.540
+half the power and the same charging
+time, we get only half the energy back.
+
+49
+00:03:47.380 --> 00:03:50.865
+The meter reaches the ceiling
+without exceeding it.
+
+50
+00:03:50.865 --> 00:03:54.555
+But only nine megajoules
+come back. At five megawatts,
+
+51
+00:03:54.555 --> 00:03:58.860
+full replacement would take five
+point six seconds of charging.
+
+52
+00:03:59.780 --> 00:04:04.391
+Before you move on, save both
+outputs under different names.
+
+53
+00:04:04.391 --> 00:04:10.540
+Record the setting, the time window, and
+the observation that changed your mind.
+
+54
+00:04:11.380 --> 00:04:15.207
+My recommendation is to limit
+charging, extend the charging
+
+55
+00:04:15.207 --> 00:04:19.617
+window and repeat the disturbance
+with realistic losses and reserve.
+
+56
+00:04:19.617 --> 00:04:22.860
+Keep approval open until
+the retest is documented.
+
+57
+00:04:23.780 --> 00:04:27.515
+Save the profile, model version,
+meter location and results.
+
+58
+00:04:27.515 --> 00:04:29.009
+The next engineer should
+
+59
+00:04:29.009 --> 00:04:33.740
+be able to reproduce your decision and
+see exactly what still needs testing.

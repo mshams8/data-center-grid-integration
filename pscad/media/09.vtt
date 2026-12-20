@@ -1,0 +1,299 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:02.924
+The generator speed looks almost steady.
+
+2
+00:00:02.924 --> 00:00:07.658
+Could two sections of the shaft
+still be twisting against each other?
+
+3
+00:00:07.658 --> 00:00:10.540
+Let's measure
+the difference between them.
+
+4
+00:00:11.380 --> 00:00:14.160
+In subsynchronous torsional interaction,
+
+5
+00:00:14.160 --> 00:00:17.914
+electrical torque can add
+energy to a mechanical mode.
+
+6
+00:00:17.914 --> 00:00:22.780
+We'll examine the signature of that
+interaction with one assumed mode.
+
+7
+00:00:23.580 --> 00:00:26.031
+These are small teaching models.
+
+8
+00:00:26.031 --> 00:00:29.553
+The signal equations are
+built into the block.
+
+9
+00:00:29.553 --> 00:00:35.220
+The point is to learn the measurement
+before using a detailed plant model.
+
+10
+00:00:35.980 --> 00:00:38.930
+Open a working copy
+of the project shown here.
+
+11
+00:00:38.930 --> 00:00:43.740
+Hold down Control and press the letter
+O. Check the name on the active tab.
+
+12
+00:00:44.580 --> 00:00:48.558
+Select Project on the ribbon.
+The run duration is five seconds.
+
+13
+00:00:48.558 --> 00:00:52.220
+There are two other settings
+here that are easy to mix up.
+
+14
+00:00:52.980 --> 00:00:57.366
+The simulation advances
+every fifty microseconds.
+
+15
+00:00:57.366 --> 00:01:03.900
+We save every tenth point, so the plot
+step is five hundred microseconds.
+
+16
+00:01:04.780 --> 00:01:10.106
+Find the block on the left. Double
+click it to see the study setting.
+
+17
+00:01:10.106 --> 00:01:13.580
+For this first run,
+leave the value as shown.
+
+18
+00:01:14.380 --> 00:01:18.975
+Think of two rotating masses
+linked by an elastic shaft.
+
+19
+00:01:18.975 --> 00:01:22.995
+Relative twist is
+the difference in their angles.
+
+20
+00:01:22.995 --> 00:01:27.180
+Relative speed is the rate
+of change of that twist.
+
+21
+00:01:27.980 --> 00:01:33.347
+Set the net decay rate to minus point
+two per second. The minus sign matters.
+
+22
+00:01:33.347 --> 00:01:37.460
+The block uses the negative
+of this number in the exponent.
+
+23
+00:01:38.380 --> 00:01:43.643
+At sixteen hertz, one cycle takes just
+over sixty milliseconds. Do you expect
+
+24
+00:01:43.643 --> 00:01:48.700
+the largest elastic torque at maximum
+twist, or at maximum relative speed?
+
+25
+00:01:52.180 --> 00:01:56.605
+Select Home. Look for
+the green triangle marked Run.
+
+26
+00:01:56.605 --> 00:02:00.860
+Click once, and wait for
+the simulation to finish.
+
+27
+00:02:01.780 --> 00:02:05.961
+Check the build messages. If
+the graph only shows the first second,
+
+28
+00:02:05.961 --> 00:02:09.580
+select the graph and press
+the X key to fit the time axis.
+
+29
+00:02:10.380 --> 00:02:16.289
+To repeat the measurement yourself,
+open the index file in the build folder.
+
+30
+00:02:16.289 --> 00:02:21.420
+Match each channel by name. The
+order can change when you rebuild.
+
+31
+00:02:22.180 --> 00:02:25.262
+Here are the four signals from that run.
+
+32
+00:02:25.262 --> 00:02:29.500
+Watch the time cursor and read
+the values on the right.
+
+33
+00:02:30.380 --> 00:02:33.144
+At one second we start
+the free response.
+
+34
+00:02:33.144 --> 00:02:36.110
+Our elastic torque is
+stiffness times twist.
+
+35
+00:02:36.110 --> 00:02:40.020
+On their own normalized scales,
+those two curves coincide.
+
+36
+00:02:40.780 --> 00:02:43.729
+Relative speed is nearly
+a quarter cycle away.
+
+37
+00:02:43.729 --> 00:02:47.383
+Near maximum twist the speed
+difference is close to zero.
+
+38
+00:02:47.383 --> 00:02:50.460
+A single speed measurement
+can miss the picture.
+
+39
+00:02:51.380 --> 00:02:54.819
+Compare the envelope
+at one and four seconds.
+
+40
+00:02:54.819 --> 00:02:58.411
+It grows from one to about
+one point eight two.
+
+41
+00:02:58.411 --> 00:03:00.780
+That's three seconds of growth.
+
+42
+00:03:01.580 --> 00:03:05.596
+Take the natural log of the
+ratio and divide by three.
+
+43
+00:03:05.596 --> 00:03:09.239
+The growth rate is positive
+point two per second.
+
+44
+00:03:09.239 --> 00:03:12.660
+That's the opposite sign
+to the decay setting.
+
+45
+00:03:13.580 --> 00:03:18.226
+Here the growth is an input assumption.
+It cannot identify the equipment
+
+46
+00:03:18.226 --> 00:03:23.260
+responsible, establish fatigue life, or
+tell us the torque in a real coupling.
+
+47
+00:03:24.180 --> 00:03:28.361
+Save the output and index
+files in a baseline folder.
+
+48
+00:03:28.361 --> 00:03:31.753
+Then change just one
+setting and run again.
+
+49
+00:03:31.753 --> 00:03:35.540
+Otherwise you could
+overwrite your first result.
+
+50
+00:03:36.380 --> 00:03:40.708
+Reverse the sign of the decay
+setting to positive point two.
+
+51
+00:03:40.708 --> 00:03:44.820
+Keep the same disturbance
+and compare the same two times.
+
+52
+00:03:48.380 --> 00:03:52.364
+Read the two curves at four
+seconds. Both started at one.
+
+53
+00:03:52.364 --> 00:03:55.580
+We changed only the sign
+of the decay setting.
+
+54
+00:03:56.380 --> 00:03:59.875
+The envelope now falls
+to about point five five.
+
+55
+00:03:59.875 --> 00:04:03.733
+The natural frequency barely
+tells these cases apart.
+
+56
+00:04:03.733 --> 00:04:06.500
+The direction of energy exchange does.
+
+57
+00:04:07.380 --> 00:04:11.056
+For a plant assessment, obtain
+the validated shaft model,
+
+58
+00:04:11.056 --> 00:04:14.410
+section stiffnesses, inertias
+and damping. Match the
+
+59
+00:04:14.410 --> 00:04:18.860
+operating point and compare electrical
+torque with each shaft torque.
+
+60
+00:04:19.780 --> 00:04:21.970
+Next we'll remove the shaft entirely.
+
+61
+00:04:21.970 --> 00:04:25.700
+Can an electrical interaction
+produce a similar growing signal?

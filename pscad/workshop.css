@@ -1,0 +1,40 @@
+.pw-page{margin:0;background:#fafaf6;color:#172f2d;font:18px/1.55 "Segoe UI",Arial,sans-serif}
+.pw-page *,.pw-unit *,.pw-intro *{box-sizing:border-box}
+.pw-page a,.pw-nav a,.pw-ready a{color:#005d55;text-decoration:underline;text-underline-offset:.2em}
+.pw-page>header,.pw-page>footer,.pw-page main{width:min(1100px,92%);margin:auto}
+.pw-page>header,.pw-page nav,.pw-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.25rem}
+.pw-page>header{justify-content:space-between;border-bottom:1px solid #bbcfc9;padding:1.1rem 0;font-size:1rem}
+.pw-page>header>a{font:bold 1.25rem Georgia,serif;text-decoration:none;color:#132e33}
+.pw-page>footer{border-top:1px solid #bbcfc9;margin-top:2.7rem;padding:1.2rem 0}
+.pw-skip{position:absolute;left:-9999px}.pw-skip:focus{left:1rem;top:1rem;background:white;padding:1rem}
+.pw-lead{padding:clamp(2rem,5vw,4rem) 0 2rem}
+.pw-lead h1{font:normal clamp(2.35rem,6.1vw,5.3rem)/1.06 Georgia,serif;letter-spacing:-.045em;margin:.8rem 0 1.2rem}
+.pw-lead p{font-size:clamp(1.12rem,2vw,1.37rem);max-width:65ch;margin:0 0 1.6rem}
+.pw-nav a.pw-main{padding:.8rem 1.15rem;background:#005c54;color:white;border-radius:.3rem;text-decoration:none;font-weight:bold}
+.pw-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;border-block:1px solid #bbcfc9;padding:1.25rem 0 1.5rem;scroll-margin-top:1rem}
+.pw-grid h2{font:normal 1.6rem Georgia,serif;margin:0 0 .6rem}
+.pw-grid a{display:flex;align-items:baseline;gap:.7rem;padding:.45rem 0;font-size:1rem;line-height:1.38}
+.pw-grid b{font:700 .86rem monospace;color:#805214}
+.pw-ready{padding:1.2rem;margin:1.5rem 0;background:#e9f1ec;font-size:1rem}
+.pw-page .pw-unit{max-width:870px;margin:3rem auto}
+.pw-unit,.pw-intro{box-sizing:border-box;min-width:0;max-width:100%;background:#fff;border:1px solid #b9d1c9;border-top:4px solid #00655b;padding:clamp(14px,2.4vw,28px);margin:2rem 0;scroll-margin-top:96px;border-radius:.35rem;color:#172f2d;overflow-wrap:anywhere}
+.pw-intro{background:#edf5f1}
+.pw-unit .pw-kicker,.pw-intro .pw-kicker,.pw-lead .pw-kicker{font:700 .82rem/1.5 "Segoe UI",Arial,sans-serif;color:#005c54;letter-spacing:.09em;text-transform:uppercase}
+.pw-unit h2,.pw-intro h2{font:normal clamp(1.6rem,3.35vw,2.35rem)/1.16 Georgia,serif;letter-spacing:-.025em;color:#142e32;margin:.55rem 0 .9rem;padding:0;border:0}
+.pw-unit p,.pw-intro p{font:normal 1.08rem/1.57 "Segoe UI",Arial,sans-serif;margin:.7rem 0 1rem}
+.pw-unit video{width:100%;display:block;max-width:100%;aspect-ratio:16/9;background:#0b2233;border-radius:.35rem;margin:1rem 0 .7rem}
+.pw-unit .pw-nav,.pw-intro .pw-nav,.pw-lead .pw-nav{font:600 .96rem/1.45 "Segoe UI",Arial,sans-serif}
+.pw-nav a{padding:.4rem 0}.pw-unit .pw-script{margin:.65rem 0 1rem;padding:.6rem 0;border-top:1px solid #cfddd6}
+.pw-unit summary,.pw-ready summary{font:600 1rem/1.5 "Segoe UI",Arial,sans-serif;cursor:pointer;color:#00574f;padding:.4rem 0}
+.pw-question{padding:1rem;margin-bottom:1rem;background:#f3f6f3;border-radius:.3rem}
+.pw-options{display:grid;gap:.5rem;margin:.5rem 0}
+.pw-options button{background:#fff;border:1px solid #7b9a91;color:#143934;padding:.65rem .8rem;font:normal 1rem/1.45 "Segoe UI",Arial,sans-serif;white-space:normal;border-radius:.25rem;text-align:left;cursor:pointer}
+.pw-options button:hover{border-color:#00544c;background:#e8f4ee}
+.pw-options button[aria-pressed=true]{background:#094e49;color:white}
+.pw-unit .pw-feedback{font-weight:600;color:#00564e}
+.pw-unit .pw-feedback:empty{display:none}
+.pw-unit .pw-feedback[data-result=retry]{color:#883e09}
+.pw-page :focus-visible,.pw-unit :focus-visible,.pw-intro :focus-visible{outline:3px solid #ac4b0c;outline-offset:3px}
+@media(max-width:760px){.pw-grid{grid-template-columns:1fr;gap:1.1rem}.pw-page>header{gap:1rem}.pw-grid a{padding:.55rem 0}.pw-nav{gap:.45rem 1rem}.pw-page .pw-unit{margin:1.6rem auto}.pw-unit p,.pw-intro p{font-size:1rem}.pw-question{padding:.75rem}.pw-unit .pw-nav a{min-height:40px}}
+@media print{.pw-unit video,.pw-options,.pw-script{display:none}.pw-unit{break-inside:avoid}.pw-page>header{display:none}}
+.pw-kicker,.pw-unit h2,.pw-intro h2{text-wrap:balance}

@@ -80,3 +80,5 @@ Course 2.5. Published online on December 18, 2026.
 - [How does grid strength change voltage during recovery?](../labs/bench.html?lab=source-recovery)
 - [Will the battery cover the third dip?](../labs/bench.html?lab=repeat-reserve)
 - [Which mitigation preserves grid demand?](../labs/bench.html?lab=retain-import)
+
+[PSCAD Practical Workshop](https://mshams8.github.io/data-center-grid-integration/pscad/) · Online supplement with nine tutorials, downloadable cases, comparison data, transcripts and a printable field guide.

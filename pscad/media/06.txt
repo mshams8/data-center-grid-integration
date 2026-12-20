@@ -1,0 +1,49 @@
+The first dip clears and demand starts coming back. What happens if another fault arrives before the load has finished returning?
+
+We'll compare two histories inside the same run. One branch sees a single dip and the other sees two. The recovery settings are identical.
+
+Open a working copy of the project shown here. Hold down Control and press the letter O. Check the name on the active tab.
+
+Select Project on the ribbon. The run duration is five seconds. There are two other settings here that are easy to mix up.
+
+The simulation advances every fifty microseconds. We save every tenth point, so the plot step is five hundred microseconds.
+
+Find the block on the left. Double click it to see the study setting. For this first run, leave the value as shown.
+
+The second dip starts at two seconds. This is an absolute time on the plot. The dead time between dips is shorter.
+
+The voltage steps down at one second and rebounds above nominal when the first dip clears. Here the swell is deliberately too short to change our programmed response.
+
+Watch the two demand traces as we approach the second dip. How much of the original demand is already back?
+
+Select Home. Look for the green triangle marked Run. Click once, and wait for the simulation to finish.
+
+Check the build messages. If the graph only shows the first second, select the graph and press the X key to fit the time axis.
+
+To repeat the measurement yourself, open the index file in the build folder. Match each channel by name. The order can change when you rebuild.
+
+The first column of the output file is time in seconds. The next columns follow that index, even when the order on screen looks different.
+
+Here are the four signals from that run. Watch the time cursor and read the values on the right.
+
+The first ramp starts at one point two seconds. Eight tenths of a second later, we're two thirds of the way up a ramp lasting one point two seconds.
+
+About seventy three percent of demand has returned. Now watch the second voltage disturbance. Demand drops back to twenty percent.
+
+Subtract the repeated case from the single event. The largest gap comes a little later, because the single event case keeps climbing while the other one waits.
+
+At two point two seconds, the gap is about sixty seven percentage points. The two traces meet again at three point four seconds.
+
+NERC discusses disturbance performance. For an actual reclosing study, preserve the protection timers, stored energy, and restart logic through the entire sequence.
+
+Save the output and index files in a baseline folder. Then change just one setting and run again. Otherwise you could overwrite your first result.
+
+Move the second dip to three seconds. What happens to the demand immediately before that dip?
+
+Look just before three seconds. The later dip hits a fully restored load. That changes the size of the next drop.
+
+This time the load is fully restored before the second fault. Now we lose eighty percentage points. More recovery can mean a larger loss.
+
+Here the restart is prescribed. Test the overvoltage on its own, then repeat the entire sequence with realistic controls and check the charging power.
+
+That's voltage. Can we get a large drop in consumption if voltage is fine and the breaker never opens?

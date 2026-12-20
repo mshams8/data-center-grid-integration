@@ -1,0 +1,47 @@
+One relay sees a severe voltage dip. A second relay barely notices. They're connected to the same bus. What's different?
+
+Let's separate the voltage on the weakest phase from the positive sequence voltage. Both are useful. They answer different questions.
+
+Open a working copy of the project shown here. Hold down Control and press the letter O. Check the name on the active tab.
+
+Select Project on the ribbon. The run duration is five seconds. There are two other settings here that are easy to mix up.
+
+The simulation advances every fifty microseconds. We save every tenth point, so the plot step is five hundred microseconds.
+
+Find the block on the left. Double click it to see the study setting. For this first run, leave the value as shown.
+
+In this block, phases B and C stay at rated voltage. The phase angles remain a hundred and twenty degrees apart. Only the magnitude on phase A changes.
+
+Leave phase A at fifty five percent of nominal. Both detectors have a threshold of seventy percent. Both respond immediately.
+
+Predict which flag will go high. Would your answer change if all three phases fell together?
+
+Select Home. Look for the green triangle marked Run. Click once, and wait for the simulation to finish.
+
+Check the build messages. If the graph only shows the first second, select the graph and press the X key to fit the time axis.
+
+To repeat the measurement yourself, open the index file in the build folder. Match each channel by name. The order can change when you rebuild.
+
+Here are the four signals from that run. Watch the time cursor and read the values on the right.
+
+Start at one second. The dip lasts a quarter of a second. The lowest phase is at fifty five percent of nominal voltage.
+
+For positive sequence, rotate the three phasors into alignment. With these angles, add their magnitudes and divide by three.
+
+Point five five plus one plus one, divided by three, gives point eight five. That's above the pickup threshold for the entire dip.
+
+The minimum phase flag goes high. The sequence flag stays low. A flag here means the detector picked up. We haven't modeled a breaker or a transfer delay.
+
+Now imagine a balanced dip to the same depth. The two other phases would also be at point five five. Both detectors would pick up.
+
+Save the output and index files in a baseline folder. Then change just one setting and run again. Otherwise you could overwrite your first result.
+
+For your second run, raise the phase A voltage to point seven five. Leave the other two phases alone and check both flags.
+
+Look at the flat part of each trace. Only one phase changed, so the sequence voltage moves by just a third of that change.
+
+Neither flag picks up. The lowest phase is above the threshold, and the sequence voltage is higher still.
+
+On a real site, ask which voltage the controls measure, how long they filter it, and whether the study asks for a different quantity. Rebuild the phasors if angles change.
+
+We've compared measurements at one instant. Next we'll let a second disturbance arrive while the load is still recovering.

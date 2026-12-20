@@ -1,0 +1,264 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:05.517
+One relay sees a severe voltage
+dip. A second relay barely notices.
+
+2
+00:00:05.517 --> 00:00:09.660
+They're connected to the same
+bus. What's different?
+
+3
+00:00:10.580 --> 00:00:14.283
+Let's separate the voltage
+on the weakest phase from
+
+4
+00:00:14.283 --> 00:00:19.980
+the positive sequence voltage. Both are
+useful. They answer different questions.
+
+5
+00:00:20.780 --> 00:00:23.730
+Open a working copy
+of the project shown here.
+
+6
+00:00:23.730 --> 00:00:28.540
+Hold down Control and press the letter
+O. Check the name on the active tab.
+
+7
+00:00:29.380 --> 00:00:33.358
+Select Project on the ribbon.
+The run duration is five seconds.
+
+8
+00:00:33.358 --> 00:00:37.020
+There are two other settings
+here that are easy to mix up.
+
+9
+00:00:37.780 --> 00:00:42.166
+The simulation advances
+every fifty microseconds.
+
+10
+00:00:42.166 --> 00:00:48.700
+We save every tenth point, so the plot
+step is five hundred microseconds.
+
+11
+00:00:49.580 --> 00:00:54.906
+Find the block on the left. Double
+click it to see the study setting.
+
+12
+00:00:54.906 --> 00:00:58.380
+For this first run,
+leave the value as shown.
+
+13
+00:00:59.180 --> 00:01:03.019
+In this block, phases B
+and C stay at rated voltage.
+
+14
+00:01:03.019 --> 00:01:07.375
+The phase angles remain a hundred
+and twenty degrees apart.
+
+15
+00:01:07.375 --> 00:01:10.180
+Only the magnitude on phase A changes.
+
+16
+00:01:10.980 --> 00:01:14.236
+Leave phase A at fifty
+five percent of nominal.
+
+17
+00:01:14.236 --> 00:01:17.768
+Both detectors have
+a threshold of seventy percent.
+
+18
+00:01:17.768 --> 00:01:19.500
+Both respond immediately.
+
+19
+00:01:20.380 --> 00:01:22.715
+Predict which flag will go high.
+
+20
+00:01:22.715 --> 00:01:27.020
+Would your answer change if
+all three phases fell together?
+
+21
+00:01:30.580 --> 00:01:35.005
+Select Home. Look for
+the green triangle marked Run.
+
+22
+00:01:35.005 --> 00:01:39.260
+Click once, and wait for
+the simulation to finish.
+
+23
+00:01:40.180 --> 00:01:44.361
+Check the build messages. If
+the graph only shows the first second,
+
+24
+00:01:44.361 --> 00:01:47.980
+select the graph and press
+the X key to fit the time axis.
+
+25
+00:01:48.780 --> 00:01:54.689
+To repeat the measurement yourself,
+open the index file in the build folder.
+
+26
+00:01:54.689 --> 00:01:59.820
+Match each channel by name. The
+order can change when you rebuild.
+
+27
+00:02:00.580 --> 00:02:03.662
+Here are the four signals from that run.
+
+28
+00:02:03.662 --> 00:02:07.900
+Watch the time cursor and read
+the values on the right.
+
+29
+00:02:08.780 --> 00:02:12.760
+Start at one second. The dip
+lasts a quarter of a second.
+
+30
+00:02:12.760 --> 00:02:17.020
+The lowest phase is at fifty
+five percent of nominal voltage.
+
+31
+00:02:17.780 --> 00:02:23.004
+For positive sequence, rotate
+the three phasors into alignment.
+
+32
+00:02:23.004 --> 00:02:27.980
+With these angles, add their
+magnitudes and divide by three.
+
+33
+00:02:28.780 --> 00:02:33.021
+Point five five plus one
+plus one, divided by three,
+
+34
+00:02:33.021 --> 00:02:39.300
+gives point eight five. That's above
+the pickup threshold for the entire dip.
+
+35
+00:02:40.180 --> 00:02:42.994
+The minimum phase flag goes high.
+
+36
+00:02:42.994 --> 00:02:48.962
+The sequence flag stays low. A flag
+here means the detector picked up.
+
+37
+00:02:48.962 --> 00:02:53.140
+We haven't modeled a breaker
+or a transfer delay.
+
+38
+00:02:53.980 --> 00:02:57.664
+Now imagine a balanced
+dip to the same depth.
+
+39
+00:02:57.664 --> 00:03:02.086
+The two other phases would
+also be at point five five.
+
+40
+00:03:02.086 --> 00:03:04.460
+Both detectors would pick up.
+
+41
+00:03:05.380 --> 00:03:09.561
+Save the output and index
+files in a baseline folder.
+
+42
+00:03:09.561 --> 00:03:12.953
+Then change just one
+setting and run again.
+
+43
+00:03:12.953 --> 00:03:16.740
+Otherwise you could
+overwrite your first result.
+
+44
+00:03:17.580 --> 00:03:22.896
+For your second run, raise the phase
+A voltage to point seven five.
+
+45
+00:03:22.896 --> 00:03:27.180
+Leave the other two phases
+alone and check both flags.
+
+46
+00:03:30.580 --> 00:03:34.686
+Look at the flat part of each
+trace. Only one phase changed,
+
+47
+00:03:34.686 --> 00:03:38.860
+so the sequence voltage moves
+by just a third of that change.
+
+48
+00:03:39.780 --> 00:03:43.827
+Neither flag picks up. The lowest
+phase is above the threshold,
+
+49
+00:03:43.827 --> 00:03:46.460
+and the sequence
+voltage is higher still.
+
+50
+00:03:47.380 --> 00:03:51.715
+On a real site, ask which
+voltage the controls measure,
+
+51
+00:03:51.715 --> 00:03:57.784
+how long they filter it, and whether
+the study asks for a different quantity.
+
+52
+00:03:57.784 --> 00:04:00.700
+Rebuild the phasors if angles change.
+
+53
+00:04:01.580 --> 00:04:04.230
+We've compared measurements
+at one instant. Next
+
+54
+00:04:04.230 --> 00:04:08.260
+we'll let a second disturbance arrive
+while the load is still recovering.

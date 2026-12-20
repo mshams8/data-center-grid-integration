@@ -15,3 +15,5 @@ The December 16 online supplement adds three [interactive studies](labs/index.ht
 The December 18 online supplement includes four additional studies and a [reproducible Octave check](research/operating-cases/).
 
 [PSCAD ride-through guide](https://mshams8.github.io/data-center-grid-integration/research/ride-through/) · December 19 web supplement, experiments 31–34. The December 18 archive contains the original 30.
+
+[PSCAD Practical Workshop](https://mshams8.github.io/data-center-grid-integration/pscad/) · Online supplement with nine tutorials, downloadable cases, comparison data, transcripts and a printable field guide.
