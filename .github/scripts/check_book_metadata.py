@@ -5,7 +5,9 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
+from page_metadata import sync
 
+sync()
 ROOT = Path(__file__).resolve().parents[2]
 index = json.loads((ROOT / "agent-index.json").read_text(encoding="utf-8"))
 edition = index["edition"]

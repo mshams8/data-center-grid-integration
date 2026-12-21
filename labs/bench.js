@@ -92,12 +92,18 @@
     const minX=Math.min(...xs),maxX=Math.max(...xs), low=Math.min(...ys),high=Math.max(...ys);
     const pad=high===low?Math.max(.01,Math.abs(high)*.02):.06*(high-low);
     const minY=id==="impedance-scan" && low>=0 ? 0 : low-pad,maxY=high+pad, X=n=>l+(n-minX)/(maxX-minX||1)*(w-l-r),Y=n=>h-b-(n-minY)/(maxY-minY)*(h-b-t);
-    for(let i=0;i<5;i++){
-      const xv=minX+(maxX-minX)*i/4,yv=minY+(maxY-minY)*i/4;
+    // Ticks at round values (1, 2, 2.5 or 5 × 10ⁿ) inside the plotted range.
+    const ticks=(lo,hi)=>{
+      const raw=(hi-lo)/5||1,p=10**Math.floor(Math.log10(raw)),f=raw/p,step=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p,out=[];
+      for(let k=Math.ceil(lo/step-1e-9);k*step<=hi+step*1e-9&&out.length<12;k++)out.push(Number((k*step).toPrecision(12))||0);
+      return out;
+    };
+    const label=v=>v.toLocaleString("en-US",{maximumFractionDigits:6});
+    for(const yv of ticks(minY,maxY)){
       add("line",{x1:l,x2:w-r,y1:Y(yv),y2:Y(yv),stroke:"#d6e2e1"});
-      add("text",{x:l-6,y:Y(yv)+4,"text-anchor":"end","font-size":12},Number(yv.toPrecision(3)));
-      add("text",{x:X(xv),y:h-b+19,"text-anchor":"middle","font-size":12},Number(xv.toPrecision(3)));
+      add("text",{x:l-6,y:Y(yv)+4,"text-anchor":"end","font-size":12},label(yv));
     }
+    for(const xv of ticks(minX,maxX))add("text",{x:X(xv),y:h-b+19,"text-anchor":"middle","font-size":12},label(xv));
     add("text",{x:(l+w-r)/2,y:h-18,"text-anchor":"middle","font-size":14},cfg.unit[0]);
     add("text",{transform:"translate(14 "+(h-b+t)/2+") rotate(-90)","text-anchor":"middle","font-size":13},cfg.unit[1]);
     if(baseline){
