@@ -1,0 +1,261 @@
+{
+  "labs": {
+    "startup-drift": {
+      "title": "35. Did the disturbance cause the entire drop?",
+      "lesson": "models-and-validation",
+      "chapter": 8,
+      "unit": [
+        "Time (s)",
+        "Disturbed load (MW)"
+      ],
+      "fields": [
+        [
+          "tau_s",
+          "Startup time constant (s)",
+          0.1,
+          3.0,
+          0.05,
+          1.0
+        ],
+        [
+          "event_s",
+          "Event time (s)",
+          0.5,
+          4.0,
+          0.1,
+          1.0
+        ],
+        [
+          "drop_MW",
+          "Load reduction (MW)",
+          0.0,
+          15.0,
+          1.0,
+          5.0
+        ]
+      ],
+      "aim": "Predict the apparent drop one second after the step. Compare it with a run without the event.",
+      "eq": "Baseline = 100 + 10 exp(−t/τ) MW. Subtract the step from the baseline at and after the event.",
+      "compare": [
+        "Fast start",
+        {
+          "tau_s": 0.25
+        },
+        "No step",
+        {
+          "drop_MW": 0
+        }
+      ],
+      "read": "The paired change subtracts simultaneous readings. The apparent change uses the pre-event value and a reading one second later. Solid teal shows disturbed load (mw). Brown dashes show no event (mw) and purple dots show settled target (mw).",
+      "limit": "The drift is identical in both runs by construction. A nonlinear control change can invalidate this subtraction. Settle and repeat before drawing conclusions.",
+      "source": "chapter-08.html#study-evidence",
+      "source_title": "Study evidence",
+      "null": "Unavailable",
+      "columns": [
+        "No event (MW)",
+        "Settled target (MW)"
+      ]
+    },
+    "strength-gain": {
+      "title": "36. Does a stronger grid change the damping?",
+      "lesson": "connection-assessment",
+      "chapter": 5,
+      "unit": [
+        "Time (s)",
+        "Response (pu)"
+      ],
+      "fields": [
+        [
+          "strength",
+          "Fault level divided by 100 MVA",
+          2.0,
+          10.0,
+          0.5,
+          5.0
+        ],
+        [
+          "gain",
+          "Feedback gain (per second)",
+          0.0,
+          3.0,
+          0.1,
+          1.6
+        ],
+        [
+          "delay_ms",
+          "Feedback delay at 4 Hz (ms)",
+          0.0,
+          125.0,
+          2.5,
+          0.0
+        ]
+      ],
+      "aim": "Predict which combinations of grid strength and feedback make the oscillation grow.",
+      "eq": "Decay a = 1 − (2.5 g / strength) cos(2π × 4 × delay). The response is exp(−at) cos(√((8π)² − a²)t).",
+      "compare": [
+        "Weaker source",
+        {
+          "strength": 2.5
+        },
+        "Quarter-cycle lag",
+        {
+          "delay_ms": 62.5
+        }
+      ],
+      "read": "Positive decay means a shrinking envelope. Zero leaves a sustained mode. The two bounds show the envelope. Solid teal shows response (pu). Brown dashes show upper bound (pu) and purple dots show lower bound (pu).",
+      "limit": "This assumed sensitivity and single-frequency phase projection illustrate a mechanism. They cannot establish a grid-strength threshold or predict a real installation.",
+      "source": "chapter-05.html#study-evidence",
+      "source_title": "Study evidence",
+      "null": "Unavailable",
+      "columns": [
+        "Upper bound (pu)",
+        "Lower bound (pu)"
+      ]
+    },
+    "shared-mode": {
+      "title": "37. Can two stable controls interact?",
+      "lesson": "models-and-validation",
+      "chapter": 8,
+      "unit": [
+        "Time (s)",
+        "In-phase mode (pu)"
+      ],
+      "fields": [
+        [
+          "a1",
+          "Local decay A (per second)",
+          0.5,
+          2.0,
+          0.1,
+          1.0
+        ],
+        [
+          "a2",
+          "Local decay B (per second)",
+          0.5,
+          2.0,
+          0.1,
+          1.0
+        ],
+        [
+          "k",
+          "Cross coupling (per second)",
+          0.0,
+          1.5,
+          0.1,
+          0.8
+        ]
+      ],
+      "aim": "Compare the isolated units with the least damped and most damped directions of motion.",
+      "eq": "The damping matrix has diagonal entries a₁ and a₂ and off-diagonal entries −k. Its two eigenvalues are (a₁+a₂)/2 ± √(((a₁−a₂)/2)²+k²).",
+      "compare": [
+        "At boundary",
+        {
+          "k": 1
+        },
+        "Growing mode",
+        {
+          "k": 1.2
+        }
+      ],
+      "read": "Increase coupling until k² exceeds a₁a₂. The slow mode grows even though each isolated decay rate is positive. Solid teal shows in-phase mode (pu). Brown dashes show isolated a (pu) and purple dots show opposed mode (pu).",
+      "limit": "Same 4 Hz natural frequency, symmetric coupling and normalized modal responses. With zero coupling the modes are independent. These traces are not measured terminal power.",
+      "source": "chapter-08.html#study-evidence",
+      "source_title": "Study evidence",
+      "null": "Unavailable",
+      "columns": [
+        "Isolated A (pu)",
+        "Opposed mode (pu)"
+      ]
+    },
+    "commissioning-fit": {
+      "title": "38. Does the model predict a second test?",
+      "lesson": "operating-handover",
+      "chapter": 9,
+      "unit": [
+        "Time (s)",
+        "Predicted change (MW)"
+      ],
+      "fields": [
+        [
+          "delay_ms",
+          "Model delay (ms)",
+          0.0,
+          200.0,
+          5.0,
+          80.0
+        ],
+        [
+          "gain",
+          "Model gain",
+          0.5,
+          1.5,
+          0.05,
+          1.0
+        ],
+        [
+          "tau_ms",
+          "Model time constant (ms)",
+          50.0,
+          500.0,
+          10.0,
+          200.0
+        ],
+        [
+          "limit_MW",
+          "Model command limit (MW)",
+          5.0,
+          12.0,
+          0.5,
+          10.0
+        ]
+      ],
+      "aim": "Fit a synthetic 5 MW test. Freeze the settings before assessing a separate 10 MW command.",
+      "eq": "A delayed first-order response approaches min(gain × command, limit). The reference has 40 ms delay, 200 ms lag, unity gain and a 7 MW command limit.",
+      "compare": [
+        "Align delay",
+        {
+          "delay_ms": 40
+        },
+        "Add limit",
+        {
+          "delay_ms": 40,
+          "limit_MW": 7
+        }
+      ],
+      "read": "The solid and dashed lines are the 10 MW test. The dotted trace shows error on the 5 MW test. Compare both root mean square errors over two seconds. Solid teal shows predicted change (mw). Brown dashes show reference change (mw) and purple dots show 5 mw test error (mw).",
+      "limit": "Both tests are synthetic. A second test used to tune the model is no longer independent. Reserve a fresh record for validation.",
+      "source": "chapter-09.html#study-evidence",
+      "source_title": "Study evidence",
+      "null": "Unavailable",
+      "columns": [
+        "Reference change (MW)",
+        "5 MW test error (MW)"
+      ]
+    }
+  },
+  "groups": {
+    "startup-drift": "Validation",
+    "strength-gain": "Assessment",
+    "shared-mode": "Validation",
+    "commissioning-fit": "Validation"
+  },
+  "readings": {
+    "startup-drift": [
+      "Open PSCAD tutorial 14",
+      "../pscad/#study-14"
+    ],
+    "strength-gain": [
+      "Open PSCAD tutorial 13",
+      "../pscad/#study-13"
+    ],
+    "shared-mode": [
+      "Open PSCAD tutorial 15",
+      "../pscad/#study-15"
+    ],
+    "commissioning-fit": [
+      "Open PSCAD tutorial 16",
+      "../pscad/#study-16"
+    ]
+  }
+}

@@ -85,7 +85,7 @@
     if(id==='storage-coordination')baseline=x=>params.swing_MW*Math.sin(2*Math.PI*params.frequency_Hz*x);
     if(id==='import-recovery')baseline=x=>x<0 ? 100 : 100-(80-params.retained_MW)*Math.max(0,1-Math.max(0,x-.2-params.hold_s)/params.return_s);
     if(id==="recovery-clock")ys.push(0,100);
-    if(id==="model-holdout")for(const trace of other)for(const row of trace)ys.push(row[1]);
+    if(cfg.columns||id==="model-holdout")for(const trace of other)for(const row of trace)ys.push(row[1]);
     if(id==="cooling-shift")ys.push(28);
     if(baseline)ys.push(...xs.map(baseline));
     if(!ys.length){add("text",{x:18,y:50},"No feasible points in the displayed range.");return svg}
@@ -116,7 +116,7 @@
       add("circle",{cx:X(deadline),cy:Y(metrics["At deadline (MW)"]),r:4,fill:"#99470c"});
     }
     if(id==="shared-connection" && low<0) add("line",{x1:l,x2:w-r,y1:Y(0),y2:Y(0),stroke:"#99470c","stroke-dasharray":"5 4","stroke-width":2});
-    if(id==="model-holdout")other.forEach((data,i)=>add("polyline",{points:data.map(([x,y])=>X(x)+","+Y(y)).join(" "),fill:"none",stroke:i?"#694497":"#973811","stroke-dasharray":i?"2 4":"8 6","stroke-width":2.4}));
+    if(cfg.columns||id==="model-holdout")other.forEach((data,i)=>add("polyline",{points:data.map(([x,y])=>X(x)+","+Y(y)).join(" "),fill:"none",stroke:i?"#694497":"#973811","stroke-dasharray":i?"2 4":"8 6","stroke-width":2.4}));
     if(["model-holdout","ringdown","cooling-shift"].includes(id)){
       const x=X(params.stop_s??params.minutes??params.duration_ms);
       add("line",{x1:x,x2:x,y1:t,y2:h-b,stroke:"#465364","stroke-width":1.8,"stroke-dasharray":"6 4"});
@@ -167,9 +167,9 @@
   exportBtn.onclick=()=>{
     if(!last)return;const {params,q}=last;
     const rows=[["Experiment",id],["Input (key includes unit)","Value"],...Object.entries(params),[],["Result","Value"],...Object.entries(q.metrics),[],cfg.unit,...q.series];
-    if(id==="model-holdout"&&q.other){
+    if((cfg.columns||id==="model-holdout")&&q.other){
       const start=rows.indexOf(cfg.unit);
-      rows[start]=[cfg.unit[0],"Averaged EMT (MW)","PERC1-like (MW)","PERC2-like (MW)"];
+      rows[start]=cfg.columns?[...cfg.unit,...cfg.columns]:[cfg.unit[0],"Averaged EMT (MW)","PERC1-like (MW)","PERC2-like (MW)"];
       q.series.forEach((pair,i)=>rows[start+1+i]=[...pair,q.other[0][i][1],q.other[1][i][1]]);
     }
     const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");

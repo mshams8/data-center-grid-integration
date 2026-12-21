@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:06.266
+You apply a five megawatt change. The
+plots appear to show a larger drop. Which
+
+00:00:06.266 --> 00:00:07.870
+number do you trust?
+
+00:00:08.300 --> 00:00:10.469
+Let's build a repeatable test that
+
+00:00:10.469 --> 00:00:13.000
+separates a disturbance from an unfinished
+start.
+
+00:00:13.170 --> 00:00:18.710
+In PSCAD, open Study fourteen. Check the
+project name before you use Run.
+
+00:00:18.880 --> 00:00:24.578
+Double click the block. The setting is
+the time constant for the initial error,
+
+00:00:24.578 --> 00:00:27.020
+in seconds. Start with one second.
+
+00:00:27.190 --> 00:00:33.432
+We begin ten megawatts above the target.
+Even with no disturbance, the first trace
+
+00:00:33.432 --> 00:00:34.770
+keeps drifting down.
+
+00:00:35.200 --> 00:00:40.171
+At one second, the second trace gets a
+five megawatt reduction. All other
+
+00:00:40.171 --> 00:00:41.700
+conditions stay the same.
+
+00:00:42.130 --> 00:00:44.831
+Run for five seconds. Compare the two traces
+
+00:00:44.831 --> 00:00:47.870
+at the same instant, two seconds into the
+run.
+
+00:00:48.040 --> 00:00:53.598
+The first trace is still above a hundred
+megawatts. The second is above ninety
+
+00:00:53.598 --> 00:00:55.980
+five. The gap is exactly five.
+
+00:00:56.410 --> 00:01:00.934
+If you compared the reading just before
+the step with the reading one second
+
+00:01:00.934 --> 00:01:02.550
+later, you'd include the drift.
+
+00:01:02.720 --> 00:01:08.199
+Repeat with a quarter of a second for the
+time constant. Check how much error
+
+00:01:08.199 --> 00:01:09.660
+remains at the event.
+
+00:01:09.830 --> 00:01:15.912
+Now open the practice folder. Run the
+Python script on screen to generate a
+
+00:01:15.912 --> 00:01:17.650
+table of test conditions.
+
+00:01:17.820 --> 00:01:23.431
+Each row identifies the operating point,
+the grid strength, the disturbance and
+
+00:01:23.431 --> 00:01:27.640
+the control mode. Keep a matching no
+event run.
+
+00:01:27.810 --> 00:01:32.120
+The script computes teaching examples
+locally. The optional automation script
+
+00:01:32.120 --> 00:01:36.430
+changes the PSCAD setting and runs the
+cases in sequence.
+
+00:01:36.600 --> 00:01:41.637
+For a real study, check active and
+reactive power, voltage, controller
+
+00:01:41.637 --> 00:01:45.300
+states and protection flags before
+applying the event.
+
+00:01:45.470 --> 00:01:51.893
+A quiet trace can still be at the wrong
+operating point. Fix the start, repeat
+
+00:01:51.893 --> 00:01:54.890
+the run, and keep the original evidence.

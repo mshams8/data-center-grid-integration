@@ -167,6 +167,10 @@ LABS.update(ride["labs"])
 GROUPS.update(ride["groups"])
 READINGS.update(ride["readings"])
 
+quality=json.loads((HERE/'quality.json').read_text(encoding='utf8'))
+LABS.update(quality['labs'])
+GROUPS.update(quality['groups'])
+READINGS.update(quality['readings'])
 def page(title, body, asset="", script=""):
     canonical="https://mshams8.github.io/data-center-grid-integration/labs/"+("bench.html" if script else "")
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Data Center Grid Integration</title><meta name="description" content="{escape(title)}. Open engineering exercises with explicit assumptions, reproducible calculations and links to the book."><link rel="stylesheet" href="{asset}lab.css?v=30"><link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}"><script defer src="../assets/readership-live.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a href="../index.html">Data Center Grid Integration</a><a href="../course/index.html">Course</a><a href="index.html">Engineering labs</a><a href="../course/capstone-300.html">Advanced capstone</a></nav></header><main id="main">{body}</main>{script}</body></html>'''
@@ -192,12 +196,12 @@ def main():
     for group in ("Facility","Oscillations","Assessment","Mitigation","Validation","Operations","Affordability"):
         links="".join(f'<li><a href="{url}">{escape(title)}</a><small><a href="{method}">Model and ranges</a> · <a href="{script}" download>Python</a></small></li>' for g,title,url,method,script in records if group==g)
         tiles+=f'<section><h2>{group}</h2><ul>{links}</ul></section>'
-    body=f'''<p class="kicker">Engineering labs</p><p><a href="../research/ride-through/">PSCAD ride-through guide · experiments 31–34</a></p><h1>What changes at the grid connection?</h1><p class="lead">Choose a question, predict an outcome and test it. The {len(records)} labs cover the power path, dynamic response, model evidence and investment decisions.</p><p><a href="../course/assets/Python-experiments.zip" download>Download all {len(records)} Python experiments (ZIP)</a> · <a href="../course/index.html#paths">Choose a learning path</a></p><p><a href="../chapter-03.html#event-investigation">Replay the Virginia disturbance</a> · <a href="../teach/">Teaching plan</a></p><div class="catalog">{tiles}</div>'''
+    body=f'''<p class="kicker">Engineering labs</p><p><a href="../research/ride-through/">PSCAD ride-through guide · experiments 31–34</a> · <a href="../pscad/#study-13">Model testing · experiments 35–38</a></p><h1>What changes at the grid connection?</h1><p class="lead">Choose a question, predict an outcome and test it. The {len(records)} labs cover the power path, dynamic response, model evidence and investment decisions.</p><p><a href="../course/assets/Python-experiments.zip" download>Download all {len(records)} Python experiments (ZIP)</a> · <a href="../course/index.html#paths">Choose a learning path</a></p><p><a href="../chapter-03.html#event-investigation">Replay the Virginia disturbance</a> · <a href="../teach/">Teaching plan</a></p><div class="catalog">{tiles}</div>'''
     (HERE/"index.html").write_text(page("Engineering labs",body),encoding="utf-8")
     data={k:dict(v,reading=READINGS[k],source_code=(HERE/"python"/(k+".py")).read_text(encoding="utf-8").split('if __name__')[0].rstrip()) for k,v in LABS.items()}
     payload=json.dumps(data,ensure_ascii=False).replace("</","<\\/")
     body='''<a href="index.html">All engineering labs</a><p class="kicker">Python workbench</p><h1 id="title">Engineering experiment</h1><p class="lead" id="aim"></p><div id="bench"></div><noscript>Interactive controls require JavaScript. <a href="../course/assets/Python-experiments.zip">Download the standalone Python files</a> to calculate offline.</noscript>'''
-    script=f'<script type="application/json" id="models">{payload}</script><script defer src="disturbance.js"></script><script defer src="study.js"></script><script defer src="bench.js?v=34a"></script>'
+    script=f'<script type="application/json" id="models">{payload}</script><script defer src="disturbance.js"></script><script defer src="study.js"></script><script defer src="bench.js?v=38b"></script>'
     (HERE/"bench.html").write_text(page("Interactive engineering workbench",body,script=script),encoding="utf-8")
 
 if __name__=="__main__":
