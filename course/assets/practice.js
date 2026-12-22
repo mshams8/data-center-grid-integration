@@ -134,12 +134,19 @@
     form.addEventListener("change",()=>capture(false));
     form.addEventListener("submit",()=>capture(true));
   }
-  document.addEventListener("retry-study",()=>{
+  function resetChecks(){
     for(const form of document.querySelectorAll("form.quiz")){
       form.reset();form.querySelectorAll("input").forEach(e=>e.checked=false);
       const output=form.querySelector(".feedback");output.replaceChildren();delete output.dataset.ok;
       delete data[form.id];
     }
+    save();
+  }
+  $("#quiz25")?.addEventListener("click",()=>{
+    resetChecks(); const k=$("#knowledge");k.scrollIntoView({block:"start"});k.querySelector("input")?.focus({preventScroll:true})
+  });
+  document.addEventListener("retry-study",()=>{
+    resetChecks();
     $(".retry-pick")?.click();
     if($("#lab-answer")){
       $("#lab-answer").value="";

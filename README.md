@@ -1,10 +1,10 @@
 # Data Center Grid Integration
 
-[Read the book](https://mshams8.github.io/data-center-grid-integration/) · [Take the course](https://mshams8.github.io/data-center-grid-integration/course/) · [Teach](https://mshams8.github.io/data-center-grid-integration/teach/) · [Explore 38 laboratories](https://mshams8.github.io/data-center-grid-integration/labs/) · [Advanced 300 MW connection project](https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html)
+Book 2.5 and Course 2.8 · December 22, 2026 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25516140) · [Previous edition](https://doi.org/10.5281/zenodo.25489257)
 
-Book 2.4 and course 2.7, December 21, 2026. Cite this edition using [10.5281/zenodo.25489257](https://doi.org/10.5281/zenodo.25489257). The same archive includes the complete companion course. [Previous edition on Zenodo](https://doi.org/10.5281/zenodo.25456618).
+[Read the book](https://mshams8.github.io/data-center-grid-integration/) · [Open the course](https://mshams8.github.io/data-center-grid-integration/course/) · [40 experiments](https://mshams8.github.io/data-center-grid-integration/labs/) · [300 MW connection project](https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html)
 
-The new edition includes an [interactive Virginia event replay](chapter-03.html#event-investigation) and sensitivity model. The 166-page PDF links experiments 1–30 on pages 135–136 and 31–34 on page 145. Pages 158–160 introduce the video workshop. Pages 161–166 cover experiments 35–38 and PSCAD Studies 13–16, including initialization, network strength, control interactions and commissioning tests.
+The 160-page book includes ten single-line studies. Follow changes at the meter during disturbances, try two recovery experiments and evaluate an import agreement using an hourly demand profile.
 
 © Mohamed Shamseldein. All rights reserved for original material. The Dominion Energy load-return slide appears with permission in the book only. Source publications and third-party components retain their own terms. [Skulpt licence](assets/Skulpt-LICENSE.txt).
 

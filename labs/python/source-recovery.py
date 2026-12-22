@@ -7,7 +7,7 @@ def solve(case):
         ip = .2 + .8*min(1,t/case["return_s"])
         v = (e*e-(x*ip)**2)**.5 + x*case["support_pu"]
         s.append([t,v])
-    return {"metrics":{"At 1 s (pu)":s[100][1],
+    return {"metrics":{"Minimum during recovery (pu)":min(v for t,v in s),"At 1 s (pu)":s[100][1],
             "Margin at 1 s (pu)":s[100][1]-case["threshold_pu"],
             "At 2 s (pu)":s[-1][1],"Peak (pu)":max([p[1] for p in s])},"series":s}
 

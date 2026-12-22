@@ -73,11 +73,11 @@ function corridor(i){
  const state=i===0?'Closed':i<4?'Open':'Locked out',c=i?gold:green;
  let g=txt(190,16,'230 kV corridor · simplified',muted,14);
  for(const [x,name] of [[30,'A'],[190,'B'],[350,'C']])
-   g+=txt(x,42,name,'white',17)+line('M'+x+' 51v42',green,5);
+   g+=txt(x,42,name,'white',17)+line('M'+x+' 51v42',i?muted:green,5);
  g+=line('M30 72H61 M83 72H297 M319 72H350',i?'#86a3b3':green,3);
  for(const x of [61,297])
    g+=dot(x,72,c,3.8)+dot(x+22,72,c,3.8)+line('M'+x+' 72l22 '+(i?-17:0),c,3)+txt(x+11,112,state,c,14);
- if(i) g+=line('M124 49l-12 21h14l-13 22','#ff966f',4)+txt(121,41,'Fault',gold,13);
+ if(i) g+=line('M124 49l-12 21h14l-13 22','#ff966f',4)+txt(121,41,'Fault site',gold,13);
  g+=txt(190,112,i===1||i===2?'Reclosing':i===4?'Final attempts':'',muted,13);
  return svg('380 121','Stations A, B and C. '+(i?'Fault near A. ':'')+'Both ends '+state+'.',g);
 }
@@ -122,10 +122,10 @@ function drawModel(r){
  return svg('380 201','At '+clock(r.t)+', voltage '+v[0]+' pu, grid load '+v[1]+' MW, frequency '+v[2]+' Hz.',g);
 }
 function branches(r){
- let g=txt(190,16,'Equivalent bus · '+r.p.toFixed(1)+' MW',green,15)+line('M190 23V32 M35 32H345',green,3);
+ let g=txt(190,16,'Model bus · '+r.p.toFixed(1)+' MW',green,15)+line('M190 23V32 M35 32H345',green,3);
  r.loads.forEach((v,i)=>{
    const x=47+95*i,c=v<99.999?gold:green;
-   g+=line('M'+x+' 32v20',c,2)+line('M'+(x-6)+' 52h12l-6 10z',c)+txt(x,80,['Stay','Immediate','Delayed','Long'][i],muted,13)+txt(x,100,v.toFixed(1),c,15);
+   g+=(v>0?line('M'+x+' 32v20',c,2)+line('M'+(x-6)+' 52h12l-6 10z',c):line('M'+x+' 32v8m0 12v8',muted,2))+txt(x,80,['Stay','Immediate','Delayed','Long'][i],muted,13)+txt(x,100,v.toFixed(1),c,15);
  });
  return svg('380 107','Four blocks drawing '+r.loads.map(v=>v.toFixed(1)).join(', ')+' MW from the grid.',g);
 }
@@ -143,7 +143,7 @@ function draw(){
  $('.va-time').textContent=(mode?'Model · ':'July 22, 2026 · ')+title;
  $('.va-title').textContent=mode?(r.v<1?'Low voltage':r.v>1?'High voltage':r.p<400?'Backup supplies part of the load':'All four blocks on grid'):record[index][2];
  $('.va-grid').innerHTML=mode?branches(r):corridor(index);
- $('.va-desc').textContent=mode?'Grid draw per block in MW · First 12 s expanded':'Regional observations · separate from line flow';
+ $('.va-desc').textContent=mode?'Illustrative model · grid MW per block · first 12 s expanded':'Regional measurements and estimates · no bus assignment';
  $('.va-plots').innerHTML=mode?drawModel(r):regional(index);
  $('.va-copy').setAttribute('aria-live',mode&&timer?'off':'polite');
  $('.va-copy').textContent=mode?'At '+title+', backup supplies '+(400-r.p).toFixed(1)+' MW. The cursor follows all three plots. The time scale changes at 12 s and 1 min.':record[index][3];

@@ -13,7 +13,7 @@ def solve(case):
             series.append([t,net(t)+battery])
         series.append([t,net(t)+(battery if t < stop else 0)])
     values = [p[1] for p in series]
-    return {"metrics":{"Import just after event (MW)":net(0)+(battery if stop>0 else 0),
+    return {"metrics":{"Load loss less generation loss (MW)":case["load_drop"]-case["gen_drop"], "Initial change in import (MW)":net(0)+(battery if stop>0 else 0)-40, "Import just after event (MW)":net(0)+(battery if stop>0 else 0),
             "Peak import (MW)":max(values),"Peak export (MW)":max(0,-min(values)),
             "Largest change from 40 MW":max([abs(x-40) for x in values]),
             "Battery duration (s)":stop,"Battery energy used (kWh)":abs(battery)*stop/3.6},

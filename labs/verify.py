@@ -168,7 +168,7 @@ def main():
         thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start();base="http://127.0.0.1:"+str(srv.server_port)
         try:
             with sync_playwright() as pw, ZipFile(ROOT/"course/assets/Python-experiments.zip") as files:
-                assert sum(n.endswith(".py") for n in files.namelist())==38
+                assert sum(n.endswith(".py") for n in files.namelist())==40
                 for name in files.namelist():
                     assert files.read(name)==(path/name).read_bytes(),name
                 b=pw.chromium.launch(channel="chrome",headless=True)

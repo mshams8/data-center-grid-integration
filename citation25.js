@@ -1,0 +1,1 @@
+document.querySelector('#cite-text').addEventListener('click',async e=>{const el=e.currentTarget;try{await navigator.clipboard.writeText(el.previousElementSibling.innerText);el.nextElementSibling.textContent=' Citation copied.'}catch{el.nextElementSibling.textContent=' Select the citation above and copy it.'}})

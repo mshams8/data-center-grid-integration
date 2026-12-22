@@ -15,7 +15,7 @@ def solve(case):
             limit = 250
         band = (3 if v < 50 else 2) if ms <= limit else 4
         floor = None if band == 4 else (0 if band == 3 else min(v,100))
-    clear = ms/1000
+    clear = ms/1000 + (case.get("restore_s",0) if band in [2,3] else 0)
     start = clear + case["delay_s"]
     slope = case["ramp"]
     deadline = clear + case["deadline_s"]
@@ -31,7 +31,7 @@ def solve(case):
             crossing = case["delay_s"]+(90-power)/slope if power < 90 else 0
             at_check = min(100,power + slope*max(0,case["deadline_s"]-case["delay_s"]))
             margin = at_check-90
-    return {"metrics":{"Region (1=A to 4=D)":band,"Minimum during event (MW)":floor,
+    return {"metrics":{"Region (1=A to 4=D)":band,"Clock start from onset (s)":clear if crossing is not None else None,"Seconds to 90 MW after clearing":crossing+(case.get("restore_s",0) if power < 90 else 0) if crossing is not None else None,"Minimum during event (MW)":floor,
             "Retention margin (MW)":power-floor if floor is not None else None,
             "Seconds to 90 MW after recovery":crossing,"At deadline (MW)":at_check,
             "Recovery margin (MW)":margin}, "series":series}

@@ -24,7 +24,7 @@ def solve(case):
                 points.append([start+dur+3.6*(cap-e)/charge,cap])
             e = min(cap,e+charge*gap/3.6)
             points.append([(i+1)*(dur+gap),e])
-    return {"metrics":{"Per dip (kWh)":need,"First uncovered dip (0 = none)":first,
+    return {"metrics":{"Reserve before second dip (kWh)":min(cap,max(0,cap-need)+case["charge_MW"]*gap/3.6),"Reserve before third dip (kWh)":min(cap,max(0,min(cap,max(0,cap-need)+case["charge_MW"]*gap/3.6)-need)+case["charge_MW"]*gap/3.6),"Per dip (kWh)":need,"First uncovered dip (0 = none)":first,
             "Total uncovered (kWh)":unmet,"Final reserve (kWh)":e},"series":points}
 
 if __name__ == "__main__":

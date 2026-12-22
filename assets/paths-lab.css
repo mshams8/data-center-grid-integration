@@ -1,0 +1,84 @@
+.pw-lab,.pw-lab *{box-sizing:border-box}
+.pw-lab[hidden],.pw-campus>.lab-drawing,.pw-campus>.lab-zoom{display:none!important}
+.pw-lab{container:pw / inline-size;display:block;min-width:0;width:100%;margin:1.2rem 0;border:1px solid #c1d6d1;border-radius:12px;background:#fff;color:#153647;font:16px/1.45 system-ui,-apple-system,sans-serif;text-align:left;overflow:hidden;font-variant-numeric:tabular-nums}
+.pw-lab .pw-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;background:#edf7f3;padding:14px}
+.pw-lab .pw-head span{font-weight:750;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#006359}
+.pw-lab .pw-head strong{font-size:18px;line-height:1.27;color:#143747}
+.pw-lab .pw-controls,.pw-lab .pw-stops{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:12px 14px 0}
+.pw-lab button,.pw-lab select,#cedar-mode{width:auto;display:inline-block;max-width:100%;min-width:0;min-height:42px;height:auto;margin:0;border-radius:6px;border:1px solid #8cb5ab;font:650 14px/1.25 system-ui,sans-serif;padding:8px 10px;color:#064a44;background:white;cursor:pointer;box-shadow:none;white-space:normal;text-transform:none;letter-spacing:0}
+.pw-lab button:hover,.pw-lab button[aria-current=step]{background:#e1f3ed;color:#064a44;border-color:#00665d}
+.pw-lab button[aria-current=step]{box-shadow:inset 0 -3px #00665d}
+.pw-lab .pw-play,.pw-lab .pw-play:hover{min-width:82px;background:#00594f;color:white}
+.pw-lab :is(button,input,select):focus-visible,#cedar-mode:focus-visible{outline:3px solid #b44b13;outline-offset:2px}
+.pw-lab .pw-time{font-size:15px;color:#00594f;flex:1 1 172px;text-align:right}
+.pw-lab input[type=range]{display:block;min-width:0;width:calc(100% - 28px);margin:0 14px;height:36px;accent-color:#00675f;cursor:pointer;padding:0}
+.pw-lab .pw-stops{padding:0 14px 12px}
+.pw-lab .pw-stops button{font-size:13px;padding:6px 9px;flex:1 1 auto}
+.pw-lab .pw-scene{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;background:#f6fbf9;border-block:1px solid #d4e4e1}
+.pw-lab .pw-diagram,.pw-lab .pw-readout{padding:14px;min-width:0}
+.pw-lab svg{display:block;margin:0 auto;width:100%;height:auto;max-width:452px;overflow:visible;font-family:system-ui,sans-serif}
+.pw-lab svg text{font-family:system-ui,sans-serif;letter-spacing:0}
+.pw-lab .pw-key{text-align:center;color:#405d62;font-size:12px;line-height:1.4;margin:7px auto 0}
+.pw-lab .pw-readout{background:white;border-left:1px solid #d4e4e1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.pw-lab .pw-main{font-size:19px;color:#005e54;line-height:1.24;font-weight:760}
+.pw-lab .pw-main.pw-bad{color:#a13623}
+.pw-lab .pw-balance,.pw-lab .pw-tag{font-size:14px;font-weight:620}
+.pw-lab .pw-tag{color:#864111}.pw-lab .pw-tag:empty,.pw-lab .pw-detail:empty{display:none}
+.pw-lab .pw-reading{font-size:15px;line-height:1.43;border-left:3px solid #00736b;padding:4px 0 4px 10px;margin-top:7px}
+.pw-lab .pw-info{padding:12px 14px;color:#37535b;font-size:14px}
+.pw-lab .pw-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.pw-lab .pw-chart svg,.pw-lab .pw-circle{max-width:335px}
+.pw-lab .pw-pulse{display:none}
+@media(prefers-reduced-motion:no-preference){.pw-lab.pw-running .pw-pulse{display:block;animation:pw-flow .8s linear infinite}}
+@keyframes pw-flow{to{stroke-dashoffset:-18}}
+@container pw (width < 640px){
+ .pw-lab .pw-scene{grid-template-columns:100%}
+ .pw-lab .pw-diagram{padding:8px 4px}
+ .pw-lab .pw-controls,.pw-lab .pw-stops{padding-inline:9px}
+ .pw-lab .pw-readout{padding:12px;border:0;border-top:1px solid #d4e4e1}
+ .pw-lab .pw-main{font-size:18px}
+ .pw-lab .pw-time{flex-basis:100%;text-align:left}
+ .pw-lab .pw-stops button{min-height:44px;padding:5px 7px}
+ .pw-lab .pw-controls :is(button,select){flex:1 1 auto;min-height:44px;padding:6px 4px;font-size:13px}
+ .pw-lab .pw-controls .pw-play{min-width:69px}
+}
+@media print{.pw-lab .pw-controls,.pw-lab .pw-stops,.pw-lab input{display:none}.pw-lab{break-inside:avoid}}
+
+.pw-lab .pw-stops button[aria-current=false]{color:#064a44;background:white}
+.pw-lab .pw-stops button[aria-current=false]:hover{background:#eef7f3}
+.pw-lab .pw-stops button[aria-current=step]{color:white;background:#005e54;box-shadow:none}
+.pw-lab input[type=range]{max-width:none!important;inline-size:calc(100% - 28px)!important;width:calc(100% - 28px)!important}
+.pw-lab .pw-controls select{appearance:auto}
+.pw-lab .pw-controls .pw-play{min-width:86px}
+.pw-lab .pw-compare{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px;background:white}
+.pw-lab .pw-compare button{font-size:13px;background:#eef6f4;color:#005550}
+.pw-lab .pw-compare:empty{display:none}
+@container pw (width < 300px){.pw-lab .pw-controls .pw-play{min-width:72px}}
+
+.pw-lab.pw-signed .pw-main{font-size:22px}
+.pw-lab.pw-signed[data-direction=export] .pw-main,.pw-lab.pw-signed .pw-key b:last-child{color:#944006}
+.pw-lab.pw-signed[data-direction=balanced] .pw-main{color:#153647}
+.pw-lab.pw-signed .pw-key b:first-child{color:#006e64}
+.pw-lab.pw-signed .pw-balance{font-size:17px;font-weight:750}
+.pw-lab.pw-signed .pw-context{font-size:13px;color:#365663}
+.pw-lab.pw-signed .pw-tag{font-size:13px;font-weight:600;margin-top:4px}
+.pw-lab.pw-signed .pw-stops button{flex-basis:108px}
+.pw-lab.pw-signed .pw-time{flex-basis:245px}
+@container pw (width < 640px){.pw-lab.pw-signed .pw-time{flex-basis:100%}}
+.pw-lab .pw-stamp{display:block;font-size:12px;font-weight:750;margin-bottom:3px}
+.pw-lab.pw-signed .pw-stops button{flex-basis:120px}
+
+.pw-lab.pw-stores .pw-stops button{flex-basis:90px}
+.pw-lab.pw-stores .pw-detail{font-size:14px;line-height:1.4}
+.pw-lab.pw-stores .pw-detail strong{display:block;color:#65429a}
+.pw-lab.pw-stores .pw-detail div:first-of-type{margin-top:7px;font-weight:700}
+.pw-lab.pw-stores .pw-balance{color:#005e54}
+.pw-lab.pw-stores .pw-tag,.pw-lab.pw-stores .pw-balance{line-height:1.4}
+.pw-lab.pw-stores .pw-key{font-size:13px}
+.pw-lab.pw-stores .pw-power{max-width:500px}
+
+.pw-lab.pw-timed .pw-stops button{flex-basis:90px}
+.pw-lab .pw-detail{font-size:14px;line-height:1.42}
+.pw-lab .pw-detail strong{color:#153647}
+.pw-lab .pw-tag,.pw-lab .pw-balance{line-height:1.4}
+.pw-lab .pw-key{font-size:13px}

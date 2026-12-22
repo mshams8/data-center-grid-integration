@@ -1,0 +1,21 @@
+body .routepack, body .filterbar, body .cases, body .routebox {font:1rem/1.55 system-ui,sans-serif;color:#143644;box-sizing:border-box;text-align:left;letter-spacing:normal}
+.routepack *, .filterbar *, .routebox *, .cases *{box-sizing:border-box}
+.routepack{max-width:1120px;margin:2rem auto;padding:0 1rem}
+.routepack h2,.routebox h2,.cases h2{color:#103542;letter-spacing:-.02em;font-size:clamp(1.45rem,2vw,2.1rem);line-height:1.2;margin:.6rem 0 1rem}
+.routebox{padding:1.2rem;background:#edf5f1;border-left:4px solid #046862;margin:1.25rem auto;max-width:1040px}
+.routebox summary,.routepack summary{cursor:pointer;font-weight:650}
+.routepack a, .cases a, .routebox a{color:#035a54;text-decoration:underline;text-underline-offset:.2em}
+.routegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.4rem}
+.routegrid>a{padding:1.1rem;border:1px solid #b0cfc6;border-radius:.65rem;background:#f5faf8;text-decoration:none;display:block}
+.routegrid>a:hover{background:#e5f3f1}.routegrid svg{width:100%;height:82px;display:block;margin-bottom:.9rem}
+.routegrid strong{font-size:1.12rem;display:block;color:#045c56;text-decoration:underline;margin-bottom:.5rem}.routegrid span{display:block;line-height:1.45;color:#193748}
+.filterbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;background:#edf5f1;padding:1rem;margin:1.25rem auto;max-width:1120px}
+.filterbar label{display:grid;gap:.25rem;flex:1 1 155px;min-width:0;font-size:.95rem;font-weight:600}
+.filterbar :is(select,button,input),.routebox button{padding:.5rem .6rem;border-radius:.3rem;border:1px solid #387770;width:100%;min-width:0;font:1rem system-ui;background:white;color:#193748;min-height:44px}
+.filterbar button,.routebox button{color:white;background:#035955;cursor:pointer;width:auto}.filterbar output{flex-basis:100%;font-size:.96rem}
+.catalog li[hidden],.catalog section[hidden],.cases [hidden],.routebox[hidden]{display:none!important}.catalog li .labtag{display:block;margin:.4rem 0;color:#365d59;font-size:.83rem}
+.cases{max-width:1040px;margin:auto;padding:1.2rem}.cases h1{letter-spacing:-.035em;line-height:1.1;font-size:clamp(2rem,5vw,3.9rem)}.cases article{padding:1.25rem 0;border-top:1px solid #accac5}.cases article small{color:#065352;font-weight:650}.cases article h2{font-size:1.45rem}
+body .campus25{width:100%;align-self:center;min-width:0;margin:0 auto;max-width:680px}.campus25 img{max-width:100%;height:auto}.campus25 figcaption{font-size:.95rem}
+:where(.cases,.routebox,.filterbar,.routepack) :focus-visible{outline:3px solid #a45017;outline-offset:3px}
+@media(max-width:940px){.routegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.routegrid{grid-template-columns:1fr}.routegrid svg{float:right;width:92px;margin-left:.6rem}.routepack{padding:0 .35rem}.filterbar label{flex:1 1 100%}.routebox{padding:1rem}.routebox a,.routepack a{overflow-wrap:anywhere}}

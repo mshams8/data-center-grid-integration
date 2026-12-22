@@ -43,6 +43,10 @@ def build():
                          ('<a href="reference-solution.zip" download>Download the reference solution, data and script (ZIP)</a>',
                           '<a href="independent_capstone.py">Independent audit calculation (Python)</a>')]:
             solution=solution.replace(old,new)
+        import re
+        solution=re.sub(r'<div class="private25">.*?</div>', '',solution)
+        solution=re.sub(r'<link[^>]+reader25[.]css"[^>]*>|<script[^>]+reader25[.]js"[^>]*></script>', '',solution)
+        solution=re.sub(r'<a [^>]*href="reference-solution[.]zip"[^>]*>.*?</a>', '<a href="independent_capstone.py">Independent audit calculation (Python)</a>',solution)
         archive.writestr("solution.html",solution)
         archive.write(HERE.parent.parent / "labs/lab.css", "solution.css")
 

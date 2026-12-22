@@ -19,7 +19,7 @@ def solve(case):
     times = sorted(set([i / 10 for i in range(201)] + [delay]))
     trace = [[t, nominal + step(loss, t) - step(response, t - delay)] for t in times]
     initial_imbalance = loss - response if delay == 0 else loss
-    return {"metrics": {"Initial RoCoF (Hz/s)": initial_imbalance / inertia,
+    return {"metrics": {"Initial RoCoF (Hz/s)": initial_imbalance / inertia, "Without response at 20 s (Hz)":nominal+step(loss,20), "Rise avoided at 20 s (Hz)":step(response,20-delay),
                         "Highest frequency in 20 s (Hz)": max(row[1] for row in trace),
                         "Frequency at 20 s (Hz)": trace[-1][1]}, "series": trace}
 

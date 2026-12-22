@@ -171,6 +171,10 @@ quality=json.loads((HERE/'quality.json').read_text(encoding='utf8'))
 LABS.update(quality['labs'])
 GROUPS.update(quality['groups'])
 READINGS.update(quality['readings'])
+for key,v in json.loads((HERE/'revision.json').read_text(encoding='utf8')).items():
+    READINGS[key]=v['reading']
+    LABS[key]={a:b for a,b in v.items() if a not in ('source_code','reading')}
+GROUPS.update({'recovery-balance':'Operations','baseline-window':'Assessment'})
 def page(title, body, asset="", script=""):
     canonical="https://mshams8.github.io/data-center-grid-integration/labs/"+("bench.html" if script else "")
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Data Center Grid Integration</title><meta name="description" content="{escape(title)}. Open engineering exercises with explicit assumptions, reproducible calculations and links to the book."><link rel="stylesheet" href="{asset}lab.css?v=30"><link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}"><script defer src="../assets/readership-live.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><nav><a href="../index.html">Data Center Grid Integration</a><a href="../course/index.html">Course</a><a href="index.html">Engineering labs</a><a href="../course/capstone-300.html">Advanced capstone</a></nav></header><main id="main">{body}</main>{script}</body></html>'''

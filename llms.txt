@@ -1,10 +1,10 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-Book 2.4. Published online on December 21, 2026.
+Book 2.5. Published online on December 22, 2026.
 
-- [Book PDF · 166 pages](Data-Center-Grid-Integration.pdf)
-- [Cite this edition](assets/citations/book-2-4.json)
-- [Shared Zenodo archive for book 2.4 and course 2.7](https://doi.org/10.5281/zenodo.25489257)
+- [Book PDF · 160 pages](Data-Center-Grid-Integration.pdf)
+- [Cite this edition](assets/citations/book-2-5.json)
+- [Shared Zenodo archive for book 2.5 and course 2.8](https://doi.org/10.5281/zenodo.25516140)
 - [Structured index](agent-index.json)
 - [Published book 1.13 archive](https://doi.org/10.5281/zenodo.24990934)
 
@@ -88,3 +88,9 @@ Book 2.4. Published online on December 21, 2026.
 - [Which mitigation preserves grid demand?](labs/bench.html?lab=retain-import)
 
 [PSCAD Practical Workshop](https://mshams8.github.io/data-center-grid-integration/pscad/) · Online supplement with 13 tutorials, downloadable cases, comparison data, transcripts and a printable field guide.
+
+## Recovery and campus demand
+
+- [Check demand recovery at the meter](labs/bench.html?lab=recovery-balance)
+- [Compare pre-event baselines](labs/bench.html?lab=baseline-window)
+- [Earlier edition, Book 2.4 and Course 2.7](https://doi.org/10.5281/zenodo.25489257)

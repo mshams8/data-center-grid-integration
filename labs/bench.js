@@ -56,9 +56,17 @@
   form.onsubmit=e=>{e.preventDefault();schedule()};
   const read=()=>Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.valueAsNumber]));
   const defaults=Object.fromEntries(cfg.fields.map(([key,,,,,v])=>[key,v]));
-  for (const [label,preset] of [["Reset",{}],[cfg.compare[0],cfg.compare[1]],[cfg.compare[2],cfg.compare[3]]]) {
+  for (const [label,preset] of [["Reset",{}],...(id==="shared-connection"?[["Load loss only · battery idle",{battery_MW:0}]]:[]),[cfg.compare[0],cfg.compare[1]],[cfg.compare[2],cfg.compare[3]]]) {
     const b=document.createElement("button");b.type="button";b.textContent=label;
     b.onclick=()=>{for(const [k,v] of Object.entries({...defaults,...preset}))controls[k].value=v;if(label==="Reset")el("code").value=cfg.source_code;schedule()};el("presets").append(b);
+  }
+  const replayCase=id==='repeat-reserve'?cfg.replayPreset:null;
+  if(replayCase){
+    const use=()=>{for(const [key,value] of Object.entries(replayCase))controls[key].value=value};
+    const b=document.createElement('button');b.type='button';b.textContent='Recovery replay';b.id='match-replay';
+    b.onclick=()=>{use();schedule()};el('presets').append(b);
+    const back=document.createElement('a');back.href='../replay.html';back.textContent='Open the Lesson 9 replay';el('back').append(' · ',back);
+    if(new URLSearchParams(location.search).get('preset')==='replay')use();
   }
   let loaded,worker,seq=0,last,timer,timeout;
   function workerURL(){
@@ -70,6 +78,33 @@
         resolve(URL.createObjectURL(new Blob([window.labPythonSource,"\n",receiver],{type:"text/javascript"})));
       };document.head.append(script);
     });return loaded;
+  }
+  const explanation=document.createElement('div');explanation.id='live-reading';
+  el('plot').after(explanation);
+  function describe(q,p){
+    if(replayCase&&Object.entries(replayCase).every(([k,v])=>p[k]===v)){
+      const m=q.metrics, remaining=m['Reserve before third dip (kWh)'], required=m['Per dip (kWh)'];
+      explanation.innerHTML='<p style="padding:.9rem;background:#edf5f1;border-left:4px solid #00675f"><b>Lesson 9 · Recovery replay</b><br>Dips start at 0 and 12 s. Each lasts 0.5 s, leaving 11.5 s between them. A third dip at 24 s is a hypothetical extension. The remaining '+remaining.toFixed(2)+' kWh covers '+(3.6*remaining/p.deficit_MW).toFixed(3)+' s at 80 MW, leaving '+(required-remaining).toFixed(2)+' kWh unmet.</p>';
+      return;
+    }
+    if(!['recovery-balance','baseline-window','recovery-clock'].includes(id))return;
+    const m=q.metrics;
+    const key=(i,text)=>'<span style="white-space:nowrap"><i style="vertical-align:middle;display:inline-block;width:1.5em;border-top:3px '+['solid #007577','dashed #973811','dotted #694497'][i]+'"></i> '+text+'</span>';
+    let message='',keys=[];
+    if(id==='baseline-window'){
+      keys=['Grid import','Last-sample target','Mean target'];
+      const verdict=n=>Math.abs(n)<1e-8?'meets the target exactly':n<0?'falls short by '+fmt(-n)+' MW':'clears the target by '+fmt(n)+' MW';
+      message='At 1 s, '+p.restored_MW+' MW '+verdict(m['Margin vs last (MW)'])+' against the last sample and '+verdict(m['Margin vs mean (MW)'])+' against the window mean.';
+      if(Math.abs(m['Margin vs last (MW)']-m['Margin vs mean (MW)'])<1e-8)message+=' The two target lines overlap.';
+    } else if(id==='recovery-balance'){
+      keys=['Grid import','Cooling','Charging'];
+      const peak=m['Peak grid import (MW)'],secs=m['Seconds above 100 MW'];
+      message=(secs>0?'Import exceeds 100 MW for '+fmt(secs)+' s and peaks at '+fmt(peak)+' MW.':'Import stays at or below 100 MW.')+' The charging energy goes to a separate battery. Check UPS reserve independently.';
+    } else if([2,3].includes(m['Region (1=A to 4=D)'])){
+      keys=['Grid import','90 MW target'];
+      message='Fault clears at '+fmt(p.duration_ms/1000)+' s. Voltage recovers at '+fmt(m['Clock start from onset (s)'])+' s. '+(p.retained_MW>=90?'Import stays at or above 90 MW throughout.':'Import reaches 90 MW at '+fmt(m['Clock start from onset (s)']+m['Seconds to 90 MW after recovery'])+' s from onset.');
+    }
+    explanation.innerHTML=keys.length?'<div style="display:flex;gap:.35rem .9rem;flex-wrap:wrap;font-size:.9rem">'+keys.map((k,i)=>key(i,k)).join('')+'</div><p style="padding:.75rem;background:#ecf6f2;color:#103c38;border-left:3px solid #006b65">'+message+'</p>':'';
   }
   const fmt=n=>n===null?cfg.null:Number(n.toPrecision(6)).toLocaleString("en-US",{maximumSignificantDigits:6});
   function svgTrace(series, params, metrics, other=[]){
@@ -117,8 +152,8 @@
       for (const [x,y] of series.slice(1)) add("circle",{cx:X(x),cy:Y(y),r:4,fill:"#075b60"});
     }
     if(id==="recovery-clock" && [2,3].includes(metrics["Region (1=A to 4=D)"])){
-      const deadline=params.duration_ms/1000+params.deadline_s;
-      add("line",{x1:X(params.duration_ms/1000),x2:X(deadline),y1:Y(90),y2:Y(90),stroke:"#99470c","stroke-dasharray":"5 3","stroke-width":2});
+      const deadline=params.duration_ms/1000+params.restore_s+params.deadline_s;
+      add("line",{x1:X(params.duration_ms/1000+params.restore_s),x2:X(deadline),y1:Y(90),y2:Y(90),stroke:"#99470c","stroke-dasharray":"5 3","stroke-width":2});
       add("circle",{cx:X(deadline),cy:Y(metrics["At deadline (MW)"]),r:4,fill:"#99470c"});
     }
     if(id==="shared-connection" && low<0) add("line",{x1:l,x2:w-r,y1:Y(0),y2:Y(0),stroke:"#99470c","stroke-dasharray":"5 4","stroke-width":2});
@@ -127,6 +162,10 @@
       const x=X(params.stop_s??params.minutes??params.duration_ms);
       add("line",{x1:x,x2:x,y1:t,y2:h-b,stroke:"#465364","stroke-width":1.8,"stroke-dasharray":"6 4"});
       if(id==="cooling-shift")add("line",{x1:l,x2:w-r,y1:Y(28),y2:Y(28),stroke:"#973811","stroke-width":2,"stroke-dasharray":"4 4"});
+    }
+    if(id==="baseline-window"){
+      const targetPoint=series.find(a=>a[0]===1);
+      if(targetPoint){add("line",{x1:X(1),x2:X(1),y1:t,y2:h-b,stroke:"#455d62","stroke-dasharray":"4 4"});add("circle",{cx:X(1),cy:Y(targetPoint[1]),r:4.4,fill:"white",stroke:"#005957","stroke-width":2.5});}
     }
     let mark;
     if(id==="weak-grid")mark=[params.load_P_pu,metrics["Voltage at selected load (pu)"]];
@@ -141,8 +180,10 @@
     }
     return svg;
   }
+  const paths = (p,q,stock=false)=>document.dispatchEvent(new CustomEvent('path-update',{detail:{id,p,q,stock}}));
   function clear(){
-    view.clear();++seq;worker?.terminate();worker=null;clearTimeout(timer);clearTimeout(timeout);last=null;exportBtn.disabled=true;
+    paths(null,null);
+    explanation.replaceChildren();view.clear();++seq;worker?.terminate();worker=null;clearTimeout(timer);clearTimeout(timeout);last=null;exportBtn.disabled=true;
     el("metrics").replaceChildren();el("plot").replaceChildren();
   }
   function schedule(){clear();if(!form.checkValidity()){el("status").textContent="Enter a value within each field’s range.";return}
@@ -163,7 +204,7 @@
           el("status").textContent="Return metrics and [x,y] points with finite values. Use None for unavailable values.";return;
         }
         for(const[k,v]of Object.entries(q.metrics)){const box=document.createElement("div"),val=document.createElement("b");box.textContent=k;val.textContent=fmt(v);box.append(val);el("metrics").append(box)}
-        el("plot").replaceChildren(svgTrace(q.series,params,q.metrics,q.other));last={params,q};view.draw(params,q);exportBtn.disabled=false;
+        el("plot").replaceChildren(svgTrace(q.series,params,q.metrics,q.other));last={params,q};if(el("code").value===cfg.source_code)describe(q,params);view.draw(params,q);exportBtn.disabled=false;paths(params,q,code===cfg.source_code);
         el("status").textContent="Calculation complete.";
       };
       timeout=setTimeout(()=>{stop();el("status").textContent="Calculation timed out. Reset the model or shorten its loops."},12000);

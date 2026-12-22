@@ -1,4 +1,4 @@
-// Count page views and three fixed learning actions. Exclude reader input and query text.
+// Count page views and fixed learning actions. Exclude reader input and query text.
 (() => {
   'use strict';
   const host = 'mshams8.github.io';
@@ -20,7 +20,7 @@
     if (ref.protocol === 'https:' && ref.hostname !== host) source = ref.origin + '/';
   } catch {}
   const title = document.title;
-  const allowed = new Set(['course-start','experiment-start','lesson-complete']);
+  const allowed = new Set(['course-start','experiment-start','lesson-complete','chapter-open','lesson-open','lab-open','return-day']);
   window.bookViewOnly = (type, p) => type === 'event' && (!p.name || allowed.has(p.name)) ? {
     ...(p.name ? {name:p.name} : {}),
     website: p.website, hostname: host, url: page.href, title, referrer: source,
@@ -60,6 +60,17 @@
   const unit = window.DCGI?.entries?.find(e=>e.file===page.pathname.split('/').pop());
   if (window.DCGI?.course && !location.hash && route && unit && route[3][0]===unit.number)
     count('course-start');
+  // An optional, explicitly enabled, device-local day marker. No identifier or date is sent.
+  if (/chapter-\d+\.html$/.test(page.pathname)) count('chapter-open');
+  if (page.pathname.startsWith(root+'course/') && unit?.number) count('lesson-open');
+  if (page.pathname.startsWith(root+'labs/')) count('lab-open');
+  try {
+    if(localStorage.getItem('dcgi:allow-return-count')==='yes'){
+      const today=new Date().toISOString().slice(0,10),prev=localStorage.getItem('dcgi:previous-day');
+      if(prev&&prev!==today) count('return-day');
+      localStorage.setItem('dcgi:previous-day',today);
+    }
+  } catch {}
   tag.onload = () => {
     ready = true;
     window.umami?.track();

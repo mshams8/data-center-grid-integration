@@ -77,6 +77,13 @@ def review():
     equal(ac,63.1578947368421);equal(shifted,80);equal(charge_time,2.10526315789)
     pcc=gross[19]+rr["AC_charge_limit_MW"]+returned/rr["return_duration_h"]
     equal(pcc,330);equal(pcc-ratings[-1],110)
+    # Agreed 300 MW import sensitivity. Check every changing hourly baseline.
+    start=case["contingency_window"]["end_hour_local_exclusive"]
+    stop=start+int(rr["return_duration_h"])
+    end=stop+charge_time
+    staggered=[float(gross[h]+(returned/rr["return_duration_h"] if h<stop else rr["AC_charge_limit_MW"])) for h in range(start,int(np.ceil(end)))]
+    assert staggered==[300,300,290,255,255] and max(staggered)<=300
+    equal((end-23)*60,6.31578947368421)
     # The area between the linear recovery and full load integrates the missing DC energy.
     equ=case["dip"]; peak_it=case["power_base"]["IT_MW"]
     pin=case["power_base"]["UPS_input_MVA"]*equ["voltage_pu"]*equ["UPS_input_current_command_pu"]
@@ -105,7 +112,7 @@ def review():
     equal(round(saving(prob),6),6.868086)
     return {"thermal_screens_MW":ratings,"profile_excess_MWh":float(excess.sum()),"hours_over_screen":int((excess>0).sum()),
             "LP_covered_gross_MW":results,"recharge_AC_MWh":ac,"deferred_work_return_MWh":returned,"recharge_h":charge_time,
-            "recovery_peak_PCC_MW":pcc,"outage_recovery_over_screen_MW":pcc-ratings[-1],
+            "staggered_peak_MW":max(staggered),"staggered_charge_end_hour":end,"simultaneous_thermal_test_MW":pcc,"recovery_peak_PCC_MW":pcc,"outage_recovery_over_screen_MW":pcc-ratings[-1],
             "dip_PCC_MW":pin+equ["cooling_remains_grid_fed_MW"],"UPS_MWh":float(energy),"cooling_assumed_current_pu":cooling_i,
             "oscillation_Hz":float(k/5),"oscillation_peak_MW":float(spec[k]),"dispatch_USD":costs,
             "success_PV_MUSD":float(success),"early_PV_MUSD":float(early),"expected_savings_MUSD":float(saving(prob)),

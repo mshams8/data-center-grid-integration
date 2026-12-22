@@ -1,0 +1,27 @@
+body 
+body .predict25,body .decide25,body .further25{margin:1.55rem 0;padding:1.15rem 1.35rem;background:#eaf5f2;color:#132f36;border:0;border-left:4px solid #057466;border-radius:0;min-width:0}
+body .predict25 small,body .further25>summary span,.edition25 small{display:block;font:700 .78rem/1.45 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#065e58}
+body .predict25 h2,body .decide25 h2{margin:.5rem 0;font-size:1.5rem}body .predict25 p,body .decide25 p{margin:.55rem 0}body .predict25 .time25{font: .94rem/1.5 system-ui;color:#435960}
+body .further25{border-left-color:#93530b;background:#fcf4e5;padding:0}body .further25>summary{padding:1rem;cursor:pointer;line-height:1.45;font-weight:600}body .further25>summary span{color:#844308;margin-bottom:.4rem}body .more25{background:#fff;padding:1rem;min-width:0;overflow-wrap:anywhere}
+body .edition25{margin:1.25rem auto 2rem;max-width:75rem;font:1rem/1.6 system-ui;color:#193638}body .edition25 h2{font-size:1.5rem;margin:.4rem 0}
+body .edition25 a,.fold25 a{color:#045d57;text-decoration:underline;text-underline-offset:.2rem}
+body .fold25{margin:1rem 0;border:1px solid #cadeD8;padding:0 1rem;background:#fff;color:#18393a}
+body .fold25>summary{cursor:pointer;padding:1rem 0;font:600 1.02rem/1.5 system-ui}
+body .fold25>section{max-width:100%;margin-top:.6rem}
+body .routes25{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+body .routes25 a{display:block;border-top:3px solid #086661;padding:.95rem .6rem;background:#eff6f2;text-decoration:none;font-weight:700}
+body .routes25 a span{display:block;font-weight:400;color:#294346;font-size:.94rem;margin-top:.25rem}
+body.home25 main{padding-top:1.35rem}body.home25 main .cover,body.home25 main .hero{padding-top:1rem;margin:0 auto 1.2rem}body.home25 main .study-home{margin:1rem auto}body.home25 #contents,body.home25 #lessons{margin:1rem auto;padding-top:.5rem}
+.home25 .cover h1,.home25 .hero h1{font-size:clamp(2.1rem,4.4vw,4.5rem);line-height:1.04}
+.home25 main .cover figure,.home25 main .hero figure{margin-block:1rem}
+body .book-nav25{padding:1.25rem 0;border-block:1px solid #accac2;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;font:600 1rem/1.5 system-ui}
+body .book-nav25 a{color:#035951;text-decoration:underline}
+body .time25{font-size:.92rem}body 
+body .lab-limit25{font-size:1rem;background:#f1f6f4;border-left:3px solid #167263;padding:.8rem 1rem}
+@media(max-width:730px){body .routes25{grid-template-columns:1fr;gap:.5rem}body .routes25 a{padding:.55rem .65rem}body .more25{padding:.35rem}body .fold25{padding:0 .8rem}body.home25 main #paths{margin:1rem 0}body.home25 main .hero h1,body.home25 main .cover h1{font-size:2.3rem}body.home25 .cover .subtitle{font-size:1.16rem}}
+
+body.home25 .cover .author-portrait{display:flex;align-items:center;gap:.9rem;text-decoration:none;margin:1rem 0;color:#102e37;font-weight:600}
+body.home25 .cover .author-portrait img{display:block;width:64px;height:64px;object-fit:cover;border-radius:50%}
+body.home25 .cover .author-portrait small{display:block;color:#08675f;font:.8rem system-ui;letter-spacing:.08em;text-transform:uppercase}
+body .back25{margin:1rem 0;font:600 .9rem/1.7 system-ui}body .back25 a{color:#085c54}body #quiz25{font:600 .94rem system-ui;cursor:pointer;background:#fff;color:#065d57;border:1px solid currentColor;padding:.65rem}
+body #finish25,body #knowledge,body #reader-privacy{scroll-margin-top:10rem}body .predict25 summary{cursor:pointer;color:#005f57;font-weight:600}
