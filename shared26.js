@@ -1,5 +1,24 @@
 (()=>{
 if (window.top!==window || document.querySelector('#ms-global'))return;
+// If the common stylesheet is unavailable, keep section switching and reader
+// controls usable. Apply only on a missing theme, before creating the header.
+if (!getComputedStyle(document.documentElement).getPropertyValue('--ms-sans').trim()) {
+  const fallback = document.createElement('style');
+  fallback.id = 'ms-navigation-fallback';
+  fallback.textContent = `
+:root{--ms-bg:#fafbf8;--ms-ink:#102d3c;--ms-teal:#005f58;--ms-deep:#00433f;--ms-tint:#e3f1ec;--ms-muted:#455e66;--ms-rule:#ccdcd6;--ms-serif:Georgia,'Times New Roman',serif;--ms-sans:'Segoe UI',Arial,sans-serif;--ms-gap:clamp(1rem,3vw,2rem)}
+#ms-global,#ms-foot,.ms-local{position:static;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0;color:var(--ms-ink);background:var(--ms-bg);font:1rem/1.4 var(--ms-sans);border-block:1px solid var(--ms-rule)}
+#ms-global>div,#ms-foot>div,.ms-local{max-width:1240px;margin:auto;padding:.6rem var(--ms-gap);display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;box-sizing:border-box}
+#ms-global nav,#ms-foot nav{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem;position:static;margin:0;padding:0;width:auto}
+#ms-global a,#ms-foot a,.ms-local a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;color:var(--ms-ink);padding:.4rem .65rem;font:600 1rem/1.3 var(--ms-sans);text-decoration:none}
+#ms-global .ms-name{font:1.35rem var(--ms-serif);padding:0;gap:.6rem}
+#ms-global b{display:grid;place-items:center;background:var(--ms-ink);color:white;border-radius:50%;width:34px;height:34px;font:1rem var(--ms-serif)}
+#ms-global [aria-current],#ms-global a:hover,#ms-foot a:hover{background:var(--ms-tint);text-decoration:underline;text-underline-offset:.25em}
+a.ms-skip:not(:focus){position:absolute!important;left:-9999px!important}
+@media(max-width:800px){#ms-global>div{padding:.25rem .6rem;gap:0}#ms-global nav{width:100%;justify-content:space-between}#ms-global nav a{font-size:clamp(.8rem,3.8vw,1rem);padding:.2rem .25rem}}
+`;
+  document.head.appendChild(fallback);
+}
 const base='/data-center-grid-integration/', path=location.pathname;
 const section=path.startsWith(base+'labs/')?'Labs':path.startsWith(base+'teach/')?'Teach':path.startsWith(base+'course/')?'Course':path.startsWith(base)?'Book':'Portfolio';
 const links={'Portfolio':'/','Book':base,'Course':base+'course/','Labs':base+'labs/','Teach':base+'teach/'};
