@@ -1,6 +1,8 @@
 # Data Center Grid Integration
 
-Course 2.9 · [Cite by version and URL](CITATION.cff)
+[Book 2.6 and Course 2.9 on Zenodo](https://doi.org/10.5281/zenodo.25557620)
+
+Course 2.9 · [Citation metadata](CITATION.cff)
 
 - [Book 2.6 PDF · 169 pages](../Data-Center-Grid-Integration-2.6.pdf)
 - [Structured index](agent-index.json)

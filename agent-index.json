@@ -7,7 +7,7 @@
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published",
-  "citation": "Cite this edition by version and URL. The archive DOI identifies the previous edition.",
+  "citation": "Book 2.6 and Course 2.9 share the edition DOI 10.5281/zenodo.25557620.",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "labs/index.html",
@@ -1945,7 +1945,13 @@
   "public_url": "https://mshams8.github.io/data-center-grid-integration/",
   "lastReviewed": "2026-12-23",
   "pdf_pages": 169,
-  "public_archive": null,
+  "public_archive": {
+    "edition": "2.6",
+    "doi": "10.5281/zenodo.25557620",
+    "book": "2.6",
+    "course": "2.9",
+    "datePublished": "2026-12-23"
+  },
   "chapters": 13,
   "lessons": 13,
   "experiment_count": 40,
@@ -2086,8 +2092,8 @@
     "playlist": "https://www.youtube.com/playlist?list=PLPOf0gEo-zLY",
     "model_testing": "pscad/Model-testing.zip"
   },
-  "edition_doi": null,
-  "archive_doi": null,
+  "edition_doi": "10.5281/zenodo.25557620",
+  "archive_doi": "10.5281/zenodo.25557620",
   "previous_archive": {
     "edition": "2.5",
     "doi": "10.5281/zenodo.25516140",

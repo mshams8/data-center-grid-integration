@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite Course 2.9 using the edition and URL."
+message: "Cite Course 2.9 using the edition and shared Zenodo DOI."
 title: "Data Center Grid Integration"
 authors:
   - &author
@@ -7,6 +7,7 @@ authors:
     given-names: Mohamed
     orcid: "https://orcid.org/0000-0001-9062-2329"
 date-released: 2026-12-23
+doi: "10.5281/zenodo.25557620"
 version: "2.9"
 url: "https://mshams8.github.io/data-center-grid-integration/course/"
 

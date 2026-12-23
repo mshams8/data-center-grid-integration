@@ -1,5 +1,7 @@
 # Data Center Grid Integration
 
+[Book 2.6 and Course 2.9 on Zenodo](https://doi.org/10.5281/zenodo.25557620)
+
 Book 2.6 and Course 2.9 · [169-page PDF](Data-Center-Grid-Integration-2.6.pdf)
 
 Archived Book 2.5 and Course 2.8 · December 22, 2026 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25516140) · [Previous edition](https://doi.org/10.5281/zenodo.25489257)
