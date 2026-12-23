@@ -19,6 +19,19 @@
     const ref = new URL(document.referrer);
     if (ref.protocol === 'https:' && ref.hostname !== host) source = ref.origin + '/';
   } catch {}
+  // Only count referrals from known HTTPS hosts. Exclude paths and queries.
+  const assistantReferrer = (() => {
+    const providers = new Map([
+      ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'],
+      ['perplexity.ai', 'perplexity'], ['www.perplexity.ai', 'perplexity'],
+      ['claude.ai', 'claude'], ['gemini.google.com', 'gemini'],
+      ['copilot.microsoft.com', 'copilot'], ['grok.com', 'grok']
+    ]);
+    try {
+      const ref = new URL(document.referrer);
+      return ref.protocol === 'https:' ? providers.get(ref.hostname) : null;
+    } catch { return null; }
+  })();
   const title = document.title;
   const allowed = new Set(['course-start','experiment-start','lesson-complete','chapter-open','lesson-open','lab-open','return-day']);
   window.bookViewOnly = (type, p) => type === 'event' && (!p.name || allowed.has(p.name)) ? {
@@ -55,6 +68,13 @@
     const mark = e.target.closest('.toggle-read');
     if (mark?.getAttribute('aria-pressed') === 'true') count('lesson-complete');
   });
+  if (assistantReferrer) {
+    const section = page.pathname.startsWith(root+'course/') ? 'course' :
+      ['labs','experiments','questions'].includes(page.pathname.slice(root.length).split('/')[0]) ? 'guides' : 'book';
+    const eventName = 'ai-referral-' + assistantReferrer + '-' + section;
+    allowed.add(eventName);
+    count(eventName);
+  }
   const path = new URLSearchParams(location.search).get('path');
   const route = window.DCGI?.paths?.find(p=>p[0]===path);
   const unit = window.DCGI?.entries?.find(e=>e.file===page.pathname.split('/').pop());

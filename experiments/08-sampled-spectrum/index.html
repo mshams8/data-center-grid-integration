@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which oscillation survives the reporting rate? | Data Center Grid Integration</title><link rel="canonical" href="https://mshams8.github.io/data-center-grid-integration/experiments/08-sampled-spectrum/"><meta name="description" content="Locate the apparent frequency of a sampled oscillation and inspect spectral leakage.">
+<meta property="og:title" content="Which oscillation survives the reporting rate?"><meta property="og:description" content="Locate the apparent frequency of a sampled oscillation and inspect spectral leakage."><meta property="og:url" content="https://mshams8.github.io/data-center-grid-integration/experiments/08-sampled-spectrum/">
+<meta name="author" content="Mohamed Shamseldein"><link rel="stylesheet" href="/data-center-grid-integration/assets/guide.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://mshams8.github.io/data-center-grid-integration/experiments/08-sampled-spectrum/#page",
+  "url": "https://mshams8.github.io/data-center-grid-integration/experiments/08-sampled-spectrum/",
+  "headline": "Which oscillation survives the reporting rate?",
+  "name": "Which oscillation survives the reporting rate?",
+  "inLanguage": "en",
+  "description": "Locate the apparent frequency of a sampled oscillation and inspect spectral leakage.",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Shamseldein",
+    "url": "https://mshams8.github.io/",
+    "sameAs": "https://orcid.org/0000-0001-9062-2329"
+  },
+  "datePublished": "2026-12-23",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://mshams8.github.io/data-center-grid-integration/",
+    "name": "Data Center Grid Integration"
+  },
+  "citation": [
+    "https://www.pnnl.gov/publications/measurement-adequacy-monitoring-data-center-oscillations",
+    "https://numpy.org/doc/stable/reference/routines.fft.html"
+  ],
+  "relatedLink": [
+    "https://mshams8.github.io/data-center-grid-integration/labs/bench.html?lab=sampled-spectrum",
+    "https://mshams8.github.io/data-center-grid-integration/labs/python/sampled-spectrum.py",
+    "https://mshams8.github.io/data-center-grid-integration/chapter-04.html",
+    "https://mshams8.github.io/data-center-grid-integration/course/oscillations-and-shafts.html"
+  ],
+  "learningResourceType": "Worked example",
+  "teaches": "Which oscillation survives the reporting rate?"
+}
+</script>
+<script defer src="/data-center-grid-integration/assets/guide.js"></script><script defer src="/data-center-grid-integration/assets/readership-live.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><nav aria-label="Main"><a href="/data-center-grid-integration/" class="">Data Center Grid Integration</a><a href="/data-center-grid-integration/questions/" class="">Questions</a><a href="/data-center-grid-integration/experiments/" class="">Lab guides</a><a href="/data-center-grid-integration/course/" class="">Course</a><a href="#cite" class="">Cite</a></nav></header>
+<main id="main" class=""><p class="tag">Lab 08 · Stability and monitoring</p><h1>Which oscillation survives the reporting rate?</h1>
+<p class="lead">Locate the apparent frequency of a sampled oscillation and inspect spectral leakage.</p><div class="links"><a href="/data-center-grid-integration/labs/bench.html?lab=sampled-spectrum" class="action">Run Lab 08 →</a><a href="/data-center-grid-integration/labs/python/sampled-spectrum.py" class="">Python calculation</a><a href="/data-center-grid-integration/chapter-04.html" class="">Chapter 4</a><a href="/data-center-grid-integration/course/oscillations-and-shafts.html" class="">Course lesson</a></div><h2>Compare two cases</h2><p>Reporting rate (samples/s) 30 → 90</p><figure><figcaption>Largest bin (Hz)</figcaption><div>Base case · <strong>7</strong></div><div class="chart" aria-hidden="true"><span class="bar " style="left:0.00000%;width:30.43478%"></span><span class="axis" style="left:0.00000%"></span></div><div>Faster reporting · <strong>23</strong></div><div class="chart" aria-hidden="true"><span class="bar alt" style="left:0.00000%;width:100.00000%"></span><span class="axis" style="left:0.00000%"></span></div><small>Calculated comparison on a common scale. The dark line marks zero.</small></figure><h2>How to read the result</h2><p>The default folds 23 Hz to 7 Hz. Faster reporting resolves it; a non-integer number of cycles spreads amplitude across bins.</p><p></p><table><thead><tr><th scope="col">Output</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">Bin spacing (Hz)</th><td>0.5</td><td><span>0.5</span></td></tr><tr><th scope="row">Largest bin (Hz)</th><td>7</td><td><strong>23</strong></td></tr><tr><th scope="row">Apparent peak amplitude (MW)</th><td>12</td><td><span>12</span></td></tr></tbody></table><h2>Calculation and limits</h2><p>X[k] = Σ P[n] exp(−j2πkn/N). Scale by 2/N for positive-frequency peaks, and 1/N for DC and the Nyquist bin. Bin spacing = 1 / record length.</p><p>Synthetic samples of real power with an ideal rectangular window. A PMU reporting rate, waveform sample rate and filter bandwidth describe different parts of the measurement chain. This example omits filtering and noise.</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p><table><thead><tr><th scope="col">Input</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">report_rate_Hz</th><td>30</td><td><strong>90</strong></td></tr><tr><th scope="row">window_s</th><td>2</td><td><span>2</span></td></tr><tr><th scope="row">forcing_Hz</th><td>23</td><td><span>23</span></td></tr><tr><th scope="row">amplitude_MW</th><td>12</td><td><span>12</span></td></tr></tbody></table></details><h2>Sources and further reading</h2><ul class="sources"><li><a href="https://www.pnnl.gov/publications/measurement-adequacy-monitoring-data-center-oscillations" class="">K. Chatterjee et al. Measurement Adequacy for Monitoring Data Center Oscillations. Pacific Northwest National Laboratory, PNNL-39191, April 2026. Introduction, Figs. 1–2; analysis of reporting rate and filtering.</a></li><li><a href="https://numpy.org/doc/stable/reference/routines.fft.html" class="">NumPy, real-valued discrete Fourier transforms</a></li></ul><p class="small">The sources explain the underlying methods or context. The numerical comparison is a teaching calculation. For a project, confirm the applicable documents and settings.</p><div class="links"><a href="/data-center-grid-integration/experiments/" class="">All 40 guides</a><a href="/data-center-grid-integration/labs/" class="">Experiment catalogue</a></div>
+<aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">Shamseldein, M. (2026). Which oscillation survives the reporting rate? Data Center Grid Integration, online supplement. https://mshams8.github.io/data-center-grid-integration/experiments/08-sampled-spectrum/</p>
+<button id="copy" type="button" hidden>Copy citation</button>
+<p class="small">Use the page URL for this online supplement. The <a href="https://doi.org/10.5281/zenodo.25557620" class="">archived Book 2.6 and Course 2.9</a> have a shared DOI (10.5281/zenodo.25557620). The archive preserves the original release.</p></aside></main>
+<footer><nav aria-label="Related resources"><a href="https://mshams8.github.io/" class="">Mohamed Shamseldein</a><a href="/data-center-grid-integration/requirements/" class="">Global tracker</a><a href="/data-center-grid-integration/teach/" class="">For educators</a><a href="/data-center-grid-integration/reader-feedback.html" class="">Feedback</a><a href="/data-center-grid-integration/index.html#reader-privacy" class="">Reader privacy</a></nav></footer></body></html>

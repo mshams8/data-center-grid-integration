@@ -94,3 +94,14 @@ Book 2.6 · [Citation metadata](CITATION.cff)
 - [Check demand recovery at the meter](labs/bench.html?lab=recovery-balance)
 - [Compare pre-event baselines](labs/bench.html?lab=baseline-window)
 - [Earlier edition, Book 2.4 and Course 2.7](https://doi.org/10.5281/zenodo.25489257)
+
+## Online engineering guides
+
+- [25 engineering questions](https://mshams8.github.io/data-center-grid-integration/questions/)
+- [40 worked lab guides](https://mshams8.github.io/data-center-grid-integration/experiments/)
+- [International tracker](https://mshams8.github.io/data-center-grid-integration/requirements/compare/)
+- [Questions with references](https://mshams8.github.io/data-center-grid-integration/questions/index.md)
+- [Experiment limits](https://mshams8.github.io/data-center-grid-integration/experiments/index.md)
+- [Paired numerical cases](https://mshams8.github.io/data-center-grid-integration/experiments/index.json)
+
+Cite individual web supplements by URL. The edition DOI identifies the archived release.

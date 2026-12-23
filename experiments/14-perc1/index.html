@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERC1 response to a voltage dip | Data Center Grid Integration</title><link rel="canonical" href="https://mshams8.github.io/data-center-grid-integration/experiments/14-perc1/"><meta name="description" content="Explore the timing assumptions in an aggregate load model.">
+<meta property="og:title" content="PERC1 response to a voltage dip"><meta property="og:description" content="Explore the timing assumptions in an aggregate load model."><meta property="og:url" content="https://mshams8.github.io/data-center-grid-integration/experiments/14-perc1/">
+<meta name="author" content="Mohamed Shamseldein"><link rel="stylesheet" href="/data-center-grid-integration/assets/guide.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://mshams8.github.io/data-center-grid-integration/experiments/14-perc1/#page",
+  "url": "https://mshams8.github.io/data-center-grid-integration/experiments/14-perc1/",
+  "headline": "PERC1 response to a voltage dip",
+  "name": "PERC1 response to a voltage dip",
+  "inLanguage": "en",
+  "description": "Explore the timing assumptions in an aggregate load model.",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Shamseldein",
+    "url": "https://mshams8.github.io/",
+    "sameAs": "https://orcid.org/0000-0001-9062-2329"
+  },
+  "datePublished": "2026-12-23",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://mshams8.github.io/data-center-grid-integration/",
+    "name": "Data Center Grid Integration"
+  },
+  "citation": [
+    "https://www.powerworld.com/files/Power-Electronic-Reconnecting-and-Ceasing-PERC1-Load-Model.pdf",
+    "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf"
+  ],
+  "relatedLink": [
+    "https://mshams8.github.io/data-center-grid-integration/course/models-and-validation.html#experiment",
+    "https://mshams8.github.io/data-center-grid-integration/labs/python/14-perc1.py",
+    "https://mshams8.github.io/data-center-grid-integration/chapter-08.html",
+    "https://mshams8.github.io/data-center-grid-integration/course/models-and-validation.html"
+  ],
+  "learningResourceType": "Worked example",
+  "teaches": "PERC1 response to a voltage dip"
+}
+</script>
+<script defer src="/data-center-grid-integration/assets/guide.js"></script><script defer src="/data-center-grid-integration/assets/readership-live.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><nav aria-label="Main"><a href="/data-center-grid-integration/" class="">Data Center Grid Integration</a><a href="/data-center-grid-integration/questions/" class="">Questions</a><a href="/data-center-grid-integration/experiments/" class="">Lab guides</a><a href="/data-center-grid-integration/course/" class="">Course</a><a href="#cite" class="">Cite</a></nav></header>
+<main id="main" class=""><p class="tag">Lab 14 · Model validation</p><h1>PERC1 response to a voltage dip</h1>
+<p class="lead">Explore the timing assumptions in an aggregate load model.</p><div class="links"><a href="/data-center-grid-integration/course/models-and-validation.html#experiment" class="action">Run Lab 14 →</a><a href="/data-center-grid-integration/labs/python/14-perc1.py" class="">Python calculation</a><a href="/data-center-grid-integration/chapter-08.html" class="">Chapter 8</a><a href="/data-center-grid-integration/course/models-and-validation.html" class="">Course lesson</a></div><p class="ref"><a href="/data-center-grid-integration/questions/perc-reconnection/" class="">How does a PERC1 cessation fraction change recovered MW?</a></p><h2>Compare two cases</h2><p>Reconnecting share of ceased load (%) 75 → 100</p><figure><figcaption>Final online share (%)</figcaption><div>Base case · <strong>85</strong></div><div class="chart" aria-hidden="true"><span class="bar " style="left:0.00000%;width:85.00000%"></span><span class="axis" style="left:0.00000%"></span></div><div>Full return · <strong>100</strong></div><div class="chart" aria-hidden="true"><span class="bar alt" style="left:0.00000%;width:100.00000%"></span><span class="axis" style="left:0.00000%"></span></div><small>Calculated comparison on a common scale. The dark line marks zero.</small></figure><h2>How to read the result</h2><p>Only the ceased fraction is eligible to reconnect in this simplified model. The rest of the protected load continues operating.</p><p></p><table><thead><tr><th scope="col">Output</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">Ceased (%)</th><td>60</td><td><span>60</span></td></tr><tr><th scope="row">Final online share (%)</th><td>85</td><td><strong>100</strong></td></tr><tr><th scope="row">Post clear MW</th><td>52</td><td><span>52</span></td></tr><tr><th scope="row">Settled MW</th><td>88</td><td><strong>100</strong></td></tr><tr><th scope="row">Restart ms</th><td>200</td><td><span>200</span></td></tr><tr><th scope="row">End ms</th><td>350</td><td><span>350</span></td></tr></tbody></table><h2>Calculation and limits</h2><p>Cease a fraction when filtered voltage is below threshold for the timer duration. Restore the specified part of that fraction after the reconnect delay and ramp.</p><p>This trajectory illustrates one part of PERC1. It omits detailed converter switching and several possible equipment controls.</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p><table><thead><tr><th scope="col">Input</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">voltage_pu</th><td>0.7</td><td><span>0.7</span></td></tr><tr><th scope="row">duration_ms</th><td>150</td><td><span>150</span></td></tr><tr><th scope="row">Vcease_pu</th><td>0.8</td><td><span>0.8</span></td></tr><tr><th scope="row">Tcease_ms</th><td>50</td><td><span>50</span></td></tr><tr><th scope="row">Fcease_pct</th><td>60</td><td><span>60</span></td></tr><tr><th scope="row">Frecon_pct</th><td>75</td><td><strong>100</strong></td></tr><tr><th scope="row">Trecon_ms</th><td>50</td><td><span>50</span></td></tr><tr><th scope="row">Tramp_ms</th><td>150</td><td><span>150</span></td></tr></tbody></table></details><h2>Sources and further reading</h2><ul class="sources"><li><a href="https://www.powerworld.com/files/Power-Electronic-Reconnecting-and-Ceasing-PERC1-Load-Model.pdf" class="">J. Weber. Power Electronic Reconnecting and Ceasing Load Model. PowerWorld, NERC Load Modeling Task Force webinar, November 18, 2025. Slides 9–23, block diagram and cease/reconnect logic.</a></li><li><a href="https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf" class="">NERC. Data Center Load Modeling Technical Reference. Final, July 30, 2026. Chs. 2–4, especially pp. 18–22, 35–48 and 52–65.</a></li></ul><p class="small">The sources explain the underlying methods or context. The numerical comparison is a teaching calculation. For a project, confirm the applicable documents and settings.</p><div class="links"><a href="/data-center-grid-integration/experiments/" class="">All 40 guides</a><a href="/data-center-grid-integration/labs/" class="">Experiment catalogue</a></div>
+<aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">Shamseldein, M. (2026). PERC1 response to a voltage dip. Data Center Grid Integration, online supplement. https://mshams8.github.io/data-center-grid-integration/experiments/14-perc1/</p>
+<button id="copy" type="button" hidden>Copy citation</button>
+<p class="small">Use the page URL for this online supplement. The <a href="https://doi.org/10.5281/zenodo.25557620" class="">archived Book 2.6 and Course 2.9</a> have a shared DOI (10.5281/zenodo.25557620). The archive preserves the original release.</p></aside></main>
+<footer><nav aria-label="Related resources"><a href="https://mshams8.github.io/" class="">Mohamed Shamseldein</a><a href="/data-center-grid-integration/requirements/" class="">Global tracker</a><a href="/data-center-grid-integration/teach/" class="">For educators</a><a href="/data-center-grid-integration/reader-feedback.html" class="">Feedback</a><a href="/data-center-grid-integration/index.html#reader-privacy" class="">Reader privacy</a></nav></footer></body></html>

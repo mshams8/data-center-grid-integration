@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can two storage devices amplify a swing? | Data Center Grid Integration</title><link rel="canonical" href="https://mshams8.github.io/data-center-grid-integration/experiments/21-storage-coordination/"><meta name="description" content="Change device limits and delay to test whether two storage commands cancel a swing.">
+<meta property="og:title" content="Can two storage devices amplify a swing?"><meta property="og:description" content="Change device limits and delay to test whether two storage commands cancel a swing."><meta property="og:url" content="https://mshams8.github.io/data-center-grid-integration/experiments/21-storage-coordination/">
+<meta name="author" content="Mohamed Shamseldein"><link rel="stylesheet" href="/data-center-grid-integration/assets/guide.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://mshams8.github.io/data-center-grid-integration/experiments/21-storage-coordination/#page",
+  "url": "https://mshams8.github.io/data-center-grid-integration/experiments/21-storage-coordination/",
+  "headline": "Can two storage devices amplify a swing?",
+  "name": "Can two storage devices amplify a swing?",
+  "inLanguage": "en",
+  "description": "Change device limits and delay to test whether two storage commands cancel a swing.",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Shamseldein",
+    "url": "https://mshams8.github.io/",
+    "sameAs": "https://orcid.org/0000-0001-9062-2329"
+  },
+  "datePublished": "2026-12-23",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://mshams8.github.io/data-center-grid-integration/",
+    "name": "Data Center Grid Integration"
+  },
+  "citation": [
+    "https://arxiv.org/abs/2508.14318v2",
+    "https://doi.org/10.1049/gtd2.70369",
+    "https://www.esig.energy/reports-briefs/large-loads-behaviors-capabilities/"
+  ],
+  "relatedLink": [
+    "https://mshams8.github.io/data-center-grid-integration/labs/bench.html?lab=storage-coordination",
+    "https://mshams8.github.io/data-center-grid-integration/labs/python/storage-coordination.py",
+    "https://mshams8.github.io/data-center-grid-integration/chapter-06.html",
+    "https://mshams8.github.io/data-center-grid-integration/course/select-mitigation.html"
+  ],
+  "learningResourceType": "Worked example",
+  "teaches": "Can two storage devices amplify a swing?"
+}
+</script>
+<script defer src="/data-center-grid-integration/assets/guide.js"></script><script defer src="/data-center-grid-integration/assets/readership-live.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><nav aria-label="Main"><a href="/data-center-grid-integration/" class="">Data Center Grid Integration</a><a href="/data-center-grid-integration/questions/" class="">Questions</a><a href="/data-center-grid-integration/experiments/" class="">Lab guides</a><a href="/data-center-grid-integration/course/" class="">Course</a><a href="#cite" class="">Cite</a></nav></header>
+<main id="main" class=""><p class="tag">Lab 21 · Flexibility and recovery</p><h1>Can two storage devices amplify a swing?</h1>
+<p class="lead">Change device limits and delay to test whether two storage commands cancel a swing.</p><div class="links"><a href="/data-center-grid-integration/labs/bench.html?lab=storage-coordination" class="action">Run Lab 21 →</a><a href="/data-center-grid-integration/labs/python/storage-coordination.py" class="">Python calculation</a><a href="/data-center-grid-integration/chapter-06.html" class="">Chapter 6</a><a href="/data-center-grid-integration/course/select-mitigation.html" class="">Course lesson</a></div><p class="ref"><a href="/data-center-grid-integration/questions/fast-buffer/" class="">When should a data center combine a fast buffer with a battery?</a></p><h2>Compare two cases</h2><p>Fast buffer limit (MW) 12 → 0</p><figure><figcaption>Residual peak (MW)</figcaption><div>Base case · <strong>2.5067</strong></div><div class="chart" aria-hidden="true"><span class="bar " style="left:0.00000%;width:24.32505%"></span><span class="axis" style="left:0.00000%"></span></div><div>Battery alone · <strong>10.305</strong></div><div class="chart" aria-hidden="true"><span class="bar alt" style="left:0.00000%;width:100.00000%"></span><span class="axis" style="left:0.00000%"></span></div><small>Calculated comparison on a common scale. The dark line marks zero.</small></figure><h2>How to read the result</h2><p>The solid curve is the remaining MW at the grid. A negative reduction means amplification. At 2 Hz, a 250 ms delay reverses the intended cancellation. Check each energy swing against usable capacity.</p><p></p><table><thead><tr><th scope="col">Output</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">Residual peak (MW)</th><td>2.5067</td><td><strong>10.305</strong></td></tr><tr><th scope="row">Peak reduction (%)</th><td>74.933</td><td><strong>-3.0487</strong></td></tr><tr><th scope="row">Battery peak (MW)</th><td>2.4254</td><td><span>2.4254</span></td></tr><tr><th scope="row">Fast buffer peak (MW)</th><td>9.7014</td><td><strong>0</strong></td></tr><tr><th scope="row">Battery swing (MJ)</th><td>0.38601</td><td><span>0.38601</span></td></tr><tr><th scope="row">Fast buffer swing (MJ)</th><td>1.544</td><td><strong>0</strong></td></tr></tbody></table><h2>Calculation and limits</h2><p>For a sine wave, split the command using H = 1/(1 + j f/fc) and 1 − H. Limit each command amplitude, then delay both by 2πfτ radians. Subtract their vector sum from the load. Energy swing = peak MW ÷ (πf) in MJ.</p><p>Illustrative steady sinusoid. Each device tracks its allocated command up to a peak limit. No clipping harmonics, losses, energy exhaustion or closed-loop plant dynamics. Smoothing alone cannot establish modal damping.</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p><table><thead><tr><th scope="col">Input</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">swing_MW</th><td>10</td><td><span>10</span></td></tr><tr><th scope="row">frequency_Hz</th><td>2</td><td><span>2</span></td></tr><tr><th scope="row">split_Hz</th><td>0.5</td><td><span>0.5</span></td></tr><tr><th scope="row">battery_MW</th><td>5</td><td><span>5</span></td></tr><tr><th scope="row">buffer_MW</th><td>12</td><td><strong>0</strong></td></tr><tr><th scope="row">delay_ms</th><td>20</td><td><span>20</span></td></tr></tbody></table></details><h2>Sources and further reading</h2><ul class="sources"><li><a href="https://arxiv.org/abs/2508.14318v2" class="">E. Choukse et al. Power Stabilization for AI Training Datacenters. Preprint, arXiv:2508.14318v2, August 2025. Production observations, hardware tests and simulations.</a></li><li><a href="https://doi.org/10.1049/gtd2.70369" class="">M. Shamseldein. Mitigating Grid Stability Risks From Large AI Data Centres: A Three-Mode Supervisory Control Framework for Centralized UPS Systems. IET Generation, Transmission &amp; Distribution, 2026. Control framework and simulation results. DOI 10.1049/gtd2.70369.</a></li><li><a href="https://www.esig.energy/reports-briefs/large-loads-behaviors-capabilities/" class="">ESIG · Large Loads, Behaviors, Capabilities, and Limitations</a></li></ul><p class="small">The sources explain the underlying methods or context. The numerical comparison is a teaching calculation. For a project, confirm the applicable documents and settings.</p><div class="links"><a href="/data-center-grid-integration/experiments/" class="">All 40 guides</a><a href="/data-center-grid-integration/labs/" class="">Experiment catalogue</a></div>
+<aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">Shamseldein, M. (2026). Can two storage devices amplify a swing? Data Center Grid Integration, online supplement. https://mshams8.github.io/data-center-grid-integration/experiments/21-storage-coordination/</p>
+<button id="copy" type="button" hidden>Copy citation</button>
+<p class="small">Use the page URL for this online supplement. The <a href="https://doi.org/10.5281/zenodo.25557620" class="">archived Book 2.6 and Course 2.9</a> have a shared DOI (10.5281/zenodo.25557620). The archive preserves the original release.</p></aside></main>
+<footer><nav aria-label="Related resources"><a href="https://mshams8.github.io/" class="">Mohamed Shamseldein</a><a href="/data-center-grid-integration/requirements/" class="">Global tracker</a><a href="/data-center-grid-integration/teach/" class="">For educators</a><a href="/data-center-grid-integration/reader-feedback.html" class="">Feedback</a><a href="/data-center-grid-integration/index.html#reader-privacy" class="">Reader privacy</a></nav></footer></body></html>

@@ -1,0 +1,18 @@
+Data Center Grid Integration — free book and interactive course
+Mohamed Shamseldein
+
+Suggested reading
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.6 with Course 2.9). Zenodo. https://doi.org/10.5281/zenodo.25557620
+
+Read online  https://mshams8.github.io/data-center-grid-integration/
+Study online  https://mshams8.github.io/data-center-grid-integration/course/
+Engineering questions  https://mshams8.github.io/data-center-grid-integration/questions/
+Worked experiments  https://mshams8.github.io/data-center-grid-integration/experiments/
+Teaching materials  https://mshams8.github.io/data-center-grid-integration/teach/
+
+Suggested assignment
+Compare retained UPS input and battery duty in Lab 02. State the current limit, the cooling assumption and where MW are measured. Explain which additional measurements would establish full recovery in Lab 39.
+https://mshams8.github.io/data-center-grid-integration/experiments/02-dip/
+https://mshams8.github.io/data-center-grid-integration/experiments/39-recovery-balance/
+
+Use the specific page URL and access date when referring to an online supplement. The edition DOI identifies the archived book and course.

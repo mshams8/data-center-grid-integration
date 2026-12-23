@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How fast does frequency rise after demand falls? | Data Center Grid Integration</title><link rel="canonical" href="https://mshams8.github.io/data-center-grid-integration/experiments/16-frequency-response/"><meta name="description" content="Compare the initial frequency slope with the peak after generation responds.">
+<meta property="og:title" content="How fast does frequency rise after demand falls?"><meta property="og:description" content="Compare the initial frequency slope with the peak after generation responds."><meta property="og:url" content="https://mshams8.github.io/data-center-grid-integration/experiments/16-frequency-response/">
+<meta name="author" content="Mohamed Shamseldein"><link rel="stylesheet" href="/data-center-grid-integration/assets/guide.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://mshams8.github.io/data-center-grid-integration/experiments/16-frequency-response/#page",
+  "url": "https://mshams8.github.io/data-center-grid-integration/experiments/16-frequency-response/",
+  "headline": "How fast does frequency rise after demand falls?",
+  "name": "How fast does frequency rise after demand falls?",
+  "inLanguage": "en",
+  "description": "Compare the initial frequency slope with the peak after generation responds.",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Shamseldein",
+    "url": "https://mshams8.github.io/",
+    "sameAs": "https://orcid.org/0000-0001-9062-2329"
+  },
+  "datePublished": "2026-12-23",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://mshams8.github.io/data-center-grid-integration/",
+    "name": "Data Center Grid Integration"
+  },
+  "citation": [
+    "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf",
+    "https://www.nerc.com/globalassets/our-work/webinars/large-loads-technical-conference-presenations-public.pdf",
+    "https://www.nrel.gov/docs/fy19osti/72578.pdf#page=22"
+  ],
+  "relatedLink": [
+    "https://mshams8.github.io/data-center-grid-integration/labs/bench.html?lab=frequency-response",
+    "https://mshams8.github.io/data-center-grid-integration/labs/python/frequency-response.py",
+    "https://mshams8.github.io/data-center-grid-integration/chapter-09.html",
+    "https://mshams8.github.io/data-center-grid-integration/course/operating-handover.html"
+  ],
+  "learningResourceType": "Worked example",
+  "teaches": "How fast does frequency rise after demand falls?"
+}
+</script>
+<script defer src="/data-center-grid-integration/assets/guide.js"></script><script defer src="/data-center-grid-integration/assets/readership-live.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><nav aria-label="Main"><a href="/data-center-grid-integration/" class="">Data Center Grid Integration</a><a href="/data-center-grid-integration/questions/" class="">Questions</a><a href="/data-center-grid-integration/experiments/" class="">Lab guides</a><a href="/data-center-grid-integration/course/" class="">Course</a><a href="#cite" class="">Cite</a></nav></header>
+<main id="main" class=""><p class="tag">Lab 16 · Connection planning</p><h1>How fast does frequency rise after demand falls?</h1>
+<p class="lead">Compare the initial frequency slope with the peak after generation responds.</p><div class="links"><a href="/data-center-grid-integration/labs/bench.html?lab=frequency-response" class="action">Run Lab 16 →</a><a href="/data-center-grid-integration/labs/python/frequency-response.py" class="">Python calculation</a><a href="/data-center-grid-integration/chapter-09.html" class="">Chapter 9</a><a href="/data-center-grid-integration/course/operating-handover.html" class="">Course lesson</a></div><p class="ref"><a href="/data-center-grid-integration/questions/frequency-rise/" class="">Why does system frequency rise after a sudden loss of data center demand?</a></p><h2>Compare two cases</h2><p>Response delay (s) 3 → 8</p><figure><figcaption>Rise avoided at 20 s (Hz)</figcaption><div>Base case · <strong>0.19715</strong></div><div class="chart" aria-hidden="true"><span class="bar " style="left:0.00000%;width:100.00000%"></span><span class="axis" style="left:0.00000%"></span></div><div>Slower response · <strong>0.19004</strong></div><div class="chart" aria-hidden="true"><span class="bar alt" style="left:0.00000%;width:96.39631%"></span><span class="axis" style="left:0.00000%"></span></div><small>Calculated comparison on a common scale. The dark line marks zero.</small></figure><h2>How to read the result</h2><p>A faster reduction in generation limits the peak. When the response arrives after the event starts, the initial slope depends on the initial imbalance and inertia. Compare the result without response at 20 s. Halve inertia with a delayed response, then restore inertia and change only the delay. Check the initial slope and the peak separately.</p><p></p><table><thead><tr><th scope="col">Output</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">Initial RoCoF (Hz/s)</th><td>0.05</td><td><span>0.05</span></td></tr><tr><th scope="row">Without response at 20 s (Hz)</th><td>60.199</td><td><span>60.199</span></td></tr><tr><th scope="row">Rise avoided at 20 s (Hz)</th><td>0.19715</td><td><strong>0.19004</strong></td></tr><tr><th scope="row">Highest frequency in 20 s (Hz)</th><td>60.106</td><td><strong>60.173</strong></td></tr><tr><th scope="row">Frequency at 20 s (Hz)</th><td>60.002</td><td><strong>60.009</strong></td></tr></tbody></table><h2>Calculation and limits</h2><p>(2HS/f₀) dΔf/dt + DΔf = lost demand − response. Nominal frequency is 60 Hz.</p><p>This coherent, linear single-area model uses a single response step; real systems have distributed inertia, governor dynamics, deadbands and interchange.</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p><table><thead><tr><th scope="col">Input</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">H_s</th><td>4</td><td><span>4</span></td></tr><tr><th scope="row">system_MVA</th><td>30,000</td><td><span>30,000</span></td></tr><tr><th scope="row">load_loss_MW</th><td>200</td><td><span>200</span></td></tr><tr><th scope="row">damping_MW_Hz</th><td>1,000</td><td><span>1,000</span></td></tr><tr><th scope="row">response_delay_s</th><td>3</td><td><strong>8</strong></td></tr><tr><th scope="row">response_MW</th><td>200</td><td><span>200</span></td></tr></tbody></table></details><h2>Sources and further reading</h2><ul class="sources"><li><a href="https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf" class="">M. Wharton, PJM Interconnection. July 22, 2026 Dominion Load Transfer Event. Operating Committee, August 6, 2026. Slides 2–3 and 25–29. See Dominion’s preliminary findings on slide 25.</a></li><li><a href="https://www.nerc.com/globalassets/our-work/webinars/large-loads-technical-conference-presenations-public.pdf" class="">Dominion Energy. July 10, 2024 Event Overview &amp; System Impacts. NERC Large Loads Technical Conference, March 6, 2026. Presentation slides 37–39.</a></li><li><a href="https://www.nrel.gov/docs/fy19osti/72578.pdf#page=22" class="">NREL, An Introduction to Grid Services</a></li></ul><p class="small">The sources explain the underlying methods or context. The numerical comparison is a teaching calculation. For a project, confirm the applicable documents and settings.</p><div class="links"><a href="/data-center-grid-integration/experiments/" class="">All 40 guides</a><a href="/data-center-grid-integration/labs/" class="">Experiment catalogue</a></div>
+<aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">Shamseldein, M. (2026). How fast does frequency rise after demand falls? Data Center Grid Integration, online supplement. https://mshams8.github.io/data-center-grid-integration/experiments/16-frequency-response/</p>
+<button id="copy" type="button" hidden>Copy citation</button>
+<p class="small">Use the page URL for this online supplement. The <a href="https://doi.org/10.5281/zenodo.25557620" class="">archived Book 2.6 and Course 2.9</a> have a shared DOI (10.5281/zenodo.25557620). The archive preserves the original release.</p></aside></main>
+<footer><nav aria-label="Related resources"><a href="https://mshams8.github.io/" class="">Mohamed Shamseldein</a><a href="/data-center-grid-integration/requirements/" class="">Global tracker</a><a href="/data-center-grid-integration/teach/" class="">For educators</a><a href="/data-center-grid-integration/reader-feedback.html" class="">Feedback</a><a href="/data-center-grid-integration/index.html#reader-privacy" class="">Reader privacy</a></nav></footer></body></html>

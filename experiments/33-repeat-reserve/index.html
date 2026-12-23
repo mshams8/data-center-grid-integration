@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will the battery cover the third dip? | Data Center Grid Integration</title><link rel="canonical" href="https://mshams8.github.io/data-center-grid-integration/experiments/33-repeat-reserve/"><meta name="description" content="Carry available battery energy across three closely spaced voltage dips.">
+<meta property="og:title" content="Will the battery cover the third dip?"><meta property="og:description" content="Carry available battery energy across three closely spaced voltage dips."><meta property="og:url" content="https://mshams8.github.io/data-center-grid-integration/experiments/33-repeat-reserve/">
+<meta name="author" content="Mohamed Shamseldein"><link rel="stylesheet" href="/data-center-grid-integration/assets/guide.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://mshams8.github.io/data-center-grid-integration/experiments/33-repeat-reserve/#page",
+  "url": "https://mshams8.github.io/data-center-grid-integration/experiments/33-repeat-reserve/",
+  "headline": "Will the battery cover the third dip?",
+  "name": "Will the battery cover the third dip?",
+  "inLanguage": "en",
+  "description": "Carry available battery energy across three closely spaced voltage dips.",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Shamseldein",
+    "url": "https://mshams8.github.io/",
+    "sameAs": "https://orcid.org/0000-0001-9062-2329"
+  },
+  "datePublished": "2026-12-23",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://mshams8.github.io/data-center-grid-integration/",
+    "name": "Data Center Grid Integration"
+  },
+  "citation": [
+    "https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf",
+    "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf",
+    "https://mshams8.github.io/data-center-grid-integration/research/ride-through/#replay"
+  ],
+  "relatedLink": [
+    "https://mshams8.github.io/data-center-grid-integration/labs/bench.html?lab=repeat-reserve",
+    "https://mshams8.github.io/data-center-grid-integration/labs/python/repeat-reserve.py",
+    "https://mshams8.github.io/data-center-grid-integration/chapter-08.html",
+    "https://mshams8.github.io/data-center-grid-integration/course/models-and-validation.html"
+  ],
+  "learningResourceType": "Worked example",
+  "teaches": "Will the battery cover the third dip?"
+}
+</script>
+<script defer src="/data-center-grid-integration/assets/guide.js"></script><script defer src="/data-center-grid-integration/assets/readership-live.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><nav aria-label="Main"><a href="/data-center-grid-integration/" class="">Data Center Grid Integration</a><a href="/data-center-grid-integration/questions/" class="">Questions</a><a href="/data-center-grid-integration/experiments/" class="">Lab guides</a><a href="/data-center-grid-integration/course/" class="">Course</a><a href="#cite" class="">Cite</a></nav></header>
+<main id="main" class=""><p class="tag">Lab 33 · Flexibility and recovery</p><h1>Will the battery cover the third dip?</h1>
+<p class="lead">Carry available battery energy across three closely spaced voltage dips.</p><div class="links"><a href="/data-center-grid-integration/labs/bench.html?lab=repeat-reserve" class="action">Run Lab 33 →</a><a href="/data-center-grid-integration/labs/python/repeat-reserve.py" class="">Python calculation</a><a href="/data-center-grid-integration/chapter-08.html" class="">Chapter 8</a><a href="/data-center-grid-integration/course/models-and-validation.html" class="">Course lesson</a></div><p class="ref"><a href="/data-center-grid-integration/questions/repeat-reserve/" class="">Why can a UPS pass one dip and fail on the next?</a></p><h2>Compare two cases</h2><p>Clear interval between dips (s) 0.5 → 4</p><figure><figcaption>Reserve before third dip (kWh)</figcaption><div>Base case · <strong>3.8333</strong></div><div class="chart" aria-hidden="true"><span class="bar " style="left:0.00000%;width:39.65517%"></span><span class="axis" style="left:0.00000%"></span></div><div>Longer gap · <strong>9.6667</strong></div><div class="chart" aria-hidden="true"><span class="bar alt" style="left:0.00000%;width:100.00000%"></span><span class="axis" style="left:0.00000%"></span></div><small>Calculated comparison on a common scale. The dark line marks zero.</small></figure><h2>How to read the result</h2><p>Choose “Recovery replay” to match the first two interruptions in Lesson 9. The third dip is a new test starting at 24 s. The separate campus charger does not replenish this UPS. Compare the reserve with the energy needed for a full interruption. If the store empties early, another supply or a reduction in IT load is needed.</p><p></p><table><thead><tr><th scope="col">Output</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">Reserve before second dip (kWh)</th><td>10.917</td><td><strong>13.833</strong></td></tr><tr><th scope="row">Reserve before third dip (kWh)</th><td>3.8333</td><td><strong>9.6667</strong></td></tr><tr><th scope="row">Per dip (kWh)</th><td>7.5</td><td><span>7.5</span></td></tr><tr><th scope="row">First uncovered dip (0 = none)</th><td>3</td><td><strong>0</strong></td></tr><tr><th scope="row">Total uncovered (kWh)</th><td>3.6667</td><td><strong>0</strong></td></tr><tr><th scope="row">Final reserve (kWh)</th><td>0</td><td><strong>2.1667</strong></td></tr></tbody></table><h2>Calculation and limits</h2><p>Each dip uses deficit × duration / 3.6 kWh, with MW and seconds. Each clear interval restores at most charge × gap / 3.6 kWh.</p><p>An illustrative AC-deliverable energy budget with unlimited discharge power and constant recharge after losses. The reserve is the portion allocated to this service. No switching, timer memory, or other backup supply is modeled.</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p><table><thead><tr><th scope="col">Input</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">gap_s</th><td>0.5</td><td><strong>4</strong></td></tr><tr><th scope="row">duration_ms</th><td>450</td><td><span>450</span></td></tr><tr><th scope="row">deficit_MW</th><td>60</td><td><span>60</span></td></tr><tr><th scope="row">reserve_kWh</th><td>18</td><td><span>18</span></td></tr><tr><th scope="row">charge_MW</th><td>3</td><td><span>3</span></td></tr></tbody></table></details><h2>Sources and further reading</h2><ul class="sources"><li><a href="https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf" class="">NERC. Risk Mitigation for Emerging Large Loads. Reliability guideline, May 2026. Chs. 1–4, including data collection, study triggers, commissioning and real-time monitoring.</a></li><li><a href="https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf" class="">NERC. Data Center Load Modeling Technical Reference. Final, July 30, 2026. Chs. 2–4, especially pp. 18–22, 35–48 and 52–65.</a></li><li><a href="/data-center-grid-integration/research/ride-through/#replay" class="">PSCAD trace replay</a></li></ul><p class="small">The sources explain the underlying methods or context. The numerical comparison is a teaching calculation. For a project, confirm the applicable documents and settings.</p><div class="links"><a href="/data-center-grid-integration/experiments/" class="">All 40 guides</a><a href="/data-center-grid-integration/labs/" class="">Experiment catalogue</a></div>
+<aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">Shamseldein, M. (2026). Will the battery cover the third dip? Data Center Grid Integration, online supplement. https://mshams8.github.io/data-center-grid-integration/experiments/33-repeat-reserve/</p>
+<button id="copy" type="button" hidden>Copy citation</button>
+<p class="small">Use the page URL for this online supplement. The <a href="https://doi.org/10.5281/zenodo.25557620" class="">archived Book 2.6 and Course 2.9</a> have a shared DOI (10.5281/zenodo.25557620). The archive preserves the original release.</p></aside></main>
+<footer><nav aria-label="Related resources"><a href="https://mshams8.github.io/" class="">Mohamed Shamseldein</a><a href="/data-center-grid-integration/requirements/" class="">Global tracker</a><a href="/data-center-grid-integration/teach/" class="">For educators</a><a href="/data-center-grid-integration/reader-feedback.html" class="">Feedback</a><a href="/data-center-grid-integration/index.html#reader-privacy" class="">Reader privacy</a></nav></footer></body></html>

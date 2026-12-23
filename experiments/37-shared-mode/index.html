@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can two stable controls interact? | Data Center Grid Integration</title><link rel="canonical" href="https://mshams8.github.io/data-center-grid-integration/experiments/37-shared-mode/"><meta name="description" content="Compare isolated and coupled decay rates as interaction increases.">
+<meta property="og:title" content="Can two stable controls interact?"><meta property="og:description" content="Compare isolated and coupled decay rates as interaction increases."><meta property="og:url" content="https://mshams8.github.io/data-center-grid-integration/experiments/37-shared-mode/">
+<meta name="author" content="Mohamed Shamseldein"><link rel="stylesheet" href="/data-center-grid-integration/assets/guide.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "@id": "https://mshams8.github.io/data-center-grid-integration/experiments/37-shared-mode/#page",
+  "url": "https://mshams8.github.io/data-center-grid-integration/experiments/37-shared-mode/",
+  "headline": "Can two stable controls interact?",
+  "name": "Can two stable controls interact?",
+  "inLanguage": "en",
+  "description": "Compare isolated and coupled decay rates as interaction increases.",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Shamseldein",
+    "url": "https://mshams8.github.io/",
+    "sameAs": "https://orcid.org/0000-0001-9062-2329"
+  },
+  "datePublished": "2026-12-23",
+  "isPartOf": {
+    "@type": "WebSite",
+    "url": "https://mshams8.github.io/data-center-grid-integration/",
+    "name": "Data Center Grid Integration"
+  },
+  "citation": [
+    "https://arxiv.org/abs/2609.33553",
+    "https://mshams8.github.io/data-center-grid-integration/pscad/#study-15"
+  ],
+  "relatedLink": [
+    "https://mshams8.github.io/data-center-grid-integration/labs/bench.html?lab=shared-mode",
+    "https://mshams8.github.io/data-center-grid-integration/labs/python/shared-mode.py",
+    "https://mshams8.github.io/data-center-grid-integration/chapter-08.html",
+    "https://mshams8.github.io/data-center-grid-integration/course/models-and-validation.html"
+  ],
+  "learningResourceType": "Worked example",
+  "teaches": "Can two stable controls interact?"
+}
+</script>
+<script defer src="/data-center-grid-integration/assets/guide.js"></script><script defer src="/data-center-grid-integration/assets/readership-live.js"></script></head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header><nav aria-label="Main"><a href="/data-center-grid-integration/" class="">Data Center Grid Integration</a><a href="/data-center-grid-integration/questions/" class="">Questions</a><a href="/data-center-grid-integration/experiments/" class="">Lab guides</a><a href="/data-center-grid-integration/course/" class="">Course</a><a href="#cite" class="">Cite</a></nav></header>
+<main id="main" class=""><p class="tag">Lab 37 · Stability and monitoring</p><h1>Can two stable controls interact?</h1>
+<p class="lead">Compare isolated and coupled decay rates as interaction increases.</p><div class="links"><a href="/data-center-grid-integration/labs/bench.html?lab=shared-mode" class="action">Run Lab 37 →</a><a href="/data-center-grid-integration/labs/python/shared-mode.py" class="">Python calculation</a><a href="/data-center-grid-integration/chapter-08.html" class="">Chapter 8</a><a href="/data-center-grid-integration/course/models-and-validation.html" class="">Course lesson</a></div><h2>Compare two cases</h2><p>Cross coupling (per second) 0.8 → 1</p><figure><figcaption>Slow decay (1/s)</figcaption><div>Base case · <strong>0.2</strong></div><div class="chart" aria-hidden="true"><span class="bar " style="left:0.00000%;width:100.00000%"></span><span class="axis" style="left:0.00000%"></span></div><div>At boundary · <strong>0</strong></div><div class="chart" aria-hidden="true"><span class="bar alt" style="left:0.00000%;width:0.00000%"></span><span class="axis" style="left:0.00000%"></span></div><small>Calculated comparison on a common scale. The dark line marks zero.</small></figure><h2>How to read the result</h2><p>Increase coupling until k² exceeds a₁a₂. The slow mode grows even though each isolated decay rate is positive. Solid teal shows in-phase mode (pu). Brown dashes show isolated a (pu) and purple dots show opposed mode (pu).</p><p></p><table><thead><tr><th scope="col">Output</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">Slow decay (1/s)</th><td>0.2</td><td><strong>0</strong></td></tr><tr><th scope="row">Fast decay (1/s)</th><td>1.8</td><td><strong>2</strong></td></tr><tr><th scope="row">Critical coupling (1/s)</th><td>1</td><td><span>1</span></td></tr><tr><th scope="row">Slow envelope at 1 s</th><td>0.81873</td><td><strong>1</strong></td></tr></tbody></table><h2>Calculation and limits</h2><p>The damping matrix has diagonal entries a₁ and a₂ and off-diagonal entries −k. Its two eigenvalues are (a₁+a₂)/2 ± √(((a₁−a₂)/2)²+k²).</p><p>Same 4 Hz natural frequency, symmetric coupling and normalized modal responses. With zero coupling the modes are independent. These traces are not measured terminal power.</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p><table><thead><tr><th scope="col">Input</th><th scope="col">Base</th><th scope="col">Variant</th></tr></thead><tbody><tr><th scope="row">a1</th><td>1</td><td><span>1</span></td></tr><tr><th scope="row">a2</th><td>1</td><td><span>1</span></td></tr><tr><th scope="row">k</th><td>0.8</td><td><strong>1</strong></td></tr></tbody></table></details><h2>Sources and further reading</h2><ul class="sources"><li><a href="https://arxiv.org/abs/2609.33553" class="">P. R. Bana, N. Zakkia, J.-P. Hasler and C. Danielsson. Grid-Forming E-STATCOMs for Stable Integration of Large-Scale Data Centers: Modeling and Control. 2026. Converter description and EMT comparisons; public version arXiv:2609.33553.</a></li><li><a href="/data-center-grid-integration/pscad/#study-15" class="">Open PSCAD tutorial 15</a></li></ul><p class="small">The sources explain the underlying methods or context. The numerical comparison is a teaching calculation. For a project, confirm the applicable documents and settings.</p><div class="links"><a href="/data-center-grid-integration/experiments/" class="">All 40 guides</a><a href="/data-center-grid-integration/labs/" class="">Experiment catalogue</a></div>
+<aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">Shamseldein, M. (2026). Can two stable controls interact? Data Center Grid Integration, online supplement. https://mshams8.github.io/data-center-grid-integration/experiments/37-shared-mode/</p>
+<button id="copy" type="button" hidden>Copy citation</button>
+<p class="small">Use the page URL for this online supplement. The <a href="https://doi.org/10.5281/zenodo.25557620" class="">archived Book 2.6 and Course 2.9</a> have a shared DOI (10.5281/zenodo.25557620). The archive preserves the original release.</p></aside></main>
+<footer><nav aria-label="Related resources"><a href="https://mshams8.github.io/" class="">Mohamed Shamseldein</a><a href="/data-center-grid-integration/requirements/" class="">Global tracker</a><a href="/data-center-grid-integration/teach/" class="">For educators</a><a href="/data-center-grid-integration/reader-feedback.html" class="">Feedback</a><a href="/data-center-grid-integration/index.html#reader-privacy" class="">Reader privacy</a></nav></footer></body></html>
