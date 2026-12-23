@@ -1057,9 +1057,9 @@
         "background_excess_MW": 0,
         "build_PV_million": 47.525619794281226,
         "service_PV_million": 10.39531683809897,
-        "saving_million": 1.3790633676197999,
-        "total_PV_million": 58.6209366323802,
-        "max_fee_million": 3.397985955338712
+        "saving_million": null,
+        "total_PV_million": null,
+        "max_fee_million": null
       }
     ],
     "comparison": "Less relief",

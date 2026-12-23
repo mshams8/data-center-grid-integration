@@ -39,9 +39,11 @@ def page(path,title,description,tag,body,kind='TechArticle',sources=(),related=(
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{u}">
 <meta name="author" content="{author}"><link rel="stylesheet" href="{base}assets/guide.css">
 <script type="application/ld+json">{schema}</script>
+<link rel="stylesheet" href="{base}shared26.css">
+<script defer src="{base}shared26.js"></script><script defer src="{base}experiment-lookup.js"></script>
 <script defer src="{base}assets/guide.js"></script><script defer src="{base}assets/readership-live.js"></script></head>
 <body><a href="#main" class="skip">Skip to content</a>
-<header><nav aria-label="Main">{link(base,'Data Center Grid Integration')}{link(base+'questions/','Questions')}{link(base+'experiments/','Lab guides')}{link(base+'course/','Course')}{link('#cite','Cite')}</nav></header>
+<header class="guide-nav"><nav aria-label="Engineering reference">{link(base,'Data Center Grid Integration')}{link(base+'questions/','Questions')}{link(base+'experiments/','Lab guides')}{link(base+'labs/','Run labs')}{link('#cite','Cite')}</nav></header>
 <main id="main" class="{listing}"><p class="tag">{e(tag)}</p><h1>{e(title)}</h1>
 <p class="lead">{e(description)}</p>{body}
 <aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">{e(citation)}</p>
@@ -184,10 +186,14 @@ def listing(entries):
         n=item.get('lab',item.get('number'))
         tag=f'Lab {n:02d} · Chapter {item["chapter"]}' if n else item['status']
         text=item['summary']
-        cards+=f'<article data-tags="{e(item.get("engineering_check",item.get("region","")))}"><span class="tag">{e(tag)}</span><h2>{link(item["url"],item["title"])}</h2><p>{e(text)}</p></article>'
-    return '<div class="filter"><label for="find">Filter by keyword</label><input type="search" id="find" placeholder="Search this list"><p role="status" id="count"></p></div><div class="grid">'+cards+'</div>'
+        cards+=f'<article data-lab="{n}" data-tags="{e(item.get("engineering_check",item.get("region","")))}"><span class="tag">{e(tag)}</span><h2>{link(item["url"],item["title"])}</h2><p>{e(text)}</p></article>'
+    return '<div class="filter"><label for="find">Filter by keyword</label><input type="search" id="find" placeholder="Try Lab 2 or voltage dip"><p role="status" id="count"></p></div><div class="grid">'+cards+'</div>'
 page('questions','Data center grid integration questions','Explore 25 engineering questions, from UPS behavior during voltage dips to who pays for new capacity. Each answer includes a calculation, sources and a related experiment.','Engineering reference',links((base+'experiments/','Browse all 40 worked guides'),(base+'requirements/compare/','Compare jurisdictions'))+listing(questions),'CollectionPage',[],[q['url'] for q in questions])
 page('experiments','40 worked guides to data center grid experiments','Compare two calculated cases before running each experiment. Open the interactive model, inspect its limits or reproduce the results in Python.','Book 2.6 · Course 2.9',links((base+'labs/','Interactive catalogue'),(base+'questions/','Engineering questions'))+listing(labs),'CollectionPage',[],[l['url'] for l in labs])
+# Small, offline search supplement generated from the same records as the directories.
+rows=[[item.get('lab',item.get('number')),item['title'],item['url'].removeprefix(base)+'index.html',
+       item['summary'],item.get('engineering_check','')] for item in questions+labs]
+save(root/'assets/guide-index.js','window.guideIndex='+json.dumps(rows,ensure_ascii=False)+';\n')
 for group,items in [('questions',questions),('experiments',labs)]:
     save(root/group/'index.json',encode(items))
     save(root/group/'index.md','# Data Center Grid Integration · '+group+'\n\n'+''.join('## ['+j['title']+']('+j['url']+')\n\n'+j['summary']+'\n\n'+j.get('engineering_check',j.get('limits',''))+'\n\n'+' '.join('[Source '+str(no)+']('+url+')' for no,url in enumerate(j['sources'],1))+'\n\n' for j in items).rstrip()+'\n')
@@ -256,7 +262,7 @@ for lesson,items in bylesson.items():
 for f,mark in [('index.html','<section class="section container" id="research"'),('learn/index.html','<section class="container knowledge-links"')]:
     p=site/f
     if mark not in read(p):mark=re.search(r'<section [^>]*id="(?:research|resources)"',read(p))[0]
-    nav(p,first+[(base+'teach/','For instructors')],mark,'Grid integration')
+    nav(p,[(base+'search.html','Search book and course')]+first+[(base+'teach/','For instructors')],mark,'Grid integration')
 resources={'engineering_answers':base+'questions/','answer_index':base+'questions/index.json','worked_guides':base+'experiments/','calculation_index':base+'experiments/index.json','international_sources':base+'requirements/compare/sources.json','syllabus':base+'teach/syllabus.txt'}
 for folder in [root,root/'course']:
     path=folder/'agent-index.json'

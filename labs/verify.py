@@ -62,8 +62,11 @@ def classic(page, base, zipfile):
             rows=download_rows(page,host.locator(".case-export"))
             row=rows.index(["Reference model output","Value"])
             params={k:json.loads(v) for k,v in rows[2:row-1]}
-            actual={k:float(v) for k,v in rows[row+1:]}
+            actual={k:float(v) if v else None for k,v in rows[row+1:]}
             expect=env["solve"](params)
+            if anchor=="experiment" and model=="deferral":
+                for metric in ("total_PV_million","saving_million","max_fee_million"):
+                    assert (actual[metric] is None)==(actual["gap_MW"]>0)
             assert set(expect)==set(actual),(anchor,expect,actual)
             for k in expect:close(expect[k],actual[k])
             checked+=1
@@ -165,6 +168,26 @@ def content(page,base):
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),(route,page.viewport_size)
     print("13 lessons; 26 quizzes with wrong/right diagnostics; three complete pathways; capstone, links and mobile layout verified")
 
+def reader_paths(page,base):
+    """Check the surfaces that share the lab registry and the course bookmark."""
+    page.goto(base+"/search.html#q=Lab+2")
+    for query in ["2","LAB 02","Lab #2","experiment 2"]:
+        page.fill("#query",query)
+        assert sorted(page.locator("#results li").evaluate_all("list=>list.map(el=>el.dataset.type)"))==["guide","lab","question"],query
+    page.fill("#query","voltage dip")
+    for category in ["book","course","question","guide","lab"]:
+        page.locator(f'button[data-scope="{category}"]').click()
+        assert page.locator(f'#results li[data-type="{category}"]').count(),category
+    page.goto(base+"/course/workload-and-demand.html?path=full")
+    read_state="()=>JSON.parse(localStorage.getItem('dcgi:course:'+new URL('./',location.href).pathname))"
+    original=page.evaluate(read_state)
+    assert original["recent"]["file"]=="workload-and-demand.html"
+    for slug in ["campus-power-paths.html#experiment","ride-through-and-return.html#dip-counter","ride-through-and-return.html#experiment"]:
+        page.goto(base+"/course/"+slug)
+        page.wait_for_selector("#"+slug.split("#")[1]+" #preview-route",state="attached",timeout=4000)
+        assert page.evaluate(read_state)==original,slug
+    print("Exact lab numbers, combined search and course resume verified",flush=True)
+
 def main():
     data=ROOT/"course/capstone-data"
     path=ROOT/"labs/python"
@@ -204,6 +227,7 @@ def main():
                 print("Legacy default and alternate numerical CSV comparisons:",classic(page,base,files),flush=True)
                 print("New default and alternate browser/standalone full-curve comparisons:",workbenches(page,base),flush=True)
                 page.set_viewport_size({"width":375,"height":812});content(page,base)
+                reader_paths(page,base)
                 b.close();assert not errors,errors
         finally:
             if srv:srv.shutdown()

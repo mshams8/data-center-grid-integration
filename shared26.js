@@ -25,7 +25,7 @@ const links={'Portfolio':'/','Book':base,'Course':base+'course/','Labs':base+'la
 const menu=Object.entries(links).map(([label,url])=>'<a href="'+url+'"'+(section===label?' aria-current="true"':'')+'>'+label+'</a>').join('');
 for(const existing of document.querySelectorAll('body>header:not([role])'))existing.setAttribute('role','presentation');
 const top=document.createElement('header');top.id='ms-global';top.setAttribute('role','banner');
-top.innerHTML='<div><a href="/" class="ms-name"><b aria-hidden="true">MS</b>Mohamed Shamseldein</a><nav aria-label="Switch section">'+menu+'</nav></div>';
+top.innerHTML='<div><a href="/" class="ms-name"><b aria-hidden="true">MS</b>Mohamed Shamseldein</a><a class="ms-search" href="'+base+'search.html" aria-label="Search book and course"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search</a><nav aria-label="Switch section">'+menu+'</nav></div>';
 const main=document.querySelector('main')||document.querySelector('[role="main"]');
 if(main){main.id||='ms-content';
 let skip=document.querySelector('body>a.skip,body>a.skip-link,body>a.pw-skip');

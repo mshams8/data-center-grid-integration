@@ -30,9 +30,27 @@
   load();
   const thisUnit=here?.number;
   // An experiment preview is independent of every saved learning path.
-  let preview=course&&thisUnit===3&&!safeBranch&&
-    (new URLSearchParams(location.search).get("preview")==="1"||location.hash==="#experiment");
-  if(preview&&one("#preview-route"))one("#preview-route").hidden=false;
+  const labAnchor=window.labLookup?.rows.some(row=>row[2]==="course/"+filename+location.hash);
+  let preview=course&&thisUnit&&!safeBranch&&
+    (new URLSearchParams(location.search).get("preview")==="1"||labAnchor||location.hash==="#experiment");
+  function showPreview(){
+    if(!preview)return;
+    const target=document.getElementById(location.hash.slice(1))||one("#experiment");
+    if(target && (target.id==="experiment"||window.labLookup?.rows.some(row=>row[2]==="course/"+filename+"#"+target.id))){
+      const note=one("#preview-route")||document.createElement("p");
+      note.id="preview-route";
+      note.hidden=false;
+      const lesson=document.createElement("a"),labs=document.createElement("a");
+      lesson.href=filename+"?path=full";
+      lesson.textContent="Open Lesson "+thisUnit;
+      labs.href="../labs/"; labs.textContent="All labs";
+      note.replaceChildren("Lab preview · Your course bookmark stays in place. ",lesson," · ",labs);
+      const summary=target.querySelector(":scope > summary");
+      if(summary)summary.after(note);else target.prepend(note);
+    }
+  }
+  showPreview();
+  if(preview)window.addEventListener("hashchange",showPreview);
   function remember(hash){
     if(preview)return;
     if(!thisUnit)return;
@@ -172,24 +190,21 @@
     const normalize=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     const q=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     const hits=new Map();
-    let total=0;
     if(q.length)for(const [url,label,title,txt] of window.bookPassages||[]){
       const low=normalize(txt);
       const at=window.passageMatch(search.value,low);if(at<0)continue;
-      const name=url.split("#")[0];total++;
+      const name=url.split("#")[0];
       if(!hits.has(name)){
         const offset=Math.max(0,at-35);
         hits.set(name,{hash:url.includes("#")?"#"+url.split("#")[1]:"",text:(offset?"…":"")+txt.slice(offset,offset+138)+(txt.length>offset+138?"…":"")});
       }
     }
     const more=one("#passage-link");
-    more.hidden=course||!total;
-    if(!more.hidden){
-      const query=new URLSearchParams({q:search.value.trim()});
-      if(safeBranch)query.set("path",safeBranch);
-      more.href="search.html?"+query;
-      more.textContent="Search the whole book · "+total+" matching passage"+(total===1?"":"s")+" →";
-    }
+    more.hidden=false;
+    const params=new URLSearchParams();
+    if(safeBranch)params.set("path",safeBranch);
+    more.href=(course?"../":"")+"search.html"+(safeBranch?"?"+params:"")+(q.length?"#"+new URLSearchParams({q:search.value.trim()}):"");
+    more.textContent="Search the book, course, questions and lab guides →";
     const key=filter.value;
     list.replaceChildren();
     let matches=0,last="";
@@ -199,6 +214,7 @@
       row.append(a);list.append(row);matches++;
     }
     for(const e of entries){
+      if(window.labLookup?.parse(search.value).number!=null)continue;
       const done=state.done.includes(e.number);
       const hay=[e.label,e.title,e.group,e.keywords,e.lab||""].join(" ").toLowerCase();
       const hit=hits.get(e.file);

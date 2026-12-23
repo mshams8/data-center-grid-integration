@@ -10,7 +10,7 @@ window.addEventListener("DOMContentLoaded",openEngineeringAnchor);
 window.addEventListener("hashchange",openEngineeringAnchor);
 window.downloadEngineeringCase = function (name, input, result) {
   const safe = v => {
-    const text = typeof v === "object" ? JSON.stringify(v) : String(v);
+    const text = v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
     const protectedText = typeof v === "string" && /^[=+@\-]/.test(text) ? "'" + text : text;
     return '"' + protectedText.replaceAll('"', '""') + '"';
   };

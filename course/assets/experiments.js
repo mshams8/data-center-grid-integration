@@ -13,7 +13,7 @@
   const run = find(".lab-run");
   const stop = find(".lab-stop");
   const live = find(".lab-live");
-  const fmt = value => value.toLocaleString("en-US", {maximumFractionDigits:5});
+  const fmt = value => value === null ? "Infeasible" : value.toLocaleString("en-US", {maximumFractionDigits:5});
   const base = Object.fromEntries(controls.map(el => {
     const value = el.tagName === "SELECT" ? el.querySelector("option[selected]").value : el.defaultValue;
     return [el.name, Number(value)];

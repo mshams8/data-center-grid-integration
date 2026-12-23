@@ -3,12 +3,10 @@
  const items=all('li[data-topic]'),options=all('.filterbar select'),field=q('#find-items'),chip=q('#paths-filter');
  function apply(){
    let n=0;
-   const words=field.value.toLowerCase().trim().split(/\s+/);
-   const matches=new Set(window.findExperiments(field.value).map(r=>r[0]));
-   const numbered=/^(?:(?:experiment|lab|laboratory)\s*#?\s*)?\d{1,2}$/i.test(field.value.trim());
+   const query=window.labLookup.parse(field.value);
    for(const li of items){
      const search=[li.textContent,...Object.values(li.dataset)].join(' ').toLowerCase();
-     li.hidden=!((matches.has(Number(li.querySelector(".labtag").textContent.match(/\d+/)[0]))||(!numbered&&words.every(w=>search.includes(w))))&&options.every(o=>!o.value||o.value===li.dataset[o.dataset.by])&&(chip.getAttribute('aria-pressed')==='false'||li.textContent.includes('Animated single-line')));
+     li.hidden=!(window.labLookup.match(query,Number(li.querySelector(".labtag").textContent.match(/\d+/)[0]),search)&&options.every(o=>!o.value||o.value===li.dataset[o.dataset.by])&&(chip.getAttribute('aria-pressed')==='false'||li.textContent.includes('Animated single-line')));
      if(!li.hidden)n++;
    }
    for(const s of all('.catalog>section'))s.hidden=!s.querySelector('li:not([hidden])');

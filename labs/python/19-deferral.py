@@ -19,12 +19,15 @@ def solve(case):
     peak_need = max(needs)
     gap = max(0, peak_need - available)
     covered_years = sum(1 for need in needs if need <= available)
+    # A gap leaves the cost of a reliable alternative unknown.
+    feasible = gap == 0
     return {"peak_need_MW": peak_need, "gap_MW": gap,
             "campus_credit_MW": available, "covered_years": covered_years,
             "background_excess_MW": max(0, peak_need - 40),
             "build_PV_million": work, "service_PV_million": service,
-            "saving_million": 60 - cost, "total_PV_million": cost,
-            "max_fee_million": (60 - work - 0.70) / factor}
+            "saving_million": 60 - cost if feasible else None,
+            "total_PV_million": cost if feasible else None,
+            "max_fee_million": (60 - work - 0.70) / factor if feasible else None}
 
 case = {
     "growth_MW_year": 10,

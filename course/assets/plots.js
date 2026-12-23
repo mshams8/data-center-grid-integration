@@ -266,7 +266,8 @@ window.labPlots = (() => {
     if (short) {
       notes.push(`The first shortfall occurs in Year ${r.covered_years}. By Year 3 the remaining gap is ${fmt(r.gap_MW)} MW.`);
       if (r.background_excess_MW) notes.push(`Even at zero campus import, other loads exceed the path limit by ${fmt(r.background_excess_MW)} MW in Year 3.`);
-      notes.push("Reprice earlier work or additional relief before crediting a saving.");
+      notes.push("Four-year deferral is infeasible with this relief. Price additional relief or earlier construction before comparing costs.");
+      return [["Uncovered need",r.gap_MW,"MW"],["Years covered",r.covered_years,"of 4"],["Peak need",r.peak_need_MW,"MW"],graph,notes.join(" ")];
     } else {
       notes.push("Campus relief covers all four years.");
       if (Math.abs(r.saving_million)<1e-9) notes.push("The two plans have equal present cost.");
@@ -278,7 +279,7 @@ window.labPlots = (() => {
     const near = Math.abs(r.saving_million)<0.01;
     const saving = near ? Math.round(r.saving_million*1e6) : r.saving_million;
     return [["Uncovered need",r.gap_MW,"MW"],["Deferred plan",near?fmt(r.total_PV_million,5):r.total_PV_million,"US$ m"],
-      [short?"Conditional saving":"PV saving",saving,near?"US$":"US$ m"],graph + compareSpending(r),notes.join(" ")];
+      ["PV saving",saving,near?"US$":"US$ m"],graph + compareSpending(r),notes.join(" ")];
   }
   return {campus,dip,spectrum,converter,dispatch,perc1,headroom,billing,deferral};
 })();

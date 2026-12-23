@@ -71,6 +71,10 @@
         if(standard)first=r[name];
         const value=r[name];
         const prefix=standard?"Starting case":comparison?"Comparison":"Your settings";
+        if(name==="saving_million" && r.gap_MW>0){
+          out.textContent=prefix+" · Four-year deferral is infeasible. Relief first falls short in Year "+r.covered_years+". Year 3 needs "+fmt(r.gap_MW)+" MW more relief.";
+          return;
+        }
         const prior=first===undefined||standard?"":Math.abs(value-first)<1e-8?" · unchanged from the start":
           " · "+fmt(Math.abs(value-first))+" "+unit+(value>first?" higher":" lower")+" than at the start";
         out.textContent=prefix+" · "+label+" "+fmt(value)+" "+unit+prior;
@@ -80,9 +84,7 @@
         }
         if(name==="saving_million"){
           const valueText=Math.abs(value)<0.01?"US$"+fmt(Math.round(Math.abs(value)*1e6)):"US$"+fmt(Math.abs(value))+" million";
-          const finance=Math.abs(value)<1e-9?"equal present costs":(value<0?"additional cost of ":"saving of ")+valueText;
-          if(r.gap_MW>0)out.textContent=prefix+" · Four-year deferral unproven. Year "+r.covered_years+" is the first gap. Year 3 needs "+fmt(r.gap_MW)+" MW more relief. The conditional "+finance+" excludes the remedy.";
-          else if(value<0)out.textContent=prefix+" · Building now costs "+valueText+" less."+(prior?" Net saving"+prior+".":"");
+          if(value<0)out.textContent=prefix+" · Building now costs "+valueText+" less."+(prior?" Net saving"+prior+".":"");
           else if(Math.abs(value)<0.01)out.textContent=prefix+" · "+(Math.abs(value)<1e-9?"The plans have equal present cost.":"Deferral saves "+valueText+".");
         }
         if(name==="end_ms"&&value===0)out.textContent=prefix+" · No reconnection ramp in this case.";

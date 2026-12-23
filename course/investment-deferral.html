@@ -27,7 +27,7 @@
 <input aria-valuetext="3 US$ m" data-unit="US$ m" id="lab-fee_million" max="6" min="0" name="fee_million" step="0.1" type="range" value="3"/></div><div><label for="lab-deposit_million">Deposit due today</label>
 <output for="lab-deposit_million">0 US$ m</output>
 <input aria-valuetext="0 US$ m" data-unit="US$ m" id="lab-deposit_million" max="60" min="0" name="deposit_million" step="0.1" type="range" value="0"/></div></div>
-<div class="step-name"><b>3</b> Observe</div><p class="observe-cue">Watch the sign of the saving and the years of relief available.</p><p class="live-change" role="status"></p>
+<div class="step-name"><b>3</b> Observe</div><p class="observe-cue">Check whether relief covers all four years. If it does, compare the two costs.</p><p class="live-change" role="status"></p>
 <div aria-busy="true" class="lab-live">
 <div class="lab-meters"></div>
 <div class="lab-drawing"><div class="lab-chart"></div></div>
@@ -60,12 +60,15 @@
     peak_need = max(needs)
     gap = max(0, peak_need - available)
     covered_years = sum(1 for need in needs if need &lt;= available)
+    # A gap leaves the cost of a reliable alternative unknown.
+    feasible = gap == 0
     return {"peak_need_MW": peak_need, "gap_MW": gap,
             "campus_credit_MW": available, "covered_years": covered_years,
             "background_excess_MW": max(0, peak_need - 40),
             "build_PV_million": work, "service_PV_million": service,
-            "saving_million": 60 - cost, "total_PV_million": cost,
-            "max_fee_million": (60 - work - 0.70) / factor}
+            "saving_million": 60 - cost if feasible else None,
+            "total_PV_million": cost if feasible else None,
+            "max_fee_million": (60 - work - 0.70) / factor if feasible else None}
 </textarea>
 <div class="lab-actions">
 <button class="lab-run" type="button">Run Python</button>

@@ -210,9 +210,9 @@
     line(526,86,526,163,yellow,2)+text(528,75,'Build',yellow,17)+text(528,191,'Year 4',yellow,17)+
     dot([71,186,301,416,526][stage],209,white,5)+line(15,222,585,222)+
     text(20,247,'Build now',muted,16,'start')+text(20,274,'US$60 million',white,19,'start')+
-    text(575,247,'Delay · present cost',muted,16,'end')+text(575,274,usd(r.total_PV_million)+' million',white,19,'end');
+    text(575,247,'Delay · present cost',muted,16,'end')+text(575,274,r.gap_MW?'Infeasible':usd(r.total_PV_million)+' million',white,19,'end');
    return [g,'Year '+stage,
-    r.gap_MW?'Relief first runs short in Year '+r.covered_years+'. The apparent cost comparison excludes the cost of closing that gap.':
+    r.gap_MW?'Relief first runs short in Year '+r.covered_years+'. Price a remedy for the gap before comparing costs.':
     Math.abs(r.saving_million)<1e-8?'Both options have the same present cost. Confirm that relief can be delivered.':
     'All four years are covered in this screen. '+(r.saving_million>0?'Delaying construction saves ':'Building now saves ')+usd(Math.abs(r.saving_million)*1000000)+' in present value.'];
   }
