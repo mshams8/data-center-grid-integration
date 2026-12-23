@@ -596,7 +596,7 @@
       "resource_adequacy": "Not verified for this instrument.",
       "annual_energy": "Not verified for this instrument.",
       "cost_recovery": "Not verified for this instrument.",
-      "primary_source": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261116-er27-522-000.pdf",
+      "primary_source": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9995/20261116-er27-522-000.pdf",
       "locator": "Transmittal §§III.A–B and effective-date request; proposed Tariff Part III §28.2.",
       "last_verification": "2026-12-09",
       "id": "PJ-RIDE",
@@ -917,7 +917,7 @@
         "upper_inclusive": false
       },
       "voltage": null,
-      "source": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261116-er27-522-000.pdf",
+      "source": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9995/20261116-er27-522-000.pdf",
       "version_or_date": "Filed 16 November 2026; 16 January 2027 requested. Acceptance and commencement are unconfirmed.",
       "checked": "2026-12-09"
     },
@@ -940,7 +940,7 @@
         "upper_inclusive": false
       },
       "voltage": null,
-      "source": "https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261116-er27-522-000.pdf",
+      "source": "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9995/20261116-er27-522-000.pdf",
       "version_or_date": "Filed 16 November 2026; 16 January 2027 requested. Acceptance and commencement are unconfirmed.",
       "checked": "2026-12-09"
     },
