@@ -23,7 +23,7 @@
  const label=(x,y,s,col=pale,size=18,anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="'+anchor+'">'+s+'</text>';
  const line=(x,y,X,Y,col=edge,w=1.5)=>'<path stroke="'+col+'" stroke-width="'+w+'" d="M'+x+' '+y+'L'+X+' '+Y+'"/>';
  const dot=(x,y,col=sea,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>';
- const curve=(N,fn,col,w=3)=>'<polyline points="'+Array.from({length:N+1},(_,i)=>fn(i/N).join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+ const curve=(N,fn,col,w=3)=>'<polyline stroke-dasharray="'+(col===gold?'9 5':'none')+'" points="'+Array.from({length:N+1},(_,i)=>fn(i/N).join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
  function render(id,c,r,u){
  if(id>=13)return extraRender(id,c,r,u);
   let g='',stats,note,stamp,desc;
@@ -31,8 +31,9 @@
    const freq=c.tone,angle=c.shift*T/360,scale=c.peak*c.groups,full=scale*(1+c.third/100);
    const y=t=>{let sum=0;for(let j=0;j<c.groups;j++){const a=t*T*2-j*angle;sum+=c.peak*(sin(a)+c.third/100*sin(3*a))}return 114-61*sum/full};
    g+=label(17,28,'Campus swing · MW',pale,19)+label(537,28,'±'+f(full)+' scale',dim,17,'end');
+   g+=[0,.25,.5,.75,1].map(t=>label(22+514*t,201,f(2*t/freq,3)+' s',dim,15,t===0?'start':t===1?'end':'middle')).join('');
    g+=line(22,114,536,114)+curve(260,t=>[22+514*t,y(t)],sea)+line(22+514*u,42,22+514*u,182,dim,1)+dot(22+514*u,y(u),gold);
-   g+=label(22,201,'0 s',dim,16)+label(538,201,f(2/freq,3)+' s',dim,16,'end')+line(18,215,540,215);
+   g+=line(18,215,540,215);
    [[r.fundamental_MW,freq,sea],[r.third_MW,3*freq,gold]].forEach(([v,h,k],i)=>{let Y=245+i*38;g+=label(18,Y+5,h+' Hz',k)+line(114,Y,394,Y,edge,12)+line(114,Y,114+280*v/scale,Y,k,12)+label(538,Y+6,f(v)+' MW',k,18,'end')});
    stats=[['Fundamental',f(r.fundamental_MW)+' MW'],['Third harmonic',f(r.third_MW)+' MW'],['Combined RMS',f(r.rms_MW)+' MW']];
    desc='Two cycles of the summed load change. Bars show peak MW at '+freq+' and '+3*freq+' Hz.';
@@ -42,9 +43,9 @@
    const off=h=>solve(11,{...c,buffer:0,tone:h}).shaft_torque_pu;
    const on=h=>solve(11,{...c,buffer:1,tone:h}).shaft_torque_pu;
    const scale=.02/(2*c.damping/100)*1.06;
-   const x=h=>42+486*(h-5)/40,y=v=>223-v*159/scale,chosen=c.buffer?on:off;
+   const x=h=>62+466*(h-5)/40,y=v=>223-v*159/scale,chosen=c.buffer?on:off;
    g=label(16,26,'Shaft torque · pu peak')+label(540,26,'Mode '+c.natural+' Hz',dim,17,'end')+label(18,53,'Unbuffered',gold,17)+label(166,53,'With battery',sea,17);
-   g+=line(42,223,528,223)+line(x(c.natural),63,x(c.natural),223,dim,1)+line(x(c.tone),63,x(c.tone),223,sky,2);
+   g+=[0,.5,1].map(v=>label(55,y(v*scale)+4,f(v*scale,3),dim,14,'end')+line(x(5),y(v*scale),528,y(v*scale),edge,1)).join('')+line(x(c.natural),63,x(c.natural),223,dim,1)+line(x(c.tone),63,x(c.tone),223,sky,2);
    [off,on].forEach((fn,i)=>g+=curve(480,t=>[x(5+40*t),y(fn(5+40*t))],i?sea:gold,i===c.buffer?3.6:2));
    const h=5+40*u;
    g+=dot(x(c.tone),y(r.shaft_torque_pu),sky,6)+dot(x(h),y(chosen(h)),pale,4);
@@ -58,7 +59,7 @@
    const ratio=c.tone/c.band,theta=Math.atan(ratio),X=t=>22+514*t;
    const raw=t=>sin(2*T*t),res=t=>(r.software_MW*raw(t)-r.battery_peak_MW*sin(2*T*t-theta))/c.peak;
    g=label(18,26,'Original swing',gold,18)+label(540,26,'After both controls',sea,18,'end')+line(22,94,536,94)+curve(214,t=>[X(t),94-48*raw(t)],gold,2)+curve(214,t=>[X(t),94-48*res(t)],sea,3)+line(X(u),38,X(u),149,pale,1)+dot(X(u),94-48*res(u));
-   g+=label(20,170,'0 s',dim,16)+label(540,170,f(2/c.tone,3)+' s',dim,16,'end');
+   g+=[0,.25,.5,.75,1].map(t=>label(X(t),170,f(2*t/c.tone,3)+' s',dim,15,t===0?'start':t===1?'end':'middle')).join('');
    [['Original',c.peak,gold],['Software',r.software_MW,sky],['Storage',r.storage_MW,sky],['Both',r.both_MW,sea]].forEach(([name,m,k],i)=>{const Y=196+i*32;g+=label(18,Y+6,name,k)+line(131,Y,399,Y,edge,10)+line(131,Y,131+268*m/c.peak,Y,k,10)+label(539,Y+6,f(m)+' MW',k,18,'end')});
    stats=[['Grid peak swing',f(r.both_MW)+' MW'],['Energy swing',f(r.swing_kWh,3)+' kWh'],['Job delay',f(r.extra_minutes)+' min']];
    desc='Two cycles before and after both controls. Four bars compare peak oscillation amplitude in MW.';
@@ -104,14 +105,14 @@
     g+=dot(x(t),92,col,7)+L(x(t),74,t+'s',col,15,'middle')+line(px,Y(prev),x(t),Y(prev),sea,3)+line(x(t),Y(prev),x(t),Y(next),sea,3)+dot(x(t),Y(next),sea,4);
     prev=next;px=x(t)
    }
-   g+=line(px,258-.68*prev,532,258-.68*prev,sea,3)+L(9,196,'100',dim,14)+L(19,263,'0',dim,14)+line(x(now),43,x(now),270,pale,1.6)+L(18,298,held?'Latched · manual release required':c.voltage>=.8?'Dips above or at the counter threshold':'Automatic return available',held?gold:sea,17);
+   g+=[0,.25,.5,.75,1].map(v=>L(x(end*v),277,f(v*end,1)+' s',dim,14,'middle')).join('')+L(12,227,'50',dim,14)+line(px,258-.68*prev,532,258-.68*prev,sea,3)+L(9,196,'100',dim,14)+L(19,263,'0',dim,14)+line(x(now),43,x(now),270,pale,1.6)+L(18,298,held?'Latched · manual release required':c.voltage>=.8?'Dips above or at the counter threshold':'Automatic return available',held?gold:sea,17);
    stats=[['Highest count',r.peak_count],['Latch occurs',r.latched?r.first_latch_s+' s':'Never'],['Final grid draw',r.final_grid_MW+' MW']];
    desc='Dots show event starts. The shaded window counts qualifying dips. The lower trace shows grid MW immediately after each dip.';
    note=(r.latched?'Once latched, expiring events cannot release the transfer.':'The count never reaches the latch setting.')+' Brief battery intervals are omitted from the lower trace. A Python latch time of −1 means no latch.';
    stamp=f(now,1)+' s';
   }else if(id===14){
    let v=c.voltage,d=c.duration,k=c.route,lim=r.window_ms,deadline=r.deadline_ms,p=c.power;
-   const end=d+max(2300,c.wait+c.ramp+180,deadline+180),x=t=>58+463*t/end,y=v=>138-78*v,Y=p=>276-.88*p;
+   const end=d+max(2300,c.wait+c.ramp+180,deadline+180,lim+180),x=t=>58+463*t/end,y=v=>138-78*v,Y=p=>276-.88*p;
    const a=t=>t<d?p:p+(100-p)*max(0,min(1,(t-d-c.wait)/c.ramp));
    g=L(18,25,k===3?'Ireland · recovery only':k===2?'ERCOT · transfer':'ERCOT · direct',pale,17)+R(25,k===3?'Qualify fault first':lim<0?'Continuous duty':lim===0?'Outside Table A duty':'Minimum '+lim+' ms',gold);
    g+=line(58,y(1),521,y(1))+L(12,y(1)+4,'1 pu',dim,15)+line(58,y(v),x(d),y(v),sea,4)+line(x(d),y(v),x(d),y(1),sea,3)+line(x(d),y(1),521,y(1),sea,3);

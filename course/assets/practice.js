@@ -48,7 +48,8 @@
       hint.textContent="Explore the chart now. You can return to the prediction at any time.";
     }
     skip.onclick=()=>{data.skipped=true;explore();save();retry.focus({preventScroll:true})};
-    if(restored>=0)choose(restored);
+    if(new URLSearchParams(location.search).get('mode')==='explore')explore();
+    else if(restored>=0)choose(restored);
     else if(data.skipped)explore();
     else revealResults(false);
     $(".retry-pick").onclick=()=>{

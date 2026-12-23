@@ -23,14 +23,14 @@ const buttons=Array.from(document.querySelectorAll("button[data-i]"));
 function draw(){
  const j=Number(get("clock").value),a=data[j],on=a[9]===1;
  panels.forEach(render=>render(j));
- get("now").textContent=a[0].toFixed(2)+" s · "+(on?"Backup enabled":j>=426?"Backup released":"Backup inactive");
+ get("now").textContent=a[0].toFixed(2)+" s · "+(j<100?"Before dip":j<126?"During dip · backup inactive":on?(j<201?"During dip · backup enabled":"Voltage rising · backup enabled"):Math.abs(a[2]-data[0][2])<=data[0][2]/100?"Demand restored · backup off":a[2]>=90?"Demand ≥90% · backup off":"Backup released · demand recovering");
  get("clock").setAttribute("aria-valuetext",get("now").textContent);
  for(const [id,n] of [["feed",2],["drive",4],["fixed",5],["front",3]])get(id).textContent=format(a[n],1)+"%";
  get("bmode").textContent=on?"Backup on":"Backup off";
  get("batpath").setAttribute("stroke",on?"#a84a16":"#9ca8aa");
  get("batpath").setAttribute("stroke-dasharray",on?"none":"4 5");
  get("inpath").setAttribute("stroke-dasharray",on?"4 5":"none");
- get("meaning").textContent= (j<100?"Before the dip, the UPS accounts for about 65% of campus import.":j<126?"The voltage has fallen. Watch how the input responds before backup engages.":on?"Backup is active. Follow the other branches to explain the power still drawn from the grid.":j<533?"Backup has released. Check whether campus power has returned as well.":"Campus import has crossed the 90% level. Use the full export to test how long it stays there.")+" Campus "+format(a[2],1)+"%, UPS "+format(a[3],1)+"%, drive "+format(a[4],1)+"%, static "+format(a[5],1)+"%.";
+ get("meaning").textContent= (j<100?"Before the dip, the UPS accounts for about 65% of campus import.":j<126?"The voltage has fallen. Watch how the input responds before backup engages.":on?"Backup is active. Follow the other branches to explain the power still drawn from the grid.":a[2]<90?"Backup has released. Check whether campus power has returned as well.":Math.abs(a[2]-data[0][2])<=data[0][2]/100?"Campus import is within 1% of the initial level at this sample. This does not establish battery recharge or sustained recovery.":"Campus import has crossed the 90% level. Use the full export to test how long it stays there.")+" Campus "+format(a[2],1)+"%, UPS "+format(a[3],1)+"%, drive "+format(a[4],1)+"%, static "+format(a[5],1)+"%.";
  buttons.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===j)));
 }
 buttons.forEach(b=>b.onclick=()=>{get("clock").value=b.dataset.i;draw()});

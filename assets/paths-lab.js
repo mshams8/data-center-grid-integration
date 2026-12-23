@@ -469,7 +469,7 @@ document.addEventListener('path-update',e=>{
  }
  if(!stock||!q){bench.clear();return}
  const spec=labs[id](p,q);
- spec.actions=[...document.querySelectorAll('#presets button')].map(b=>[spec.signed&&b.textContent==='Reset'?'Default case':'Try · '+b.textContent,()=>b.click()]);
+
  bench.mount(spec);
 });
 const cap=$('#cedar-study');

@@ -68,10 +68,7 @@
   const nav=one("#study-nav");
   const unitFor=n=>entries.find(e=>e.number===n);
   const routeFor=(branch,n)=>paths.find(p=>p[0]===branch&&(p[3].includes(n)||inCase(branch,n)))||paths[0];
-  const unmarked=(ids,n)=> {
-    const ix=ids.indexOf(n);
-    return [...ids.slice(ix),...ids.slice(0,ix)].find(id=>!state.done.includes(id));
-  };
+  const unmarked=ids=>ids.find(id=>!state.done.includes(id));
   const showState=()=>{
     const completed=state.done.length;
     for(const count of all("[data-progress]"))count.textContent=completed+" of 13 "+noun+"s complete";
@@ -86,25 +83,18 @@
     storeMessage.textContent=persistent?"Each path remembers its place. The linked book and course share the 40 MW record in the same browser on this site. Each keeps its own activity answers. Clearing progress keeps your answers and drafts.":"Storage is unavailable. Marks last only on this page.";
     if(resume){
       const prev=entries.find(e=>e.file===state.recent?.file);
-      const active=course&&prev?routeFor(state.recent.path,prev.number):null;
-      const ids=active?active[3]:entries.filter(e=>e.number).map(e=>e.number);
-      const target=prev?(inCase(state.recent.path,prev.number)?prev:unitFor(unmarked(ids,prev.number))):null;
+      const next=one('#unfinished'), target=unitFor(unmarked(paths[0][3]));
       resume.hidden=!prev;
       if(prev){
-        const chosen=target||prev;
-        const same=prev===chosen;
-        resume.href=chosen.file+pathFor(chosen,state.recent.path)+(same?safeHash(state.recent.hash):"");
-        resume.textContent=(!target?"Review ":same?"Resume ":"Continue to ")+noun+" "+chosen.number+" →";
-        if(!resume.closest(".buttons"))one(".buttons")?.prepend(resume);
+        resume.href=prev.file+pathFor(prev,state.recent.path)+safeHash(state.recent.hash);
+        resume.textContent="Resume lesson "+prev.number+" →";
       }
-      one("#resume-note").textContent=prev?(target?(active?active[1]+" · ":"")+(target===prev?"Last opened · ":"Next unfinished · ")+target.title:(active?active[1]:"Book")+" complete. Revisit any "+noun+" below."):storeMessage.textContent;
-      const summary=one("#path-summary");
-      if(summary&&active){
-        const remaining=ids.filter(n=>!state.done.includes(n));
-        summary.replaceChildren();
-        summary.append(active[1]+" · "+(ids.length-remaining.length)+" of "+ids.length+" complete. ");
-        if(remaining.length)summary.append(" Only lessons you mark complete count here.");
+      next.hidden=!target;
+      if(target){
+        next.href=target.file+"?path=full";
+        next.textContent=(!prev&&!completed?"Start lesson ":"Next unfinished · Lesson ")+target.number+" →";
       }
+      one("#resume-note").textContent=!persistent?"Progress is temporary on this page.":prev?"Last opened · "+prev.title:"Mark lessons complete or pass both checks. Progress stays in this browser.";
     }
     for(const linked of all(".toc a, .syllabus a, .rail a")){
       const item=entries.find(e=>e.file===linked.getAttribute("href"));
@@ -121,29 +111,16 @@
         const ids=path[3],count=ids.filter(n=>state.done.includes(n)).length;
         const bookmark=state.bookmarks[path[0]]||(state.recent?.path===path[0]?state.recent:null);
         const last=entries.find(e=>e.file===bookmark?.file);
-        const detour=inCase(path[0],last?.number);const continuing=detour||ids.includes(last?.number);
-        const chosen=detour?last:unitFor(unmarked(ids,continuing?last.number:ids[0])||ids[0]);
-        card.querySelector("small").textContent=count+" of "+ids.length+" lessons complete";
-        card.href=chosen.file+"?path="+path[0]+(continuing&&chosen===last&&(detour||count<ids.length)?safeHash(bookmark.hash):"");
-        card.querySelector(".arrow").textContent=detour?"Resume optional case →":count===ids.length?"Review path →":count||continuing?"Continue to Lesson "+chosen.number+" →":"Start path →";
-      }
-    }
-    if(course&&!thisUnit&&filename==="index.html"){
-      const full=paths[0],saved=state.bookmarks.full;
-      const begin=one('.hero a[href*="path=full"]:not(#resume-study)');
-      const last=entries.find(e=>e.file===saved?.file);
-      if(begin&&last){
-        const target=unitFor(unmarked(full[3],last.number));
-        begin.textContent=target?"Continue full course · Lesson "+target.number+" →":"Review full course →";
-        begin.href=(target||unitFor(1)).file+"?path=full"+(target===last?safeHash(saved.hash):"");
-        if(resume&&!resume.hidden&&(!state.recent?.path||state.recent.path==="full"||resume.href===begin.href))begin.hidden=true;
-        else begin.hidden=false;
-      }else if(begin){
-        begin.hidden=false;begin.href=unitFor(1).file+"?path=full";begin.textContent="Start the full course →";
+        const chosen=unitFor(unmarked(ids)||ids[0]);
+        card.querySelector("small").textContent=(count===ids.length?"✓ ":"")+count+" of "+ids.length+" complete";
+        card.href=chosen.file+"?path="+path[0]+(chosen===last&&count<ids.length?safeHash(bookmark.hash):"");
+        card.querySelector(".arrow").textContent=count===ids.length?"Review path →":(count?"Continue":"Start")+" at lesson "+chosen.number+" →";
       }
     }
     if(course&&thisUnit){
       const active=routeFor(safeBranch,thisUnit),ids=active[3],i=ids.indexOf(thisUnit);
+      const back=unitFor(ids[i-1]);
+      one("#prev").textContent=back?"← Lesson "+back.number+" · "+back.title:"← Course overview";
       const dest=unitFor(ids[i+1]);
       const next=one("#next");
       if(inCase(safeBranch,thisUnit)){
@@ -160,9 +137,21 @@
       }else if(dest)next.textContent="Next lesson · "+dest.number+" · "+dest.title+" →";
       else next.textContent=ids.every(id=>state.done.includes(id))?"Review completed path →":"Check path progress →";
     }
+    for(const link of all('.syllabus .read-done'))link.setAttribute("aria-label",link.innerText+" · complete");
     if(nav.open)renderList();
   };
   if(one(".toggle-read"))one(".toggle-read").disabled=false;
+  // Only a learner submission can complete a lesson. Replaying stored quiz
+  // answers must never undo an explicit completion reset.
+  for(const quiz of all('form.quiz'))quiz.addEventListener('submit',event=>{
+    if(!event.isTrusted||!thisUnit)return;
+    if(persistent)load();
+    if(!state.done.includes(thisUnit)&&all('form.quiz .feedback[data-ok="true"]').filter(e=>e.textContent).length===2){
+      one('.toggle-read').click();
+      const status=one('#check-complete');
+      if(status)status.textContent='Both checks passed. Lesson marked complete. You can undo this at the end of the lesson.';
+    }
+  });
   const erase=one("#erase-marks");
   erase.onclick=()=>{
     if(!window.confirm("Clear your "+edition+" completion marks and saved reading position in this browser?"))return;
@@ -204,6 +193,11 @@
     const key=filter.value;
     list.replaceChildren();
     let matches=0,last="";
+    if(q.length && ['all','lab',''].includes(key))for(const [n,title,url] of (window.findExperiments?.(search.value)||[])){
+      const row=document.createElement('div'),a=document.createElement('a');row.className="browse-item";
+      a.href=(course?'../':'')+url;a.textContent='Experiment '+String(n).padStart(2,'0')+' · '+title;
+      row.append(a);list.append(row);matches++;
+    }
     for(const e of entries){
       const done=state.done.includes(e.number);
       const hay=[e.label,e.title,e.group,e.keywords,e.lab||""].join(" ").toLowerCase();

@@ -147,7 +147,17 @@
     a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1500);
   };
+  const csvButton = document.createElement("button");
+  csvButton.type = "button";
+  csvButton.className = "case-export";
+  csvButton.textContent = "Download reference results (CSV)";
+  csvButton.disabled = true;
+  find(".lab-save").after(csvButton);
+  csvButton.onclick = () => {
+    if (current) window.downloadEngineeringCase(panel.dataset.model, inputs(), current);
+  };
   function show(r,c) {
+    csvButton.disabled = false;
     const [first,second,third,graph,decision] = window.labPlots[panel.dataset.model](c,r);
     const display = value => typeof value === "number" ? Number(value.toFixed(2)).toLocaleString("en-US") : value;
     find(".lab-meters").innerHTML = [first,second,third].map(([title,v,u]) =>
@@ -181,6 +191,7 @@
     const stat = panel.dataset.model==="converter" && c.device===1;
     if (panel.dataset.model==="converter") find('[name="usable_MWh"]').disabled = stat;
     current=null;
+    csvButton.disabled = true;
     stale();
     live.setAttribute("aria-busy","true");
     clearTimeout(timer);

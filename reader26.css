@@ -1,0 +1,58 @@
+body {--sans:var(--ms-sans);--serif:var(--ms-serif);--teal:var(--ms-teal);--muted:var(--ms-muted);--ink:var(--ms-ink);background:var(--ms-bg);color:var(--ms-ink);margin:0}
+body .cover{display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(1.5rem,4vw,4.5rem) 0 1.8rem}
+body .cover h1{font:normal clamp(2.35rem,5.3vw,4.4rem)/1.04 var(--ms-serif);letter-spacing:-.045em;margin:.3em 0}
+body .cover .subtitle{font:normal clamp(1.15rem,2vw,1.5rem)/1.33 var(--ms-serif);margin:0}
+body .by26,body .jump26{font:1rem/1.55 var(--ms-sans)}
+body .focus26{margin:0;align-self:center}
+body .focus26 img{width:100%;height:auto;display:block;aspect-ratio:1.88;object-fit:contain;background:white;border-radius:8px}
+body .focus26 span{display:block;padding:.55rem 0;text-align:center;font:600 1rem/1.5 var(--ms-sans)}
+body .cover .buttons{gap:1rem;flex-wrap:wrap}
+body .cover .buttons a{min-height:44px;display:inline-flex;align-items:center}
+body .buttons #resume-study[hidden],body .buttons a[hidden]{display:none!important}
+body #resume-study:not([hidden]){order:-1;background:var(--ms-teal);color:white;padding:.7rem 1rem}
+body .buttons:has(#resume-study:not([hidden])) a[href="preface.html"]{display:none}
+body .study-home{margin:.5rem 0 1.2rem;padding:.85rem 1rem}
+body .study-home>div{width:100%}
+body #contents {padding-block:1rem}
+body .study-row{gap:clamp(.24rem,1.3vw,1.2rem);justify-content:space-between;align-items:center}
+body .study-row button,body .study-row a{font:600 1rem/1.25 var(--ms-sans);min-height:44px;display:inline-flex;align-items:center;padding:.3rem .4rem;color:var(--ms-teal)}
+body .study-row button .wide-label{margin-left:.25em}
+body .study-row .current-study{font:500 .94rem var(--ms-sans)}
+body .study-bar{background:#edf5f1;top:0}
+body .study-dialog .dlg-head{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+body .study-dialog .dlg-head p{order:3;flex-basis:100%;margin:.2rem}
+body .study-dialog select,body .study-dialog label{min-width:0;max-width:100%}
+body .caption26{font:600 1rem/1.4 var(--ms-sans);color:var(--ms-ink);margin:1.5rem 0 .35rem;overflow-wrap:anywhere}
+body .hint26{display:block;font:500 .92rem/1.4 var(--ms-sans);color:var(--ms-teal)}
+body .hint26[hidden]{display:none}
+body .table-scroll{overscroll-behavior-x:contain;max-width:100%;margin-top:.25rem}
+body .ms-study-links{display:flex;flex-wrap:wrap;gap:1rem;padding:.65rem 0}
+.ms-field main{width:min(1120px,92%);max-width:1120px;padding:1.5rem 0;margin:auto}
+.ms-field main h1{font:normal clamp(2.15rem,5vw,3.8rem)/1.1 var(--ms-serif);color:var(--ms-ink);letter-spacing:-.03em}
+.ms-field main h2{font-family:var(--ms-serif);font-weight:500;color:var(--ms-ink)}
+.ms-field .ms-intro{max-width:760px;padding:.3rem 0 1.3rem}
+.ms-field .edition26{padding:1rem;background:var(--ms-tint);border-left:4px solid var(--ms-teal)}
+#ms-back{position:fixed;right:1rem;bottom:1rem;z-index:20;border:1px solid var(--ms-rule);background:var(--ms-bg);color:var(--ms-teal);border-radius:50%;box-shadow:0 2px 10px #102d3c20;width:46px;height:46px;font:600 22px/1 var(--ms-sans);cursor:pointer}
+#ms-read{height:3px;background:var(--ms-teal);width:100%;position:absolute;bottom:0;left:0;transform-origin:left;transform:scaleX(0)}
+body article figure img{opacity:1;min-width:0}
+body article .turn{gap:1rem}
+body article .turn a{flex:1 1 45%;overflow-wrap:anywhere}
+body .book-nav25 .routebox{display:contents}
+body .book-nav25{display:flex;flex-wrap:wrap;gap:1rem}
+@media(max-width:800px){
+ body .cover{display:block}body .focus26{display:none}
+ body .study-row .wide-label,body .study-row .current-study{display:none}
+ body .study-row a,body .study-row button{font-size:clamp(.81rem,3.8vw,.97rem);padding:.25rem .12rem}
+ body .study-row{padding:0 .7rem;flex-wrap:nowrap}
+ body .turn{display:grid;grid-template-columns:1fr}
+ body .ms-local{display:block;text-align:center}
+ #ms-back{right:.45rem;bottom:.6rem}
+}
+@media print{#ms-global,#ms-foot,#ms-back,.ms-local,.hint26{display:none!important}}
+body .cover .subtitle{max-width:36ch;text-wrap:balance}
+body .focus26 a{display:block;width:min(300px,86%);margin:auto;box-shadow:0 15px 28px #11313b26,5px 4px 0 #d7e0da,6px 5px 0 #80948e;transition:transform .15s}
+body .focus26 a:hover{transform:translateY(-3px)}
+body .focus26 img{aspect-ratio:4/5;border-radius:0}
+body .cover h1{text-wrap:balance}
+body .ms-chapter :is(.practice,.sys-lab){scroll-margin-top:66px}
+@media(max-width:800px){body .cover .subtitle{max-width:none}body .cover{padding-top:1rem}}

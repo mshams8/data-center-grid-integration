@@ -14,22 +14,25 @@ window.labPlots = (() => {
     `<span><i style="border-color:${c};border-style:${dash?'dashed':'solid'}"></i>${name}</span>`).join("")}</div>`;
   const chart = (desc, content, height, keys=[]) => svg(content,height,desc) + legend(keys);
   function trend(desc, series, xMax, yMax, units, time, xMin=0) {
+    const values=series.flatMap(row=>row[3].map(p=>p[1]));
+    yMax=Math.max(yMax,Math.max(...values)*1.05);
     const x = t => 51 + 485 * (t-xMin)/(xMax-xMin);
     const y = v => 207 - 166*v/yMax;
     let body = label(12,19,units,ink,"start");
     for (let i=0; i<=4; i++) {
       const ordinate = i*yMax/4;
-      const t = i*xMax/4;
+      const t=xMin+i*(xMax-xMin)/4;
       body += line(51,y(ordinate),536,y(ordinate),"#d1dcd7",1) +
         label(43,y(ordinate)+5,fmt(ordinate,1),ink,"end",14) +
         label(i===4?554:x(t),229,fmt(t,2),ink,i===4?"end":"middle",14);
     }
     if (xMin < 0) body += line(x(0),36,x(0),207,blue,1.8,"4 5");
     body += label(294,253,time);
+    body+='<defs><clipPath id="trend-bounds"><rect x="49" y="39" width="489" height="170"/></clipPath></defs><g clip-path="url(#trend-bounds)">';
     for (const [,color,dashed,points] of series) {
       body += `<polyline fill="none" stroke="${color}" stroke-width="3.3" stroke-dasharray="${dashed?'8 5':''}" points="${points.map(([t,v])=>x(t)+","+y(v)).join(" ")}"/>`;
     }
-    return chart(desc,body,263,series);
+    return chart(desc,body+'</g>',263,series);
   }
   function bars(rows,limit,unit,desc,limitLabel="limit") {
     const scale = 345/Math.max(1,limit || 0,...rows.map(r=>r[1]));

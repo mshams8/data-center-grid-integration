@@ -29,7 +29,7 @@ window.studyPanel = function(id,cfg) {
     }else if(id==="ringdown"){
       box.textContent="After switch-off the free envelope "+(p.damping_pct>0?"decays":p.damping_pct<0?"grows":"stays constant")+". The envelope ratio is independent of forcing frequency. A zero residual leaves no observable ringdown.";
     }else{
-      const t=m["Peak temperature (deg C)"];
+      const t=m["Peak temperature (°C)"];
       box.textContent=(t>28?"Above the illustrative limit. Shorten or reduce the dispatch.":t===28?"At the limit, with no margin.":"Below the illustrative limit.")+" Grid import moves from 100 to "+(100-p.cut_MW)+" MW, then to "+(100+p.extra_MW)+" MW before returning to 100 MW.";
     }
   }};

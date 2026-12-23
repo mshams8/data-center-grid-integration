@@ -16,7 +16,7 @@ citation, = json.loads(citation_file.read_text(encoding="utf-8"))
 page = BeautifulSoup((ROOT / "index.html").read_text(encoding="utf-8"), "html.parser")
 book, = [entry for tag in page.find_all("script", type="application/ld+json")
          if (entry := json.loads(tag.string)).get("@type") == "Book"]
-pdf = ROOT / "Data-Center-Grid-Integration.pdf"
+pdf = ROOT / index["reader_pdf"]
 page_count = len(PdfReader(pdf).pages)
 
 assert book["numberOfPages"] == page_count, (book["numberOfPages"], page_count)

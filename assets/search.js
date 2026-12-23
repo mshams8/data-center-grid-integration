@@ -12,6 +12,9 @@ function search() {
   results.replaceChildren();
   if (!words.length) { counter.textContent=""; return; }
   const hits=[];
+  for(const [n,title,url,aliases] of window.findExperiments(phrase)){
+    hits.push({url,label:'Experiment '+String(n).padStart(2,'0'),title,passage:'Open this experiment in the companion course. Appendix F, page '+(146+Math.floor((n-1)/5))+'.',first:0,score:20});
+  }
   for (const [url,label,title,passage] of window.bookPassages) {
     const content=normalize(passage);
     const first=window.passageMatch(phrase,content);
@@ -34,5 +37,6 @@ function search() {
   }
 }
 query.value=new URLSearchParams(location.search).get("q")||"";
+query.addEventListener("input",search);
 form.addEventListener("submit",e=>{e.preventDefault();search();});
 search();

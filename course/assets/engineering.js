@@ -24,6 +24,10 @@
   (live?path(pts,white,3.3,'stroke-dasharray="3 19" stroke-dashoffset="'+(-p*220)+'"'):'');
  const scale=(x,y,w,frac,col)=>rect(x,y,w,15,edge,3)+rect(x,y,w*Math.max(0,Math.min(1,frac)),15,col,3);
  const arr=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
+ const ticks=(x0,x1,end,y,scale=1,d=2)=>arr(5,i=>{
+  const x=x0+(x1-x0)*i/4;
+  return line(x,y-6,x,y,muted,1)+text(x,y+16,f(i*end*scale/4,d),muted,15);
+ }).join('');
  const frames={
   campus(c,r,p){
    const g=r.grid_MW-c.cooling,b=r.battery_MW,served=r.IT_served_MW;
@@ -55,11 +59,11 @@
     text(300,24,'Input  '+f(vNow)+' pu',blue,17)+
     path([[start,39],[start,vDip],[clear,vDip],[clear,39],[end,39]],blue,3)+
     text(39,52,'V',blue,15,'end')+dot(x,sec<dt?vDip:39,blue,4)+
-    [0,50,100].map(v=>text(39,y(v)+6,v,muted,16,'end')+line(start,y(v),end,y(v))).join('')+
+    [0,25,50,75,100].map(v=>text(39,y(v)+6,v,muted,16,'end')+line(start,y(v),end,y(v))).join('')+
     '<polygon points="'+start+',207 '+start+','+y(lost)+' '+clear+','+y(lost)+' '+end+',207" fill="#ffca7229"/>'+
-    path(line1,mint,4)+path(line2,yellow,4)+line(x,39,x,207,white,1.6)+dot(x,y(grid),mint)+dot(x,y(100-grid),yellow)+
-    text(start,231,f(c.voltage_pu)+' pu for '+c.duration_ms+' ms',blue,16,'start')+text(end,231,'End  '+f(total,3)+' s',muted,16,'end')+
-    rect(25,246,550,12,edge,3)+rect(25,246,550*(r.total_kWh?1-share:0),12,blue,3)+rect(25+550*(1-share),246,550*share,12,yellow,3)+
+    path(line1,mint,4)+path(line2,yellow,4,'stroke-dasharray="9 5"')+line(x,39,x,207,white,1.6)+dot(x,y(grid),mint)+dot(x,y(100-grid),yellow)+
+    ticks(start,end,total,208,1,3)+text(310,242,'Time from dip onset (s)',muted,15)+
+    rect(25,249,550,10,edge,3)+rect(25,246,550*(r.total_kWh?1-share:0),12,blue,3)+rect(25+550*(1-share),246,550*share,12,yellow,3)+
     text(25,282,'Dip  '+f(eDip)+' kWh',blue,17,'start')+text(575,282,'Recovery  '+f(r.ramp_kWh)+' kWh',yellow,17,'end'),
     f(sec,3)+' s · '+(sec<dt?'dip':t&&p<1?'recovery':t?'restored':'dip ends'),
     !r.total_kWh?'The UPS retains the full 80 MW. No battery discharge or recovery ramp is needed.':
@@ -98,10 +102,10 @@
    const state=isVar?'Reactive only':!P?'No active output':t<delay?'Waiting':t>delay+r.supply_s+1e-8?'Energy spent':'Supplying MW';
    const left=isVar?0:Math.max(0,E-Math.max(0,t-delay)*P/3600);
    const active=state==='Supplying MW';
-   return [text(145,20,'Current limit · 1 pu',muted,17)+
+   return [text(145,20,'Current limit · 1 pu',muted,17)+[.25,.5,.75,1].map(v=>line(cx+R*v,cy-4,cx+R*v,cy+4,muted,1)+line(cx-4,cy-R*v,cx+4,cy-R*v,muted,1)).join('')+
     '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" stroke="'+blue+'" fill="#173749" stroke-width="2.5"/>'+
     line(22,cy,272,cy)+line(cx,30,cx,261)+line(cx,cy,X,cy,mint,5)+line(X,cy,X,Y,yellow,4)+line(cx,cy,X,Y,white,2,'6 4')+dot(X,Y,white,6)+
-    text(117,69,'Iq ↑',yellow,17,'end')+text(204,174,'Ip →',mint,17,'end')+text(147,282,'At '+f(v)+' pu voltage',muted,17)+
+    [0,.5,1].map(v=>text(cx+R*v,cy+20,v,muted,14)+text(cx-9,cy-R*v+4,v,muted,14,'end')).join('')+text(97,73,'Iq (pu)',yellow,15,'end')+text(204,188,'Ip (pu)',mint,15,'start')+text(147,282,'At '+f(v)+' pu voltage',muted,17)+
     text(311,34,'Current allocation limit',muted,17,'start')+text(311,70,'Ip  '+f(P/cap,3)+' pu',mint,21,'start')+text(311,97,'Iq  ≤ '+f(Q/cap,3)+' pu',yellow,21,'start')+
     text(311,126,mw(P)+'   ·   '+f(Q)+' MVAr',white,17,'start')+line(311,143,576,143)+
     text(311,174,state,white,20,'start')+text(311,202,'Active now  '+mw(active?P:0),mint,18,'start')+
@@ -143,18 +147,19 @@
    const fraction=rise?Math.min(1,(t-r.restart_ms)/c.Tramp_ms):0;
    const P=off?r.post_clear_MW+(r.settled_MW-r.post_clear_MW)*fraction:100;
    const step=t<c.duration_ms?(off?1:0):!ceased?0:!r.end_ms?1:!rise?2:3;
-   const x=t=>30+540*t/end,y=v=>253-(v-20)*.98;
-   let points=[[30,y(100)]];
+   const x=t=>56+506*t/end,y=v=>242-(v-20)*1.12;
+   let points=[[x(0),y(100)]];
    if(ceased)points.push([x(c.Tcease_ms),y(100)],[x(c.Tcease_ms),y(r.post_clear_MW)]);
    if(r.end_ms)points.push([x(r.restart_ms),y(r.post_clear_MW)],[x(r.end_ms),y(r.settled_MW)]);
-   points.push([570,y(r.settled_MW)]);
+   points.push([x(end),y(r.settled_MW)]);
    const subtitle=['Dip test','Cessation','Wait','Return'];
    const vals=[f(c.voltage_pu)+' pu',f(r.ceased_pct)+'% off',r.end_ms?c.Trecon_ms+' ms':'—',r.end_ms?c.Tramp_ms+' ms':'—'];
    const cards=subtitle.map((label,i)=>node(10+150*i,12,130,label,vals[i],step===i?mint:muted)+(i<3?text(150+150*i,54,'›',mint,25):'')).join('');
    return [cards+text(26,118,'Online fraction  '+pct((P-20)/80),mint,18,'start')+
-    text(572,118,'Campus  '+mw(P),white,20,'end')+rect(30,150,x(c.duration_ms)-30,105,'#3c4041',0)+line(30,254,570,254)+
+    text(572,118,'Campus  '+mw(P),white,20,'end')+rect(x(0),141,x(c.duration_ms)-x(0),102,'#3c4041',0)+
+    [20,40,60,80,100].map(v=>text(45,y(v)+5,v,muted,15,'end')+line(x(0),y(v),x(end),y(v))).join('')+
     line(x(c.duration_ms),144,x(c.duration_ms),256,yellow,2,'4 5')+path(points,mint,4)+line(x(t),147,x(t),257,white,1.5)+dot(x(t),y(P),white,6)+
-    text(27,283,'Dip · '+c.duration_ms+' ms',yellow,17,'start')+text(574,283,'Final  '+mw(r.settled_MW),mint,17,'end'),
+    ticks(x(0),x(end),end,248,1,1)+text(306,288,'Time from dip onset (ms)',muted,16)+text(44,138,'MW',white,15,'end'),
     f(t,0)+' ms',
     !ceased?'No load ceases. Check the strict voltage threshold, the timer and the fraction set to cease.':
     f(r.ceased_pct)+'% of UPS demand ceases. '+f(100-r.final_online_pct)+'% remains off after recovery. The 20 MW cooling load stays on. This reduced model shows fraction logic only.'];
@@ -171,7 +176,7 @@
     text(375,120,after?'Gen. off':c.onsite_MW?'Gen. on':'No gen.',after?red:muted,16)+
     rect(27,199,size*c.other_MW,22,blue,2)+rect(27+size*c.other_MW,199,size*imp,22,mint,2)+
     rect(27+size*c.limit_MW,199,excess*size,22,red,2)+line(27+size*c.limit_MW,189,27+size*c.limit_MW,232,white,3)+
-    text(27,260,pct(ratio)+' of limit',col,19,'start')+text(574,260,excess?mw(excess)+' over':mw(c.limit_MW-pathMW)+' spare',col,19,'end');
+    ticks(27,569,542/size,228,1,1)+text(300,286,'Path loading (MW)',muted,16)+text(27,274,pct(ratio)+' of limit',col,19,'start')+text(574,274,excess?mw(excess)+' over':mw(c.limit_MW-pathMW)+' spare',col,19,'end');
    return [g,!c.onsite_MW?'No unit':after?'After trip':'Before trip',
     (r.base_shortfall_MW?'The starting case already exceeds the path limit. A trip-only response cannot solve it.':
     !c.onsite_MW?'There is no generator to lose. The trip response does not activate.':
@@ -264,7 +269,15 @@
  const cue=$('.observe-cue'),instructions=$('.step-instruction'),delta=$('.live-change');
  control.append(steps[0],instructions,actions,inputs,tip);
  ribbon.append(play,progress,position);
+ const keys29={
+   dip:'Solid line · grid (MW)    /    Dashed line · battery (MW)    /    Upper trace · voltage (pu)',
+   perc1:'Solid line · campus import (MW)    /    Dashed line · voltage clears',
+   headroom:'Left segment · other loads    /    Right segment · site    /    White marker · path limit',
+   converter:'Horizontal · active current    /    Vertical · reactive current    /    Dashed line · total',
+   spectrum:'Solid line · physical tone    /    Dashed line · reported tone    /    Dots · samples'
+ };
  shell.append(chart,ribbon);
+ if(keys29[model])shell.append(make('p','key29',keys29[model]));
  callout.append(make('strong','','What changes and why'),fact);
  visual.append(steps[1],cue,shell,callout);
  work.append(control,visual);

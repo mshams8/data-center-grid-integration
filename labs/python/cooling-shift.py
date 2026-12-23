@@ -15,8 +15,8 @@ def solve(case):
         series.append([t,temp])
         if t >= minutes+catch:
             break
-    return {"metrics":{"Peak temperature (deg C)":start+rise,
-            "Minutes to 28 deg C if sustained":4*capacity*60/(cut*cop),
+    return {"metrics":{"Peak temperature (°C)":start+rise,
+            "Minutes to 28 °C if sustained":4*capacity*60/(cut*cop),
             "Reduction (MWh)":cut*minutes/60,"Rebound (MWh)":extra*catch/60,
             "Recovery (min)":catch,"Rebound import (MW)":100+extra},"series":series}
 

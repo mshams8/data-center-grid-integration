@@ -91,13 +91,16 @@
       const target=prev?(inCase(state.recent.path,prev.number)?prev:unitFor(unmarked(ids,prev.number))):null;
       resume.hidden=!prev;
       if(prev){
-        const chosen=target||prev;
+        const chosen=prev;
         const same=prev===chosen;
         resume.href=chosen.file+pathFor(chosen,state.recent.path)+(same?safeHash(state.recent.hash):"");
-        resume.textContent=(!target?"Review ":same?"Resume ":"Continue to ")+noun+" "+chosen.number+" →";
+        resume.textContent=(state.done.includes(chosen.number)?"Revisit ":"Resume ")+chosen.label+" →";
         if(!resume.closest(".buttons"))one(".buttons")?.prepend(resume);
       }
-      one("#resume-note").textContent=prev?(target?(active?active[1]+" · ":"")+(target===prev?"Last opened · ":"Next unfinished · ")+target.title:(active?active[1]:"Book")+" complete. Revisit any "+noun+" below."):storeMessage.textContent;
+      const rn=one("#resume-note");
+      rn.textContent=prev?"Last opened · "+prev.title:persistent?"Reading progress stays in this browser.":"Progress lasts only on this page.";
+      const pending=unitFor(ids.find(id=>!state.done.includes(id)));
+      if(prev&&pending&&prev!==pending){const a=document.createElement('a');a.href=pending.file;a.textContent="First unfinished · "+pending.label;rn.append("  /  ",a)}
       const summary=one("#path-summary");
       if(summary&&active){
         const remaining=ids.filter(n=>!state.done.includes(n));
@@ -204,6 +207,11 @@
     const key=filter.value;
     list.replaceChildren();
     let matches=0,last="";
+    if(q.length && ['all','lab',''].includes(key))for(const [n,title,url] of (window.findExperiments?.(search.value)||[])){
+      const row=document.createElement('div'),a=document.createElement('a');row.className="browse-item";
+      a.href=(course?'../':'')+url;a.textContent='Experiment '+String(n).padStart(2,'0')+' · '+title;
+      row.append(a);list.append(row);matches++;
+    }
     for(const e of entries){
       const done=state.done.includes(e.number);
       const hay=[e.label,e.title,e.group,e.keywords,e.lab||""].join(" ").toLowerCase();

@@ -36,6 +36,7 @@ def calculate():
     r, years = econ["discount_percent"] / 100, econ["delay_years"]
     cost, annual = econ["upgrade_MUSD"], econ["annual_fee_MUSD"]
     good = sum(annual / (1+r) ** t for t in range(1, years+1)) + cost / (1+r) ** years
+    assert econ["early_reinforcement_year"] == 1 and econ["fees_stop_at_reinforcement"]
     early = (annual + cost + econ["emergency_premium_MUSD"]) / (1+r)
     p = econ["failure_percent"] / 100
     return {"peak_MW":peak, "hours_at_peak":profile.count(peak), "intact_margin_MW":intact-peak,

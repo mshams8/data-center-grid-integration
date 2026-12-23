@@ -17,7 +17,7 @@ def build():
                            else (225, 55) if hour < 17 else (240, 60) if hour < 19
                            else (210, 50) if hour < 22 else (180, 45))
             out.writerow([hour, it, cooling, it + cooling])
-    freq = cfg["oscillation"]
+    freq = dict(cfg["oscillation"], frequency_Hz=2, peak_MW=12)
     with (HERE / "meter-oscillation.csv").open("w", newline="", encoding="utf8") as file:
         out = csv.writer(file,lineterminator="\n")
         out.writerow(["time_s", "PCC_import_MW"])
@@ -26,14 +26,14 @@ def build():
             p = 280 + freq["peak_MW"] * math.sin(2 * math.pi * freq["frequency_Hz"] * time)
             out.writerow([f"{time:.8f}", f"{p:.8f}"])
     files = ["case.json", "one-line.svg", "hourly-demand.csv", "meter-oscillation.csv",
-             "student-assignment.md", "rubric.md", "sensitivity.py", "build_assets.py"]
+             "student-assignment.md", "rubric.md", "sensitivity.py"]
     with ZipFile(HERE / "student-pack.zip", "w", ZIP_DEFLATED) as archive:
         for name in files:
             archive.write(HERE / name, name)
     if not (HERE / "solution.html").is_file():
         return  # A standalone student pack contains no instructor files.
     with ZipFile(HERE / "reference-solution.zip", "w", ZIP_DEFLATED) as archive:
-        for name in ("case.json","hourly-demand.csv","meter-oscillation.csv","reference-calculation.py",
+        for name in ("build_assets.py","case.json","hourly-demand.csv","meter-oscillation.csv","reference-calculation.py",
                      "sensitivity.py","sensitivity-results.csv","independent_capstone.py","student-assignment.md","one-line.svg","rubric.md"):
             archive.write(HERE / name, name)
         solution=(HERE/"solution.html").read_text(encoding="utf8").replace("../../labs/lab.css","solution.css")
@@ -47,6 +47,8 @@ def build():
         solution=re.sub(r'<div class="private25">.*?</div>', '',solution)
         solution=re.sub(r'<link[^>]+reader25[.]css"[^>]*>|<script[^>]+reader25[.]js"[^>]*></script>', '',solution)
         solution=re.sub(r'<a [^>]*href="reference-solution[.]zip"[^>]*>.*?</a>', '<a href="independent_capstone.py">Independent audit calculation (Python)</a>',solution)
+        solution=re.sub(r'<link[^>]+(?:shared26[.]css|rel="canonical")[^>]*>|<script[^>]+shared26[.]js"[^>]*></script>','',solution)
+        solution=solution.replace('../../index.html','student-assignment.md').replace('../../labs/index.html','one-line.svg').replace('../capstone-300.html','student-assignment.md')
         archive.writestr("solution.html",solution)
         archive.write(HERE.parent.parent / "labs/lab.css", "solution.css")
 

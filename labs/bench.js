@@ -9,17 +9,46 @@
     el("aim").textContent = "Choose an experiment from the engineering labs directory.";
     return;
   }
+  cfg.source_code=cfg.source_code.replace(/\r\n?/g,'\n');
   document.title = cfg.title + " | Engineering labs";
   el("title").textContent = cfg.title; el("aim").textContent = cfg.aim;
-  el("bench").innerHTML = '<p id="equation"></p><div class="columns"><section class="panel"><h2>Set the study case</h2><form id="fields"></form><div id="presets"></div></section><section class="panel"><h2>Response</h2><div id="metrics" class="metrics"></div><div id="plot"></div><p id="status" class="status" role="status"></p><button id="export" type="button" disabled>Download results (CSV)</button></section></div><h2>Interpret the result</h2><p id="read"></p><h2>Model limits</h2><p id="limit"></p><p id="back"></p><details><summary>Read or edit the Python calculation</summary><p>The graph runs the Python below in a local browser worker. Edit it to test a different assumption, then run it again.</p><textarea id="code" aria-label="Python model source" spellcheck="false"></textarea><button id="run" type="button">Run edited Python</button> <a id="download" download>Download original Python</a></details>';
+  document.querySelector('.kicker').textContent='Lab '+String(cfg.number).padStart(2,'0')+' · Python workbench';
+  const [metric,target,question,test,yes,no,why]=window.labLessons[id];
+  const clean=s=>s.replaceAll('deg C','°C').replace(/\bmw\b/g,'MW');
+  const metricName=clean(cfg.outputNames[metric]);
+  const unit=metricName.match(/\(([^()]*)\)$/)?.[1]||'';
+  let guided=new URLSearchParams(location.search).get('mode')!=='explore', submitted=false, pin=null;
+  el('bench').innerHTML=`
+    <div class="modes" role="group" aria-label="Study mode"><button id="guide">Guided learning</button><button id="explore">Engineering exploration</button></div>
+    <section id="prediction" class="task"><h2>1 · Predict</h2><p>${question}</p><fieldset><legend>${metricName} compared with ${target} ${unit}</legend><div id="choices"></div></fieldset></section>
+    <details id="model"><summary>Model and assumptions</summary><p id="equation"></p><h3>Model limits</h3><p id="limit"></p></details>
+    <div id="presets" role="group" aria-label="Study cases"></div>
+    <div class="columns">
+      <section class="panel"><h2 id="set-title">Set the study case</h2><form id="fields" novalidate></form></section>
+      <section class="panel response"><div id="submit"><h2>2 · Run</h2><p>Choose a prediction above. Keep the example inputs or change them before running.</p><button id="calculate" class="primary">Run experiment</button><button id="skip">Skip to explore</button></div>
+      <p id="status" class="status" role="status"></p>
+      <div id="result" hidden><h2 id="response-title" tabindex="-1">3 · Interpret</h2><p id="verdict"></p>
+      <div id="metrics" class="metrics"></div><figure><div id="legend"></div><div id="plot"></div></figure>
+      <p id="read"></p><div id="compare"></div><button id="pin">Save as baseline</button><button id="unpin" hidden>Clear baseline</button><button id="export" type="button" disabled>Download results (CSV)</button>
+      <section id="check" class="task"><h2>4 · Check</h2><p>${test}</p><div id="answers"></div><p id="feedback" role="status"></p><button id="again">Predict again</button><button id="more">Explore variants</button></section></div></section>
+    </div>
+    <p id="back"></p><details id="editor"><summary>Read or edit the Python calculation</summary><p>Python runs locally in a browser worker. Running an edit opens engineering exploration. Reset restores the original code and inputs.</p><textarea id="code" aria-label="Python model source" spellcheck="false"></textarea><button id="run" type="button">Run edited Python</button> <a id="download" download>Download original Python</a></details>`;
+  const choices=['Below','Equal','Above'];
+  if(['weak-grid','dc-hold-up','dip-envelope','recovery-clock'].includes(id))choices.push(cfg.null);
+  choices.forEach((text,i)=>{
+    const label=document.createElement('label');
+    label.innerHTML='<input type="radio" name="prediction" value="'+i+'">'+text;
+    el('choices').append(label);
+  });
+  for(const answer of (cfg.number%2?[yes,no]:[no,yes])){
+    const b=document.createElement('button');b.textContent=answer;
+    b.onclick=()=>{
+      el('feedback').textContent=(answer===yes?'Correct. ':'Try again. ')+why;
+      for(const item of el('answers').children)item.setAttribute('aria-pressed',item===b);
+    };el('answers').append(b);
+  }
   for (const [key,value] of Object.entries({equation:cfg.eq,read:cfg.read,limit:cfg.limit})) el(key).textContent=value;
   el("back").innerHTML = '<a href="../course/'+cfg.lesson+'.html'+(cfg.source.includes('#disturbance-evidence')?'#disturbance-evidence':'')+'">Open the related lesson</a> · <a href="../'+cfg.source+'">Book and sources: '+cfg.source_title+'</a>';
-  if(['storage-coordination','import-recovery'].includes(id)){
-    const key=document.createElement('p');
-    key.textContent='Solid teal shows grid demand with compensation. Dashed brown shows the same load without it. The CSV contains the compensated trace.';
-    key.style.fontSize='0.94rem';
-    el('plot').after(key);
-  }
   if (cfg.chapter && ['storage-coordination','import-recovery','voltage-fluctuation'].includes(id)) {
     const back=el("back").querySelector("a");
     back.href+="#"+id;
@@ -34,6 +63,11 @@
     el('plot').after(note);
   }
   const view = window.studyPanel(id,cfg);
+  const context=document.querySelector('#model .disturbance, #model .study-hint');
+  if(context){
+    if(id==='ohio-dips')el('prediction').before(context);
+    else el('read').before(context);
+  }
   if(id==='retain-import'){
     const output=document.createElement('p');
     output.setAttribute('aria-live','polite');
@@ -48,23 +82,28 @@
   }
   const form=el("fields"), exportBtn=el("export"), controls={};
   for (const [name,label,min,max,step,value] of cfg.fields) {
+    if(name==='bypass'){
+      const seg=document.createElement('fieldset');
+      seg.innerHTML='<legend>UPS path</legend><label><input name="bypass" type="radio" value="0" checked>Online</label><label><input name="bypass" type="radio" value="1">Bypass</label>';
+      form.append(seg);controls[name]=form.elements.namedItem(name);continue;
+    }
     const wrap=document.createElement("label");wrap.textContent=label;
     const input=document.createElement("input");input.type="number";input.required=true;
-    const range=document.createElement("small");range.textContent="Range "+min+"–"+max+" · default "+value;
+    const range=document.createElement("small");range.dataset.default=range.textContent="Range "+min+"–"+max+" · default "+value;
     Object.assign(input,{name,min,max,step,value});wrap.append(input,range);form.append(wrap);controls[name]=input;
   }
-  form.onsubmit=e=>{e.preventDefault();schedule()};
-  const read=()=>Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v.valueAsNumber]));
+  form.onsubmit=e=>{e.preventDefault();guided?predict():schedule()};
+  const read=()=>Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,Number(v.value)]));
   const defaults=Object.fromEntries(cfg.fields.map(([key,,,,,v])=>[key,v]));
   for (const [label,preset] of [["Reset",{}],...(id==="shared-connection"?[["Load loss only · battery idle",{battery_MW:0}]]:[]),[cfg.compare[0],cfg.compare[1]],[cfg.compare[2],cfg.compare[3]]]) {
     const b=document.createElement("button");b.type="button";b.textContent=label;
-    b.onclick=()=>{for(const [k,v] of Object.entries({...defaults,...preset}))controls[k].value=v;if(label==="Reset")el("code").value=cfg.source_code;schedule()};el("presets").append(b);
+    b.onclick=()=>{for(const [k,v] of Object.entries({...defaults,...preset}))controls[k].value=v;if(label==="Reset")el("code").value=cfg.source_code;change()};el("presets").append(b);
   }
   const replayCase=id==='repeat-reserve'?cfg.replayPreset:null;
   if(replayCase){
     const use=()=>{for(const [key,value] of Object.entries(replayCase))controls[key].value=value};
     const b=document.createElement('button');b.type='button';b.textContent='Recovery replay';b.id='match-replay';
-    b.onclick=()=>{use();schedule()};el('presets').append(b);
+    b.onclick=()=>{use();change()};el('presets').append(b);
     const back=document.createElement('a');back.href='../replay.html';back.textContent='Open the Lesson 9 replay';el('back').append(' · ',back);
     if(new URLSearchParams(location.search).get('preset')==='replay')use();
   }
@@ -89,7 +128,6 @@
     }
     if(!['recovery-balance','baseline-window','recovery-clock'].includes(id))return;
     const m=q.metrics;
-    const key=(i,text)=>'<span style="white-space:nowrap"><i style="vertical-align:middle;display:inline-block;width:1.5em;border-top:3px '+['solid #007577','dashed #973811','dotted #694497'][i]+'"></i> '+text+'</span>';
     let message='',keys=[];
     if(id==='baseline-window'){
       keys=['Grid import','Last-sample target','Mean target'];
@@ -104,90 +142,188 @@
       keys=['Grid import','90 MW target'];
       message='Fault clears at '+fmt(p.duration_ms/1000)+' s. Voltage recovers at '+fmt(m['Clock start from onset (s)'])+' s. '+(p.retained_MW>=90?'Import stays at or above 90 MW throughout.':'Import reaches 90 MW at '+fmt(m['Clock start from onset (s)']+m['Seconds to 90 MW after recovery'])+' s from onset.');
     }
-    explanation.innerHTML=keys.length?'<div style="display:flex;gap:.35rem .9rem;flex-wrap:wrap;font-size:.9rem">'+keys.map((k,i)=>key(i,k)).join('')+'</div><p style="padding:.75rem;background:#ecf6f2;color:#103c38;border-left:3px solid #006b65">'+message+'</p>':'';
+    explanation.innerHTML=keys.length?'<p style="padding:.75rem;background:#ecf6f2;color:#103c38;border-left:3px solid #006b65">'+message+'</p>':'';
   }
-  const fmt=n=>n===null?cfg.null:Number(n.toPrecision(6)).toLocaleString("en-US",{maximumSignificantDigits:6});
-  function svgTrace(series, params, metrics, other=[]){
-    const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
-    const w=Math.max(275,Math.min(540,el("plot").clientWidth)),h=300,l=79,r=24,t=18,b=60;
-    function add(tag,attrs,value){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(value!==undefined)e.textContent=value;svg.append(e);return e}
-    svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.setAttribute("role","img");svg.setAttribute("aria-label",cfg.unit[1]+" versus "+cfg.unit[0]+". Numerical data are available in the CSV.");
-    const xs=series.map(p=>p[0]),ys=series.filter(p=>p[1]!==null).map(p=>p[1]);
-    let baseline;
+  const fmt=(n,k='')=>n==null?cfg.null:new Intl.NumberFormat('en-US',{maximumSignificantDigits:/Hz\)/.test(k)&&Math.abs(n)>50?6:3}).format(Math.abs(n)<1e-12?0:n);
+  function svgTrace(series,params,metrics,other=[]){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+    const w=Math.max(265,el('plot').clientWidth),h=336,l=72,r=30,t=19,b=64;
+    function add(tag,attrs,value,parent=svg){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(value!==undefined)e.textContent=value;parent.append(e);return e}
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('role','img');svg.setAttribute('aria-label',cfg.unit[1]+' versus '+cfg.unit[0]+'. See numerical data in CSV.');
+    const legend=el('legend');legend.replaceChildren();
+    const traces=[],dots=[],labels=[];
+    const trace=(data,name,color='#007577',dash='')=>traces.push({data,name,color,dash});
+    const dot=(point,name)=>{if(point?.every(Number.isFinite))dots.push({point,name})};
+    trace(series,({'model-holdout':'Averaged EMT','dip-envelope':'Timer boundary','retain-import':'Retained input','storage-coordination':'With storage','import-recovery':'With charging'})[id]||cfg.unit[1]);
+    const names=cfg.columns||['Single wait','Two zones'];
+    other.forEach((s,i)=>trace(s,names[i],i?'#694497':'#973811',i?'2 4':'8 5'));
+    const ref=(name,f)=>trace(series.map(([x],i)=>[x,f(x,i)]),name,'#99470c','8 5');
+    if(id==='retain-import')ref('Full cessation',(x,i)=>x<0||i===1?100:20+80*Math.min(1,Math.max(0,x-params.duration_ms/1000)/params.return_s));
+    if(id==='storage-coordination')ref('Without storage',x=>params.swing_MW*Math.sin(2*Math.PI*params.frequency_Hz*x));
+    if(id==='import-recovery')ref('Without charging',(x,i)=>x<0||i===1?100:100-(80-params.retained_MW)*Math.max(0,1-Math.max(0,x-.2-params.hold_s)/params.return_s));
+    if(pin)trace(pin.q.series,'Saved baseline','#305a96','12 4 2 4');
+    if(id==='weak-grid')dot([params.load_P_pu,metrics['Voltage at selected load (pu)']],'Selected load');
+    if(id==='dip-envelope')dot([params.duration_ms,params.voltage_pu],'Selected dip');
+    if(id==='risk-deferral')dot([params.failure_percent,metrics['Expected saving PV (million USD)']],'Selected probability');
+    if(id==='dc-hold-up')dot([metrics['Time to threshold (ms)'],params.initial_V*params.threshold_percent/100],'Cutoff');
+    if(id==='sampled-spectrum')dot([metrics['Largest bin (Hz)'],metrics['Apparent peak amplitude (MW)']],'Largest bin');
+    if(id==='frequency-response')dot(series.find(p=>p[0]===params.response_delay_s),'Response starts');
+    if(id==='baseline-window')dot(series.find(p=>p[0]===1),'Decision at 1 s');
+    if(id==='ohio-dips')for(const p of series.slice(1))dot(p,'Dip end');
+    if(id==='recovery-clock'&&[2,3].includes(metrics['Region (1=A to 4=D)'])){
+      const start=params.duration_ms/1000+params.restore_s;
+      dot([start+params.deadline_s,metrics['At deadline (MW)']],'Recovery deadline');
+      labels.push([90,'90 MW target',start,start+params.deadline_s]);
+    }
+    if(id==='source-recovery')labels.push([params.threshold_pu,params.threshold_pu+' pu target']);
+    if(id==='cooling-shift')labels.push([28,'28 °C limit']);
+    if(id==='shared-connection')labels.push([0,'0 MW']);
+    const xs=[],ys=[];
+    for(const {data}of traces)for(const [x,y] of data){xs.push(x);if(y!=null)ys.push(y)}
+    for(const {point:[x,y]}of dots){xs.push(x);ys.push(y)}
+    for(const [y]of labels)ys.push(y);
     if(id==='dip-envelope'){xs.push(0);ys.push(0,1)}
-    if(id==='source-recovery')baseline=()=>params.threshold_pu;
-    if(id==='retain-import')baseline=x=>x<0?100:20+80*Math.min(1,Math.max(0,x-params.duration_ms/1000)/params.return_s);
-    if(id==='storage-coordination')baseline=x=>params.swing_MW*Math.sin(2*Math.PI*params.frequency_Hz*x);
-    if(id==='import-recovery')baseline=x=>x<0 ? 100 : 100-(80-params.retained_MW)*Math.max(0,1-Math.max(0,x-.2-params.hold_s)/params.return_s);
-    if(id==="recovery-clock")ys.push(0,100);
-    if(cfg.columns||id==="model-holdout")for(const trace of other)for(const row of trace)ys.push(row[1]);
-    if(id==="cooling-shift")ys.push(28);
-    if(baseline)ys.push(...xs.map(baseline));
-    if(!ys.length){add("text",{x:18,y:50},"No feasible points in the displayed range.");return svg}
-    const minX=Math.min(...xs),maxX=Math.max(...xs), low=Math.min(...ys),high=Math.max(...ys);
-    const pad=high===low?Math.max(.01,Math.abs(high)*.02):.06*(high-low);
-    const minY=id==="impedance-scan" && low>=0 ? 0 : low-pad,maxY=high+pad, X=n=>l+(n-minX)/(maxX-minX||1)*(w-l-r),Y=n=>h-b-(n-minY)/(maxY-minY)*(h-b-t);
-    // Ticks at round values (1, 2, 2.5 or 5 × 10ⁿ) inside the plotted range.
-    const ticks=(lo,hi)=>{
-      const raw=(hi-lo)/5||1,p=10**Math.floor(Math.log10(raw)),f=raw/p,step=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p,out=[];
-      for(let k=Math.ceil(lo/step-1e-9);k*step<=hi+step*1e-9&&out.length<12;k++)out.push(Number((k*step).toPrecision(12))||0);
-      return out;
-    };
-    const label=v=>v.toLocaleString("en-US",{maximumFractionDigits:6});
-    for(const yv of ticks(minY,maxY)){
-      add("line",{x1:l,x2:w-r,y1:Y(yv),y2:Y(yv),stroke:"#d6e2e1"});
-      add("text",{x:l-6,y:Y(yv)+4,"text-anchor":"end","font-size":12},label(yv));
+    if(!ys.length){add('text',{x:6,y:50,'font-size':12},'No feasible points in this range.');return svg}
+    function scale(values,count,vertical){
+      const lo=values.reduce((a,b)=>Math.min(a,b)),hi=values.reduce((a,b)=>Math.max(a,b));
+      if(vertical&&id==='ohio-dips'&&lo>=0){
+        const step=Math.max(1,Math.ceil(hi/count)),top=Math.max(3,Math.ceil(hi/step)*step);
+        const ticks=[];for(let k=0;k<=top;k+=step)ticks.push(k);
+        return [-.05*top,1.05*top,ticks];
+      }
+      const span=hi-lo,margin=span===0?Math.max(Math.abs(lo)*.05,.05):span*.05;
+      const raw=(span+2*margin)/count,p=10**Math.floor(Math.log10(raw)),f=raw/p;
+      const step=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;
+      const zeroFloor=lo>=0&&id==='impedance-scan';
+      const a=vertical?Math.max(zeroFloor?0:-Infinity,Math.floor((lo-margin)/step)):Math.ceil(lo/step),z=vertical?Math.ceil((hi+margin)/step):Math.floor(hi/step);
+      const ticks=[];for(let k=a;k<=z&&ticks.length<12;k++)ticks.push(+((k*step).toPrecision(10)));
+      return [vertical?a*step:lo-margin,vertical?z*step:hi+margin,ticks];
     }
-    for(const xv of ticks(minX,maxX))add("text",{x:X(xv),y:h-b+19,"text-anchor":"middle","font-size":12},label(xv));
-    add("text",{x:(l+w-r)/2,y:h-18,"text-anchor":"middle","font-size":14},cfg.unit[0]);
-    add("text",{transform:"translate(14 "+(h-b+t)/2+") rotate(-90)","text-anchor":"middle","font-size":13},cfg.unit[1]);
-    if(baseline){
-      const xy=xs.map((x,i)=>[x, ['import-recovery','retain-import'].includes(id)&&i===1?100:baseline(x)]);
-      const points=xy.map(([x,y])=>X(x)+','+Y(y)).join(' ');
-      add('polyline',{points,fill:'none',stroke:'#9a441e','stroke-width':2.8,'stroke-dasharray':'7 5'});
+    const [x0,x1,xt]=scale(xs,w<420?3:5,false),[y0,y1,yt]=scale(ys,5,true);
+    const X=x=>l+(x-x0)/(x1-x0)*(w-l-r),Y=y=>h-b-(y-y0)/(y1-y0)*(h-b-t);
+    const tick=v=>v!==0&&(Math.abs(v)<.0001||Math.abs(v)>99999)?v.toExponential(1):v.toLocaleString('en-US',{maximumFractionDigits:7});
+    for(const v of yt){
+      add('line',{x1:l,x2:w-r,y1:Y(v),y2:Y(v),stroke:'#d1e1e3'});
+      add('text',{x:l-6,y:Y(v)+4,'text-anchor':'end','font-size':12},tick(v));
     }
-    let path="",gap=true;for(const [x,y] of series){if(y===null){gap=true;continue}path+=(gap?" M":" L")+X(x)+" "+Y(y);gap=false}
-    add("path",{d:path,fill:"none",stroke:"#007577","stroke-width":3});
-    if(id==="ohio-dips"){
-      for (const [x,y] of series.slice(1)) add("circle",{cx:X(x),cy:Y(y),r:4,fill:"#075b60"});
+    for(const v of xt)add('text',{x:X(v),y:h-b+19,'text-anchor':'middle','font-size':12},tick(v));
+    add('text',{x:w/2,y:h-14,'text-anchor':'middle','font-size':13},cfg.unit[0]);
+    add('text',{transform:'translate(13 '+(h-b+t)/2+') rotate(-90)','text-anchor':'middle','font-size':13},cfg.unit[1]);
+    const clip=add('clipPath',{id:'trace-box'});
+    add('rect',{x:l,y:t,width:w-l-r,height:h-b-t},undefined,clip);
+    const plot=add('g',{'clip-path':'url(#trace-box)'});
+    function key(name,color,dash,circle=false){
+      const item=document.createElement('span'),sample=document.createElementNS(ns,'svg');sample.setAttribute('viewBox','0 0 38 14');
+      if(circle)add('circle',{cx:18,cy:7,r:4,stroke:color,fill:'white','stroke-width':2},undefined,sample);
+      else add('line',{x1:0,x2:38,y1:7,y2:7,stroke:color,'stroke-width':3,'stroke-dasharray':dash||'none'},undefined,sample);
+      item.append(sample,name);legend.append(item);
     }
-    if(id==="recovery-clock" && [2,3].includes(metrics["Region (1=A to 4=D)"])){
-      const deadline=params.duration_ms/1000+params.restore_s+params.deadline_s;
-      add("line",{x1:X(params.duration_ms/1000+params.restore_s),x2:X(deadline),y1:Y(90),y2:Y(90),stroke:"#99470c","stroke-dasharray":"5 3","stroke-width":2});
-      add("circle",{cx:X(deadline),cy:Y(metrics["At deadline (MW)"]),r:4,fill:"#99470c"});
+    for(const {data,name,color,dash}of traces){
+      key(name,color,dash);
+      let d='',gap=true;for(const[x,y]of data){if(y==null){gap=true;continue}d+=(gap?' M':' L')+X(x)+' '+Y(y);gap=false}
+      add('path',{d,fill:'none',stroke:color,'stroke-dasharray':dash||'none','stroke-width':dash?2.5:3},undefined,plot);
     }
-    if(id==="shared-connection" && low<0) add("line",{x1:l,x2:w-r,y1:Y(0),y2:Y(0),stroke:"#99470c","stroke-dasharray":"5 4","stroke-width":2});
-    if(cfg.columns||id==="model-holdout")other.forEach((data,i)=>add("polyline",{points:data.map(([x,y])=>X(x)+","+Y(y)).join(" "),fill:"none",stroke:i?"#694497":"#973811","stroke-dasharray":i?"2 4":"8 6","stroke-width":2.4}));
-    if(["model-holdout","ringdown","cooling-shift"].includes(id)){
-      const x=X(params.stop_s??params.minutes??params.duration_ms);
-      add("line",{x1:x,x2:x,y1:t,y2:h-b,stroke:"#465364","stroke-width":1.8,"stroke-dasharray":"6 4"});
-      if(id==="cooling-shift")add("line",{x1:l,x2:w-r,y1:Y(28),y2:Y(28),stroke:"#973811","stroke-width":2,"stroke-dasharray":"4 4"});
+    const event=({'model-holdout':[params.duration_ms,'Clearance'],'ringdown':[params.stop_s,'Forcing ends'],'cooling-shift':[params.minutes,'Recovery starts']})[id];
+    if(event){key(event[1],'#465364','5 4');add('line',{x1:X(event[0]),x2:X(event[0]),y1:t,y2:h-b,stroke:'#465364','stroke-width':2,'stroke-dasharray':'5 4'},undefined,plot)}
+    for(const [v,name,a=x0,z=x1]of labels){
+      key(name,'#973811','7 4');
+      add('line',{x1:X(a),x2:X(z),y1:Y(v),y2:Y(v),stroke:'#973811','stroke-width':2,'stroke-dasharray':'7 4'},undefined,plot);
+      add('text',{x:id==='source-recovery'?w-r-3:Math.min(w-r-92,X(a)+3),'text-anchor':id==='source-recovery'?'end':'start',y:Y(v)+(Y(v)<t+18?15:-6),stroke:'white','paint-order':'stroke','stroke-width':4,fill:'#813312','font-size':12},name);
     }
-    if(id==="baseline-window"){
-      const targetPoint=series.find(a=>a[0]===1);
-      if(targetPoint){add("line",{x1:X(1),x2:X(1),y1:t,y2:h-b,stroke:"#455d62","stroke-dasharray":"4 4"});add("circle",{cx:X(1),cy:Y(targetPoint[1]),r:4.4,fill:"white",stroke:"#005957","stroke-width":2.5});}
-    }
-    let mark;
-    if(id==="weak-grid")mark=[params.load_P_pu,metrics["Voltage at selected load (pu)"]];
-    if(id==="dip-envelope")mark=[params.duration_ms,params.voltage_pu];
-    if(id==="risk-deferral")mark=[params.failure_percent,metrics["Expected saving PV (million USD)"]];
-    if(id==="dc-hold-up")mark=[metrics["Time to threshold (ms)"],params.initial_V*params.threshold_percent/100];
-    if(id==="sampled-spectrum")mark=[metrics["Largest bin (Hz)"],metrics["Apparent peak amplitude (MW)"]];
-    if(id==="frequency-response")mark=series.find(p=>p[0]===params.response_delay_s);
-    if(mark?.every(Number.isFinite)){
-      const marker=add("circle",{cx:X(mark[0]),cy:Y(mark[1]),r:5,fill:"white",stroke:"#204254","stroke-width":3});
-      const label=document.createElementNS(ns,"title");label.textContent=cfg.unit[0]+": "+fmt(mark[0])+", "+cfg.unit[1]+": "+fmt(mark[1]);marker.append(label);
+    if(dots.length)key(dots[0].name,'#204254','',true);
+    for(const {point:[x,y],name}of dots){
+      const m=add('circle',{cx:X(x),cy:Y(y),r:4,stroke:'#204254',fill:'white','stroke-width':2.5},undefined,plot);
+      add('title',{},name+' · '+cfg.unit[0]+' '+fmt(x)+' · '+cfg.unit[1]+' '+fmt(y),m);
     }
     return svg;
   }
   const paths = (p,q,stock=false)=>document.dispatchEvent(new CustomEvent('path-update',{detail:{id,p,q,stock}}));
-  function clear(){
-    paths(null,null);
-    explanation.replaceChildren();view.clear();++seq;worker?.terminate();worker=null;clearTimeout(timer);clearTimeout(timeout);last=null;exportBtn.disabled=true;
-    el("metrics").replaceChildren();el("plot").replaceChildren();
+  const picked=()=>document.querySelector('#choices :checked');
+  function chooseMode(active){
+    guided=active;submitted=false;
+    el('guide').setAttribute('aria-pressed',guided);
+    el('explore').setAttribute('aria-pressed',!guided);
+    el('prediction').hidden=el('submit').hidden=el('check').hidden=el('verdict').hidden=!guided;
+    el('pin').hidden=guided;
+    el('response-title').textContent=guided?'3 · Interpret':'Response';
+    if(guided){
+      pin=null;el('unpin').hidden=true;el('code').value=cfg.source_code;
+      if(picked())picked().checked=false;
+      clear();el('result').hidden=true;
+    }
+    const url=new URL(location.href);if(guided)url.searchParams.delete('mode');else url.searchParams.set('mode','explore');
+    history.replaceState({},'',url);
+    schedule();
   }
-  function schedule(){clear();if(!form.checkValidity()){el("status").textContent="Enter a value within each field’s range.";return}
-    el("status").textContent="Calculating…";timer=setTimeout(run,100)}
+  function showComparison(){
+    const box=el('compare');box.replaceChildren();el('unpin').hidden=!pin;
+    if(!pin||!last)return;
+    const table=document.createElement('table');
+    table.innerHTML='<caption>Current case against saved baseline</caption><thead><tr><th>Quantity</th><th>Baseline</th><th>Current</th><th>Change</th></tr></thead>';
+    const row=(label,a,b)=>{
+      const tr=table.insertRow();
+      for(const value of [label,fmt(a),fmt(b),a==null||b==null?'—':fmt(b-a)])tr.insertCell().textContent=value;
+    };
+    for(const [key,label] of cfg.fields)if(pin.params[key]!==last.params[key])row(label,pin.params[key],last.params[key]);
+    for(const [key,value]of Object.entries(last.q.metrics))row(clean(key),pin.q.metrics[key],value);
+    box.append(table);
+  }
+  function redraw(){
+    if(!last)return;
+    const {q,params}=last;
+    el('plot').replaceChildren(svgTrace(q.series,params,q.metrics,q.other));showComparison();
+  }
+  function showVerdict(q){
+    if(!guided)return;
+    const v=q.metrics[cfg.outputNames[metric]];
+    const idx=v==null?3:Math.abs(v-target)<1e-9?1:v<target?0:2;
+    el('verdict').textContent=(idx===Number(picked().value)?'Prediction confirmed. ':'Compare your prediction with the result. ')+metricName+' · '+(v==null?cfg.null:[fmt(v,metricName),unit].filter(Boolean).join(' ')+' ('+choices[idx].toLowerCase()+' '+(idx===1?'to ':'')+[target,unit].filter(String).join(' ')+').' );
+    el('feedback').replaceChildren();for(const b of el('answers').children)b.removeAttribute('aria-pressed');
+  }
+  function cancel(){
+    ++seq;worker?.terminate();worker=null;clearTimeout(timer);clearTimeout(timeout);
+    exportBtn.disabled=el('pin').disabled=true;
+  }
+  function clear(){
+    paths(null,null);cancel();
+    explanation.replaceChildren();view.clear();last=null;
+    el('metrics').replaceChildren();el('plot').replaceChildren();el('legend').replaceChildren();
+  }
+  function schedule(){
+    cancel();
+    let invalid=false;
+    for(const control of Object.values(controls)){
+      if(!control.validity)continue;
+      const bad=!control.validity.valid;
+      control.setAttribute('aria-invalid',bad);invalid||=bad;
+      const hint=control.nextElementSibling;
+      hint.textContent=bad?'Enter '+control.min+'–'+control.max+' in steps of '+control.step+'.':hint.dataset.default;
+    }
+    if(invalid){
+      el('status').textContent='Check the range of each highlighted input.'+(last?' Showing the last valid result.':'');return;
+    }
+    if(guided&&!submitted){
+      clear();el('result').hidden=true;el('status').textContent='';return;
+    }
+    el('status').textContent='Calculating…';timer=setTimeout(run,80);
+  }
+  function change(){
+    submitted=false;schedule();
+  }
+  function predict(){
+    if(el('code').value!==cfg.source_code){
+      el('status').textContent='Use Run edited Python for custom code, or Reset for guided learning.';return;
+    }
+    if(!picked()){el('status').textContent='Select a prediction first.';el('choices').querySelector('input').focus();return;}
+    if(!form.checkValidity()){schedule();form.querySelector(':invalid').focus();return;}
+    submitted=true;schedule();
+  }
+  el('guide').onclick=el('again').onclick=()=>{chooseMode(true);el('prediction').scrollIntoView({block:'center'})};
+  el('explore').onclick=el('skip').onclick=el('more').onclick=()=>chooseMode(false);
+  el('choices').onchange=change;
+  el('calculate').onclick=predict;
+  el('pin').onclick=()=>{pin=last;redraw()};
+  el('unpin').onclick=()=>{pin=null;redraw()};
   async function run(){
     const ticket=seq,params=read(),code=el("code").value;
     try{
@@ -203,8 +339,14 @@
            !q.series.every(a=>Array.isArray(a)&&Number.isFinite(a[0])&&(a[1]===null||Number.isFinite(a[1])))){
           el("status").textContent="Return metrics and [x,y] points with finite values. Use None for unavailable values.";return;
         }
-        for(const[k,v]of Object.entries(q.metrics)){const box=document.createElement("div"),val=document.createElement("b");box.textContent=k;val.textContent=fmt(v);box.append(val);el("metrics").append(box)}
-        el("plot").replaceChildren(svgTrace(q.series,params,q.metrics,q.other));last={params,q};if(el("code").value===cfg.source_code)describe(q,params);view.draw(params,q);exportBtn.disabled=false;paths(params,q,code===cfg.source_code);
+        el('result').hidden=false;
+        el('metrics').replaceChildren();view.clear();explanation.replaceChildren();
+        for(const[k,v]of Object.entries(q.metrics)){const box=document.createElement("div"),val=document.createElement("b");box.textContent=clean(k);val.textContent=fmt(v,k);box.append(val);el("metrics").append(box)}
+        last={params,q,code};redraw();showVerdict(q);el('pin').disabled=false;
+        const stock=code===cfg.source_code;
+        el('read').textContent=stock?cfg.read:'Edited Python model. Check that the outputs still use the original units and definitions.';
+        if(guided)el('response-title').focus({preventScroll:false});
+        if(el("code").value===cfg.source_code)describe(q,params);view.draw(params,q);exportBtn.disabled=false;paths(params,q,code===cfg.source_code);
         el("status").textContent="Calculation complete.";
       };
       timeout=setTimeout(()=>{stop();el("status").textContent="Calculation timed out. Reset the model or shorten its loops."},12000);
@@ -219,10 +361,14 @@
       rows[start]=cfg.columns?[...cfg.unit,...cfg.columns]:[cfg.unit[0],"Averaged EMT (MW)","PERC1-like (MW)","PERC2-like (MW)"];
       q.series.forEach((pair,i)=>rows[start+1+i]=[...pair,q.other[0][i][1],q.other[1][i][1]]);
     }
+    if(pin)rows.push([],['Saved baseline',id],...Object.entries(pin.params),[],...Object.entries(pin.q.metrics),[],cfg.unit,...pin.q.series);
     const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
     const a=document.createElement("a"),url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.href=url;a.download=id+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
-  window.addEventListener("resize",()=>{if(last)el("plot").replaceChildren(svgTrace(last.q.series,last.params,last.q.metrics,last.q.other))});
-  form.oninput=schedule;el("code").oninput=()=>{clear();el("status").textContent="Python edited. Run the calculation to update the graph."};
-  el("run").onclick=schedule;schedule();
+  window.addEventListener('resize',redraw);
+  form.oninput=change;
+  el('code').oninput=()=>{cancel();el('status').textContent='Python edited. Run the calculation to update the graph.'};
+  el('run').onclick=()=>chooseMode(false);
+  chooseMode(guided);
+  if(location.hash==='#equation')el('model').open=true;
 })();

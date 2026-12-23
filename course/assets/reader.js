@@ -95,7 +95,7 @@
   });
   form.hidden = false;
   const endpoint = new URL("api/feedback",location.href);
-  if (/^https?:$/.test(location.protocol) && !location.hostname.endsWith(".github.io")) {
+  if (/^https?:$/.test(location.protocol) && !["127.0.0.1","localhost"].includes(location.hostname) && !location.hostname.endsWith(".github.io")) {
     info.hidden=false;
     info.textContent="Checking for online feedback…";
     fetch(endpoint,{cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(5000)})

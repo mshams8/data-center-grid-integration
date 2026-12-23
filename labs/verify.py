@@ -1,4 +1,5 @@
 """Run from this repository: python labs/verify.py. Needs playwright, Chrome and bs4."""
+import os
 import contextlib
 import csv
 import io
@@ -40,6 +41,9 @@ def classic(page, base, zipfile):
         # A prediction prompt can cover the baseline controls.
         skip=host.locator(".skip-pick")
         if skip.count() and skip.is_visible(): skip.click()
+        if anchor!="experiment":
+            host.locator(".modes29 button").nth(1).click()
+        assert host.locator(".modes29 button").nth(1).get_attribute("aria-pressed")=="true"
         if anchor=="experiment":
             model=host.get_attribute("data-model"); names=[n for n in zipfile.namelist() if n[:2].isdigit() and n.partition("-")[2]==model+".py"]
             fields=host.locator(".lab-inputs input,.lab-inputs select");variant=host.locator(".lab-scenario")
@@ -78,6 +82,17 @@ def workbenches(page,base):
     for name,c in LABS.items():
         calc=runpy.run_path(str(ROOT/"labs/python"/(name+".py")))["solve"]
         page.goto(base+"/labs/bench.html?lab="+name)
+        assert page.locator("#result").is_hidden()
+        page.locator("#choices label").first.click()
+        page.locator("#calculate").click()
+        page.wait_for_function("document.querySelector('#status').textContent==='Calculation complete.'")
+        assert page.locator("#verdict").inner_text() and "Edited Python" not in page.locator("#read").inner_text()
+        outcomes=[]
+        for choice in page.locator("#answers button").all():
+            choice.click()
+            outcomes.append(page.locator("#feedback").inner_text().startswith("Correct."))
+        assert sorted(outcomes)==[False,True]
+        page.locator("#more").click()
         for index in range(3):
             if index: page.get_by_role("button",name=c["compare"][(index-1)*2],exact=True).click()
             page.wait_for_function("()=>document.querySelector('#status').textContent==='Calculation complete.'",timeout=16000)
@@ -98,6 +113,7 @@ def workbenches(page,base):
         page.wait_for_function("()=>document.querySelector('#status').textContent==='Calculation complete.'")
         first=page.locator("#fields input").first
         first.fill(str(float(first.get_attribute("max"))+1))
+        assert page.locator("#metrics b").count() and first.get_attribute("aria-invalid")=="true"
         assert "range" in page.locator("#status").inner_text() and not page.locator("#export").is_enabled()
         page.get_by_role("button",name="Reset",exact=True).click()
     return checked
@@ -122,8 +138,13 @@ def content(page,base):
         page.goto(base+"/course/index.html#paths")
         page.locator('#paths a[href$="path='+route+'"]').click()
         for step in range(1,steps+1):
-            assert f"Lesson {step} of {steps}" in page.locator("#route-info").inner_text()
-            page.locator("#next").click()
+            page.wait_for_load_state("domcontentloaded")
+            page.locator("#route-info").filter(has_text=f"Lesson {step} of {steps}").wait_for(state="attached",timeout=8000)
+            assert f"Lesson {step} of {steps}" in page.locator("#route-info").inner_text(), (route,step,page.url)
+            link=page.locator("#next")
+            next_url=link.evaluate("a=>a.href")
+            link.click()
+            page.wait_for_url(next_url,wait_until="domcontentloaded",timeout=10000)
     for p in [ROOT/"labs/index.html",ROOT/"course/capstone-300.html",ROOT/"course/capstone-data/solution.html"]+htmls:
         d=BeautifulSoup(p.read_text(encoding="utf8"),"html.parser")
         root=d.select_one("#engineering-task") or d
@@ -164,8 +185,13 @@ def main():
         for n in z.namelist(): assert z.read(n)==(data/n).read_bytes()
     with ZipFile(data/"reference-solution.zip") as z:
         assert any(n.endswith("reference-calculation.py") for n in z.namelist())
-    with ThreadingHTTPServer(("127.0.0.1",0),partial(Silent,directory=ROOT)) as srv:
-        thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start();base="http://127.0.0.1:"+str(srv.server_port)
+    external=os.getenv("LAB_PREVIEW_URL")
+    if external:
+        assert urlsplit(external).hostname=="127.0.0.1"
+    with contextlib.nullcontext() if external else ThreadingHTTPServer(("127.0.0.1",0),partial(Silent,directory=ROOT)) as srv:
+        base=external
+        if srv:
+            thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start();base="http://127.0.0.1:"+str(srv.server_port)
         try:
             with sync_playwright() as pw, ZipFile(ROOT/"course/assets/Python-experiments.zip") as files:
                 assert sum(n.endswith(".py") for n in files.namelist())==40
@@ -173,13 +199,14 @@ def main():
                     assert files.read(name)==(path/name).read_bytes(),name
                 b=pw.chromium.launch(channel="chrome",headless=True)
                 page=b.new_page(viewport={"width":1280,"height":850}); errors=[]
+                page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base+"/") else route.abort())
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 print("Legacy default and alternate numerical CSV comparisons:",classic(page,base,files),flush=True)
                 print("New default and alternate browser/standalone full-curve comparisons:",workbenches(page,base),flush=True)
                 page.set_viewport_size({"width":375,"height":812});content(page,base)
                 b.close();assert not errors,errors
         finally:
-            srv.shutdown()
+            if srv:srv.shutdown()
     print("All tests passed")
 if __name__=="__main__":
     main()

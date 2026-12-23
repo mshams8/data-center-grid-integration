@@ -1,13 +1,13 @@
 {
   "title": "Data Center Grid Integration",
-  "edition": "2.8",
+  "edition": "2.9",
   "type": "Course",
   "author": {
     "name": "Mohamed Shamseldein",
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published",
-  "citation": "Cite Course 2.8 in the shared book and course archive at https://doi.org/10.5281/zenodo.25516140",
+  "citation": "Cite this edition by version and URL. The archive DOI identifies the previous edition.",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "../labs/index.html",
@@ -47,7 +47,7 @@
           "url": "workload-and-demand.html#workload-traces"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-1.json",
+      "csl": "assets/citations/course-2-9-lesson-1.json",
       "sources": [
         "https://www.esig.energy/reports-briefs/large-loads-behaviors-capabilities/",
         "https://www.esig.energy/reports-briefs/transmission-planning-large-loads/",
@@ -117,7 +117,7 @@
           "url": "campus-power-paths.html#campus-circuits"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-2.json",
+      "csl": "assets/citations/course-2-9-lesson-2.json",
       "sources": [
         "https://uptimeinstitute.com/tiers",
         "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf",
@@ -209,7 +209,7 @@
           "url": "ride-through-and-return.html#import-recovery"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-3.json",
+      "csl": "assets/citations/course-2-9-lesson-3.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf",
@@ -304,7 +304,7 @@
           "url": "oscillations-and-shafts.html#voltage-fluctuation"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-4.json",
+      "csl": "assets/citations/course-2-9-lesson-4.json",
       "sources": [
         "https://arxiv.org/abs/2605.17190",
         "https://doi.org/10.1016/j.segan.2025.101735",
@@ -381,7 +381,7 @@
           "url": "connection-assessment.html#assessment-route"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-5.json",
+      "csl": "assets/citations/course-2-9-lesson-5.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
         "https://prod.nerc.com/initiatives/large-loads-action-plan",
@@ -458,7 +458,7 @@
           "url": "select-mitigation.html#storage-coordination"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-6.json",
+      "csl": "assets/citations/course-2-9-lesson-6.json",
       "sources": [
         "https://www.ercot.com/files/docs/2025/05/15/11-Megapack-at-Data-Centers-_-ERCOT-LLWG_5.16.25_vShare.pdf#page=8",
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
@@ -522,7 +522,7 @@
           "url": "dispatch-and-recovery.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-7.json",
+      "csl": "assets/citations/course-2-9-lesson-7.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
         "https://www.osti.gov/servlets/purl/1174175"
@@ -588,7 +588,7 @@
           "url": "models-and-validation.html#held-out-response"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-8.json",
+      "csl": "assets/citations/course-2-9-lesson-8.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
         "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf",
@@ -657,7 +657,7 @@
           "url": "operating-handover.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-9.json",
+      "csl": "assets/citations/course-2-9-lesson-9.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
@@ -724,7 +724,7 @@
           "url": "capacity-and-investment.html#alternative-investments"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-10.json",
+      "csl": "assets/citations/course-2-9-lesson-10.json",
       "sources": [
         "https://www.epa.gov/green-power-markets/green-power-pricing",
         "https://www.esig.energy/report-quantifies-how-large-loads-affect-electricity-rates-for-existing-customers/",
@@ -792,7 +792,7 @@
           "url": "rates-and-recovery.html#payer-ledger"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-11.json",
+      "csl": "assets/citations/course-2-9-lesson-11.json",
       "sources": [
         "https://www.aepohio.com/company/about/rates/data-center-tariff/",
         "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf",
@@ -857,7 +857,7 @@
           "url": "investment-deferral.html#deferral-check"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-12.json",
+      "csl": "assets/citations/course-2-9-lesson-12.json",
       "sources": [
         "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B405F849E-0000-C449-97A0-2EC5B2475A0F%7D",
         "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B809F1F9C-0000-C535-9ED3-8FC0D97EE293%7D",
@@ -913,7 +913,7 @@
           "url": "connection-decision.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-8-lesson-13.json",
+      "csl": "assets/citations/course-2-9-lesson-13.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
         "https://www.esig.energy/reports-briefs/transmission-planning-large-loads/",
@@ -950,19 +950,19 @@
     {
       "name": "Campus import across UPS and cooling paths",
       "url": "campus-power-paths.html#experiment",
-      "python": "../labs/python/02-campus.py",
+      "python": "../labs/python/01-campus.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
       "name": "Voltage dip, transfer and return",
       "url": "ride-through-and-return.html#experiment",
-      "python": "../labs/python/03-dip.py",
+      "python": "../labs/python/02-dip.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
       "name": "Repeated dips and transfer counters",
       "url": "ride-through-and-return.html#dip-counter",
-      "python": "../labs/python/13-dip-counter.py",
+      "python": "../labs/python/03-dip-counter.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
@@ -974,19 +974,19 @@
     {
       "name": "Why a reported frequency can differ from the forcing frequency",
       "url": "oscillations-and-shafts.html#experiment",
-      "python": "../labs/python/04-spectrum.py",
+      "python": "../labs/python/05-spectrum.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
       "name": "Staggered workload starts",
       "url": "oscillations-and-shafts.html#cluster-timing",
-      "python": "../labs/python/10-cluster-timing.py",
+      "python": "../labs/python/06-cluster-timing.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
       "name": "Shaft response to periodic forcing",
       "url": "oscillations-and-shafts.html#shaft-response",
-      "python": "../labs/python/11-shaft-response.py",
+      "python": "../labs/python/07-shaft-response.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
@@ -998,7 +998,7 @@
     {
       "name": "Screen voltage ride-through, retained power and recovery time",
       "url": "connection-assessment.html#voltage-screen",
-      "python": "../labs/python/14-voltage-screen.py",
+      "python": "../labs/python/09-voltage-screen.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
@@ -1010,7 +1010,7 @@
     {
       "name": "BESS versus STATCOM under a current limit",
       "url": "select-mitigation.html#experiment",
-      "python": "../labs/python/06-converter.py",
+      "python": "../labs/python/11-converter.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
@@ -1022,13 +1022,13 @@
     {
       "name": "Flexibility, state of charge and recovery",
       "url": "dispatch-and-recovery.html#experiment",
-      "python": "../labs/python/07-dispatch.py",
+      "python": "../labs/python/13-dispatch.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
       "name": "PERC1 response to a voltage dip",
       "url": "models-and-validation.html#experiment",
-      "python": "../labs/python/08-perc1.py",
+      "python": "../labs/python/14-perc1.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
@@ -1046,19 +1046,19 @@
     {
       "name": "Connection capacity and headroom",
       "url": "capacity-and-investment.html#experiment",
-      "python": "../labs/python/10-headroom.py",
+      "python": "../labs/python/17-headroom.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
       "name": "Capacity reservation and billing",
       "url": "rates-and-recovery.html#experiment",
-      "python": "../labs/python/11-billing.py",
+      "python": "../labs/python/18-billing.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
       "name": "Investment deferral value",
       "url": "investment-deferral.html#experiment",
-      "python": "../labs/python/12-deferral.py",
+      "python": "../labs/python/19-deferral.py",
       "evidence": "Illustrative engineering calculation"
     },
     {
@@ -1190,13 +1190,10 @@
   ],
   "field_studies": "../studies.html",
   "public_url": "https://mshams8.github.io/data-center-grid-integration/course/",
-  "lastReviewed": "2026-12-22",
-  "reader_pdf": "../Data-Center-Grid-Integration.pdf",
-  "pdf_pages": 160,
-  "public_archive": {
-    "edition": "2.5",
-    "doi": "10.5281/zenodo.25516140"
-  },
+  "lastReviewed": "2026-12-23",
+  "reader_pdf": "../Data-Center-Grid-Integration-2.6.pdf",
+  "pdf_pages": 169,
+  "public_archive": null,
   "chapters": 13,
   "lessons": 13,
   "experiment_count": 40,
@@ -1318,7 +1315,6 @@
       "url": "../labs/bench.html?lab=retain-import"
     }
   ],
-  "datePublished": "2026-12-22",
   "base_url": "https://mshams8.github.io/data-center-grid-integration/course/",
   "online_supplement": {
     "title": "Assessing data center ride-through in PSCAD",
@@ -1339,9 +1335,15 @@
     "model_testing": "../pscad/Model-testing.zip"
   },
   "edition_doi": null,
-  "archive_doi": "10.5281/zenodo.25516140",
+  "archive_doi": null,
   "previous_archive": {
-    "edition": "2.4",
-    "doi": "10.5281/zenodo.25489257"
-  }
+    "edition": "2.8",
+    "doi": "10.5281/zenodo.25516140",
+    "datePublished": "2026-12-22",
+    "book": "2.5",
+    "course": "2.8"
+  },
+  "reader_pdf_edition": "2.6",
+  "citation_record_scope": "Course 2.9",
+  "datePublished": "2026-12-23"
 }

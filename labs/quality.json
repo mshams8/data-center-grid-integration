@@ -46,7 +46,7 @@
           "drop_MW": 0
         }
       ],
-      "read": "The paired change subtracts simultaneous readings. The apparent change uses the pre-event value and a reading one second later. Solid teal shows disturbed load (mw). Brown dashes show no event (mw) and purple dots show settled target (mw).",
+      "read": "The paired change subtracts simultaneous readings. The apparent change uses the pre-event value and a reading one second later. Solid teal shows disturbed load (MW). Brown dashes show no event (MW) and purple dots show settled target (MW).",
       "limit": "The drift is identical in both runs by construction. A nonlinear control change can invalidate this subtraction. Settle and repeat before drawing conclusions.",
       "source": "chapter-08.html#study-evidence",
       "source_title": "Study evidence",
@@ -223,7 +223,7 @@
           "limit_MW": 7
         }
       ],
-      "read": "The solid and dashed lines are the 10 MW test. The dotted trace shows error on the 5 MW test. Compare both root mean square errors over two seconds. Solid teal shows predicted change (mw). Brown dashes show reference change (mw) and purple dots show 5 mw test error (mw).",
+      "read": "The solid and dashed lines are the 10 MW test. The dotted trace shows error on the 5 MW test. Compare both root mean square errors over two seconds. Solid teal shows predicted change (MW). Brown dashes show reference change (MW) and purple dots show 5 MW test error (MW).",
       "limit": "Both tests are synthetic. A second test used to tune the model is no longer independent. Reserve a fresh record for validation.",
       "source": "chapter-09.html#study-evidence",
       "source_title": "Study evidence",

@@ -1,4 +1,5 @@
 """Independent UI/physics audit. Optional argument: path to a staged read-only site checkout."""
+import contextlib, os
 import csv
 import json
 import math
@@ -44,7 +45,7 @@ def capstone(site):
     print(f"Independent case: {firm} MW N-1; {hours} profile hours / {area} MWh above that limit; {max_gross} MW gross during a two-hour peak; expected saving {benefit:.6f} million USD; break-even {100*p0:.5f}%.",flush=True)
 
 def inputs(host,selector):
-    return host.locator(selector).evaluate_all("""els=>Object.fromEntries(els.map(e=>[e.name||e.id,e.type==='checkbox'?e.checked:e.value]))""")
+    return host.locator(selector).evaluate_all("""els=>Object.fromEntries(els.filter(e=>e.type!=='radio'||e.checked).map(e=>[e.name||e.id,e.type==='checkbox'?e.checked:e.value]))""")
 
 def validate_native_ranges(host, selector):
     count=0
@@ -71,6 +72,7 @@ def check_classic(page,base,url):
     anchor=urlsplit(url).fragment
     host=page.locator("#"+anchor)
     host.evaluate("e=>{e.open=true;for(const d of e.querySelectorAll('details'))d.open=true}")
+    host.locator(".modes29 button").nth(1).click()
     methods=host.locator(".lab-method");assert methods.count()==1 and "Assumptions" in methods.inner_text()
     assert methods.locator("li").count() and methods.locator('a[download]').count()==1
     skip=host.locator(".skip-pick")
@@ -101,11 +103,16 @@ def check_classic(page,base,url):
 def check_new(page,base,url):
     page.goto(base+"/labs/"+url)
     ready=lambda:page.wait_for_function("()=>document.getElementById('status').textContent==='Calculation complete.'",timeout=15000)
+    assert page.locator("#result").is_hidden()
+    page.locator("#skip").click()
     ready();baseline=inputs(page,"#fields input")
-    assert page.locator("#plot svg path").get_attribute("d") and page.locator("#plot svg").get_attribute("aria-label")
+    assert page.locator("#plot svg path").first.get_attribute("d") and page.locator("#plot svg").get_attribute("aria-label")
+    page.locator('#model summary').click()
     assert page.locator("#back a").count()>=3 and page.locator("#limit").inner_text() and page.locator("#equation").inner_text()
     checked=0
-    for c in page.locator("#fields input").all():
+    if "impedance-scan" in url:
+        assert page.locator("#fields input[type=radio]").evaluate_all("els=>els.map(el=>el.value)")==["0","1"]
+    for c in page.locator("#fields input[type=number]").all():
         old=c.input_value()
         for v in [float(c.get_attribute("min"))-1,float(c.get_attribute("max"))+1]:
             c.fill(str(v))
@@ -115,7 +122,7 @@ def check_new(page,base,url):
     for button in page.locator("#presets button").all()[1:]:
         button.click();ready();assert inputs(page,"#fields input")!=baseline
     export_exists(page,page.locator("#export"))
-    page.locator("details summary").click()
+    page.locator("#editor summary").click()
     source=page.locator("#code").input_value()
     page.locator("#code").fill("def solve(case):\n    return {}")
     page.locator("#run").click()
@@ -132,16 +139,20 @@ def run(site):
     capstone(site)
     hub=BeautifulSoup((site/"labs/index.html").read_text(encoding="utf8"),"html.parser")
     cards=hub.select(".catalog li"); assert len(cards)==40
-    with ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=site)) as srv:
-        th=threading.Thread(target=srv.serve_forever,daemon=True);th.start()
+    external=os.getenv("LAB_PREVIEW_URL")
+    if external: assert urlsplit(external).hostname=="127.0.0.1"
+    with contextlib.nullcontext() if external else ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=site)) as srv:
+        if srv:
+            th=threading.Thread(target=srv.serve_forever,daemon=True);th.start()
         try:
             with sync_playwright() as pw:
                 browser=pw.chromium.launch(channel="chrome",headless=True);page=browser.new_page()
-                base="http://127.0.0.1:"+str(srv.server_port)
+                base=external or "http://127.0.0.1:"+str(srv.server_port)
+                page.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base+"/") else r.abort())
                 collected=[];page.on("pageerror",lambda e:collected.append(str(e)))
                 nclassic=nnew=classicfields=newfields=0
                 for card in cards:
-                    url=card.a["href"]
+                    url=card.a["href"];print(url,flush=True)
                     src=site/"labs"/card.select_one("a[download]")["href"]
                     assert "def solve(" in src.read_text(encoding="utf8") and card.select_one('small a')
                     if "bench.html" in url:
@@ -151,7 +162,8 @@ def run(site):
                 browser.close();assert not collected,collected
             print(f"{nclassic} embedded labs ({classicfields} bounded or enumerated inputs); {nnew} standalone labs ({newfields} inputs tested above and below bounds); all plots, presets, downloads and resets passed.")
         finally:
-            srv.shutdown()
+            if srv:srv.shutdown()
 
 if __name__=="__main__":
     run(Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parent.parent)
+
