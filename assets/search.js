@@ -5,7 +5,32 @@
   const {parse,norm,match,rows}=window.labLookup;
   const scopes={all:"All",question:"Questions",guide:"Worked guides",lab:"Run labs",book:"Book",course:"Lessons"};
   const buttons=new Map();
-  const branch=new URLSearchParams(location.search).get("path");
+  const {lessons,paths}=window.studyDirectory;
+  const requested=new URLSearchParams(location.search).get("path");
+  let recent;
+  try{recent=JSON.parse(localStorage.getItem("dcgi:course:"+new URL("course/",location.href).pathname)||"{}").recent}catch{}
+  const active=paths.find(row=>row[0]===(requested||recent?.path));
+  if(active&&active[0]!=="full"){
+    const back=node("a","Return to "+active[1]);
+    const lesson=lessons.find(row=>row.file===recent?.file&&active[3].includes(row.number));
+    back.href=lesson?"course/"+lesson.file+"?path="+active[0]:"course/index.html?path="+active[0]+"#paths";
+    back.className="search-return";
+    el("search-form").before(back);
+  }
+  const vocabulary=["N+1","2N","AI","AFL","BESS","CLO-003-1","EMT","PCC","PERC1","PERC2","PSU","PUE","SCR","SSCI","SSTI","UIF","UPS","300 MW capstone","voltage dip","ride-through","load recovery","shaft torque","how to cite"];
+  const suggest=el("topic-suggestions");
+  function complete(){
+    const prefix=input.value.trim().toLowerCase();
+    suggest.replaceChildren();
+    if(!prefix)return;
+    for(const term of vocabulary.filter(t=>t.toLowerCase().startsWith(prefix)&&t.toLowerCase()!==prefix).slice(0,5)){
+      const button=node("button",term);
+      button.type="button";button.onclick=()=>{input.value=term;input.focus();search(true)};
+      suggest.append(button);
+    }
+  }
+  input.addEventListener("keydown",e=>{if(e.key==="Escape"&&suggest.children.length){e.preventDefault();suggest.replaceChildren()}});
+
   const passages=[];
   for(const [type,data] of [["book",window.bookPassages],["course",window.lessonPassages]]){
     for(const [url,label,title,passage] of data||[]){
@@ -24,6 +49,16 @@
   function collect(raw){
     const hits=[],query=parse(raw),phrase=norm(raw);
     if(!phrase)return hits;
+    if(/^(how (do i|to) )?(cite|citation|citations|doi|bibtex)( (the |this )?(book|course))?$/.test(phrase)){
+      return [{type:"book",label:"Book 2.6",title:"Cite the book or a chapter",passage:"Choose a citation format and copy it from the citation tool.",url:"index.html#cite",score:100},
+        {type:"course",label:"Course 2.9",title:"Cite the course or a lesson",passage:"Cite the course, an individual lesson or its archived edition.",url:"course/index.html#cite",score:100}];
+    }
+    const named=phrase.match(/^(chapter|lesson)\s*0*(\d+)$/);
+    if(named){
+      const book=named[1]==="chapter",entry=(book?window.DCGI.entries:lessons).find(e=>e.number===Number(named[2]));
+      if(entry)hits.push({type:book?"book":"course",url:(book?"":"course/")+entry.file,label:entry.label,title:entry.title,passage:entry.group,score:100});
+      return hits;
+    }
     const id=n=>String(n).padStart(2,"0");
     for(const [n,title,url,passage,terms] of window.guideIndex||[]){
       const type=url.startsWith("questions/")?"question":"guide";
@@ -37,19 +72,21 @@
       hits.push({type:"lab",url,label:"Run Lab "+id(n),title,passage:"Change the inputs and compare the results in the interactive experiment.",score:query.number!==null?90:60,first:0});
     }
     if(query.number===null && query.words.length){
-      const seen=new Set();
+      const seen=new Map();
       for(const row of passages){
-        const {plain,title,passage,type}=row;
-        let first=window.passageMatch(raw,passage);
-        if(first<0){
-          if(!query.words.every(w=>plain.includes(w)))continue;
-          first=plain.indexOf(query.words[0]);
+        const {plain,title,passage}=row;
+        const at=window.passageMatch(raw,passage);
+        const named=norm(title)===phrase;
+        if(at<0&&!named)continue;
+        const dest=new URL(row.url,location.href);
+        const score=(named?90:0)+(plain.includes(phrase)?30:10)+(norm(title).includes(phrase)?12:0);
+        const key=dest.pathname+dest.search+dest.hash;
+        if(!seen.has(key)||seen.get(key).score<score){
+          const type=dest.pathname.includes("/course/")?"course":"book";
+          seen.set(key,{...row,type,first:Math.max(0,at),score});
         }
-        const key=type+"|"+row.url+"|"+plain;
-        if(seen.has(key))continue;
-        seen.add(key);
-        hits.push({...row,first,score:(plain.includes(phrase)?30:10)+(norm(title).includes(phrase)?12:0)});
       }
+      hits.push(...seen.values());
     }
     return hits.sort((a,b)=>b.score-a.score);
   }
@@ -58,8 +95,15 @@
     for (const hit of filtered.slice(shown,shown+20)){
       const li=document.createElement("li"),a=node("a",hit.title);
       a.href=hit.url;
-      if((hit.type==="book"||hit.type==="course")&&["foundations","full","reliability","affordability"].includes(branch)){
-        const target=new URL(a.href);target.searchParams.set("path",branch);a.href=target.href;
+      if(active&&(hit.type==="book"||hit.type==="course")){
+        const dest=new URL(a.href);
+        const lesson=lessons.find(l=>dest.pathname.endsWith("/course/"+l.file));
+        if(lesson&&!active[3].includes(lesson.number)){
+          dest.searchParams.set("preview","1");
+        }else if(lesson||hit.type==="book"||dest.pathname.endsWith("/course/index.html")){
+          dest.searchParams.set("path",active[0]);
+        }
+        a.href=dest.href;
       }
       const start=Math.max(0,hit.first-50),end=Math.min(hit.passage.length,start+220);
       const snippet=(start?"…":"")+hit.passage.slice(start,end)+(end<hit.passage.length?"…":"");
@@ -71,6 +115,7 @@
     if(append)results.children[startIndex]?.querySelector("a").focus();
   }
   function search(save){
+    complete();
     const raw=input.value.trim(), hits=collect(raw);
     if(save){
       const hash=new URLSearchParams();

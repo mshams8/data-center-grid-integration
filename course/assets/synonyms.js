@@ -18,6 +18,14 @@
    }
    return Number.isFinite(start)?start:-1;
   }
+  if(window.labLookup){
+    const {norm:clean,matches}=window.labLookup;
+    const terms=clean(query).split(" ").filter(Boolean);
+    if(!terms.length)return 0;
+    if(!matches(clean(t),terms))return -1;
+    const found=terms.map(w=>t.indexOf(w)).filter(x=>x>=0);
+    return found.length?Math.min(...found):0;
+  }
   const words=query.split(/\s+/).filter(Boolean);
   const positions=words.map(word=>t.indexOf(word));
   return positions.length?Math.min(...positions):0;

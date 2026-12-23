@@ -203,8 +203,9 @@
   function renderList(){
     const normalize=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     const q=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    const named=search.value.trim().match(/^(chapter|lesson)\s*#?\s*0*(\d+)$/i);
     const hits=new Map();
-    if(q.length)for(const [url,label,title,txt] of window.bookPassages||[]){
+    if(q.length&&!named)for(const [url,label,title,txt] of window.bookPassages||[]){
       const low=normalize(txt);
       const at=window.passageMatch(search.value,low);if(at<0)continue;
       const name=url.split("#")[0];
@@ -232,7 +233,7 @@
       const done=state.done.includes(e.number);
       const hay=[e.label,e.title,e.group,e.keywords,e.lab||""].join(" ").toLowerCase();
       const hit=hits.get(e.file);
-      if(!hit&&window.passageMatch(search.value,hay)<0)continue;
+      if(named ? (named[1].toLowerCase()!==noun||Number(named[2])!==e.number) : (!hit&&window.passageMatch(search.value,hay)<0))continue;
       if(key==="done"&&!done || key==="open"&&(!e.number||done)||key==="lab"&&!e.lab)continue;
       if(key.startsWith("group:") && e.group!==key.slice(6))continue;
       if(key.startsWith("path:")&&!paths.find(p=>p[0]===key.slice(5))[3].includes(e.number))continue;
@@ -304,4 +305,5 @@
   for(const btn of all("[data-close]"))btn.onclick=()=>btn.closest("dialog").close();
   nav.addEventListener("click",e=>{if(e.target.closest("a"))nav.close()});
   showState();
+  if(location.hash==="#cite")one('[data-open="study-cite"]')?.click();
 })();

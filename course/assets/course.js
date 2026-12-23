@@ -8,7 +8,7 @@ if (lesson) {
   const next = document.querySelector("#next");
   next.href = route.next;
   next.textContent = route.step === route.count ? "Finish " + (route.label === "Full course" ? "course" : "path") + " →" : "Next lesson →";
-  document.querySelector("#route-info").textContent = route.label + " · Lesson " + route.step + " of " + route.count;
+  document.querySelector("#route-info").textContent = route.label + " · Step " + route.step + " of " + route.count + " · Lesson " + String(routes.full.step).padStart(2,"0");
 }
 for (const quiz of document.querySelectorAll(".quiz")) {
   const feedback = quiz.querySelector(".feedback");

@@ -17,8 +17,41 @@
   let receiptKey = "", pending = false;
   const allFigures = Array.from(figure.options).slice(1);
 
+  const context=params.get("context")||"";
+  const parts=/^(book|lab|guide|question)-(\d{1,2})$/.exec(context);
+  const row=parts&&window.studyDirectory?.labs.find(r=>r.number===Number(parts[2]));
+  const inCourse=form.dataset.medium==="Self-paced course";
+  const base=new URL(inCourse?"../":"./",location.href);
+  const tag=document.createElement("p");
+  let ref=null;
+  if(row){
+    const id=String(row.number).padStart(2,"0");
+    const target={lab:["Lab "+id,row.url],book:["Lab "+id,"chapter-"+String(row.chapter).padStart(2,"0")+".html"+new URL(row.url,base).hash],guide:["Worked guide "+id,row.guide+"index.html"],question:["Question for Lab "+id,row.question+"index.html"]}[parts[1]];
+    ref={label:target[0],url:new URL(target[1],base),chapter:row.chapter};
+  }else if(context==="capstone"||context==="solution"){
+    ref={label:context==="capstone"?"300 MW capstone":"Capstone solution",url:new URL("course/"+(context==="capstone"?"capstone-300.html":"capstone-data/solution.html"),base),chapter:13};
+  }
+  if(ref){
+    tag.className="feedback-context";tag.textContent="Feedback for "+ref.label;
+    form.prepend(tag);
+    if(row)kind.value="Experiment issue";
+  }
+  function hasContext(){return ref&&chapter.value===(inCourse?"l":"")+ref.chapter&&!figure.value}
+  function contextText(){
+    if(!hasContext())return "";
+    const u=new URL(ref.url);
+    return ref.label+" · "+new URL(u.pathname.slice(base.pathname.length)+u.search+u.hash,"https://mshams8.github.io/data-center-grid-integration/").href+"\n";
+  }
   function updateLocation() {
     const link = document.getElementById("return-to-book");
+    tag.hidden=!hasContext();
+    if(hasContext()){
+      const dest=new URL(ref.url),route=params.get("path");
+      if(["full","reliability","affordability","foundations"].includes(route)&&dest.hash)dest.searchParams.set("path",route);
+      link.href=dest.href;
+      link.textContent="Return to "+ref.label;
+      return;
+    }
     const place = chapter.selectedOptions[0];
     const detail = figure.selectedOptions[0];
     const file = place.dataset.file || form.dataset.home;
@@ -54,7 +87,7 @@
   function message() {
     const where = (chapter.selectedOptions[0].dataset.label || chapter.selectedOptions[0].textContent) + (figure.value ? ", " + figure.selectedOptions[0].dataset.label : "");
     const subject = "Data Center Grid Integration · " + (form.dataset.medium === "Self-paced course" ? "Course edition " : "Edition ") + edition + " · " + where;
-    const body = [form.dataset.medium + " " + edition + " | " + where, kind.value, "", note.value.trim()];
+    const body = [form.dataset.medium + " " + edition + " | " + where, kind.value, "", contextText()+note.value.trim()];
     if (source.value.trim()) body.push("", "Suggested correction or source", source.value.trim());
     return {subject, body: body.join("\n")};
   }
@@ -117,7 +150,7 @@
     const bytes=crypto.getRandomValues(new Uint8Array(16));
     if (!receiptKey) receiptKey=Array.from(bytes,x=>x.toString(16).padStart(2,"0")).join("");
     const payload={id:receiptKey,medium:form.dataset.medium,edition,chapter:chapter.value,
-      figure:figure.value,category:kind.value,note:note.value.trim(),source:source.value.trim()};
+      figure:figure.value,category:kind.value,note:contextText()+note.value.trim(),source:source.value.trim()};
     pending=true;busy(true);
     status.textContent="Submitting…";
     try {

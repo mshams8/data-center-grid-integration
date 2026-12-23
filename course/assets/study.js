@@ -30,24 +30,25 @@
   load();
   const thisUnit=here?.number;
   // An experiment preview is independent of every saved learning path.
-  const labAnchor=window.labLookup?.rows.some(row=>row[2]==="course/"+filename+location.hash);
-  let preview=course&&thisUnit&&!safeBranch&&
-    (new URLSearchParams(location.search).get("preview")==="1"||labAnchor||location.hash==="#experiment");
+  const previewEntry=()=>document.getElementById(location.hash.slice(1));
+  const labPanel=()=>previewEntry()?.closest("details#experiment,details.sys-lab");
+  const sampler=new URLSearchParams(location.search).get("preview")==="1";
+  let preview=course&&thisUnit&&!safeBranch&&(sampler||!!labPanel());
   function showPreview(){
     if(!preview)return;
-    const target=document.getElementById(location.hash.slice(1))||one("#experiment");
-    if(target && (target.id==="experiment"||window.labLookup?.rows.some(row=>row[2]==="course/"+filename+"#"+target.id))){
-      const note=one("#preview-route")||document.createElement("p");
-      note.id="preview-route";
-      note.hidden=false;
-      const lesson=document.createElement("a"),labs=document.createElement("a");
-      lesson.href=filename+"?path=full";
-      lesson.textContent="Open Lesson "+thisUnit;
-      labs.href="../labs/"; labs.textContent="All labs";
-      note.replaceChildren("Lab preview · Your course bookmark stays in place. ",lesson," · ",labs);
-      const summary=target.querySelector(":scope > summary");
-      if(summary)summary.after(note);else target.prepend(note);
-    }
+    const panel=labPanel();
+    const note=one("#preview-route")||document.createElement("p");
+    note.id="preview-route";note.hidden=false;
+    const lesson=document.createElement("a"),back=document.createElement("a");
+    const saved=paths.find(p=>p[0]===state.recent?.path);
+    const route=saved?.[3].includes(thisUnit)?saved[0]:"full";
+    lesson.href=filename+"?path="+route;
+    lesson.textContent="Open lesson "+thisUnit+" in "+(route==="full"?"full course":saved[1]);
+    back.href=panel?"../labs/":"index.html";
+    back.textContent=panel?"All labs":"Course home";
+    note.replaceChildren((panel?"Lab":"Lesson")+" preview · Your course bookmark stays in place. ",lesson," · ",back);
+    const summary=panel?.querySelector(":scope > summary");
+    if(summary)summary.after(note);else one("main").prepend(note);
   }
   showPreview();
   if(preview)window.addEventListener("hashchange",showPreview);
@@ -101,18 +102,26 @@
     storeMessage.textContent=persistent?"Each path remembers its place. The linked book and course share the 40 MW record in the same browser on this site. Each keeps its own activity answers. Clearing progress keeps your answers and drafts.":"Storage is unavailable. Marks last only on this page.";
     if(resume){
       const prev=entries.find(e=>e.file===state.recent?.file);
-      const next=one('#unfinished'), target=unitFor(unmarked(paths[0][3]));
-      resume.hidden=!prev;
+      const active=paths.find(p=>p[0]===(safeBranch||state.recent?.path))||paths[0];
+      const [key,label,,ids]=active;
+      const next=one("#unfinished"), bookmark=state.bookmarks[key];
+      const last=entries.find(e=>e.file===bookmark?.file && ids.includes(e.number));
+      const pending=last&&!state.done.includes(last.number)?last:null;
+      const target=pending||unitFor(unmarked(ids));
+      const count=ids.filter(n=>state.done.includes(n)).length;
+      const mainCount=one(".study-home [data-progress]"),bar=one(".study-home progress");
+      if(mainCount)mainCount.textContent=label+" · "+count+" of "+ids.length+" lessons complete";
+      if(bar){bar.max=ids.length;bar.value=count;bar.setAttribute("aria-label",label+" lessons complete")}
+      next.hidden=false;
+      next.href=(target||unitFor(ids[0])).file+"?path="+key+(pending?safeHash(bookmark.hash):"");
+      next.textContent=!target?"Review "+label+" →":(prev||completed?"Continue":"Start")+" · Lesson "+target.number+" →";
+      resume.hidden=!prev||prev===target;
       if(prev){
         resume.href=prev.file+pathFor(prev,state.recent.path)+safeHash(state.recent.hash);
-        resume.textContent="Resume lesson "+prev.number+" →";
+        resume.textContent="Revisit lesson "+prev.number;
       }
-      next.hidden=!target;
-      if(target){
-        next.href=target.file+"?path=full";
-        next.textContent=(!prev&&!completed?"Start lesson ":"Next unfinished · Lesson ")+target.number+" →";
-      }
-      one("#resume-note").textContent=!persistent?"Progress is temporary on this page.":prev?"Last opened · "+prev.title:"Mark lessons complete or pass both checks. Progress stays in this browser.";
+      one("#resume-note").textContent=(!persistent?"Temporary progress. ":"")+(target?"Step "+(ids.indexOf(target.number)+1)+" · "+target.title:"Path complete");
+      for(const a of all(".ms-search"))a.href="../search.html?path="+key;
     }
     for(const linked of all(".toc a, .syllabus a, .rail a")){
       const item=entries.find(e=>e.file===linked.getAttribute("href"));
@@ -129,10 +138,10 @@
         const ids=path[3],count=ids.filter(n=>state.done.includes(n)).length;
         const bookmark=state.bookmarks[path[0]]||(state.recent?.path===path[0]?state.recent:null);
         const last=entries.find(e=>e.file===bookmark?.file);
-        const chosen=unitFor(unmarked(ids)||ids[0]);
+        const chosen=last&&ids.includes(last.number)&&!state.done.includes(last.number)?last:unitFor(unmarked(ids)||ids[0]);
         card.querySelector("small").textContent=(count===ids.length?"✓ ":"")+count+" of "+ids.length+" complete";
         card.href=chosen.file+"?path="+path[0]+(chosen===last&&count<ids.length?safeHash(bookmark.hash):"");
-        card.querySelector(".arrow").textContent=count===ids.length?"Review path →":(count?"Continue":"Start")+" at lesson "+chosen.number+" →";
+        card.querySelector(".arrow").textContent=count===ids.length?"Review path →":(count||chosen===last?"Continue":"Start")+" at lesson "+chosen.number+" →";
       }
     }
     if(course&&thisUnit){
@@ -189,8 +198,9 @@
   function renderList(){
     const normalize=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     const q=normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    const named=search.value.trim().match(/^(chapter|lesson)\s*#?\s*0*(\d+)$/i);
     const hits=new Map();
-    if(q.length)for(const [url,label,title,txt] of window.bookPassages||[]){
+    if(q.length&&!named)for(const [url,label,title,txt] of window.bookPassages||[]){
       const low=normalize(txt);
       const at=window.passageMatch(search.value,low);if(at<0)continue;
       const name=url.split("#")[0];
@@ -202,8 +212,8 @@
     const more=one("#passage-link");
     more.hidden=false;
     const params=new URLSearchParams();
-    if(safeBranch)params.set("path",safeBranch);
-    more.href=(course?"../":"")+"search.html"+(safeBranch?"?"+params:"")+(q.length?"#"+new URLSearchParams({q:search.value.trim()}):"");
+    const context=safeBranch||state.recent?.path;if(recognized.includes(context))params.set("path",context);
+    more.href=(course?"../":"")+"search.html"+(params.has("path")?"?"+params:"")+(q.length?"#"+new URLSearchParams({q:search.value.trim()}):"");
     more.textContent="Search the book, course, questions and lab guides →";
     const key=filter.value;
     list.replaceChildren();
@@ -218,7 +228,7 @@
       const done=state.done.includes(e.number);
       const hay=[e.label,e.title,e.group,e.keywords,e.lab||""].join(" ").toLowerCase();
       const hit=hits.get(e.file);
-      if(!hit&&window.passageMatch(search.value,hay)<0)continue;
+      if(named ? (named[1].toLowerCase()!==noun||Number(named[2])!==e.number) : (!hit&&window.passageMatch(search.value,hay)<0))continue;
       if(key==="done"&&!done || key==="open"&&(!e.number||done)||key==="lab"&&!e.lab)continue;
       if(key.startsWith("group:") && e.group!==key.slice(6))continue;
       if(key.startsWith("path:")&&!paths.find(p=>p[0]===key.slice(5))[3].includes(e.number))continue;
@@ -229,7 +239,8 @@
       const row=document.createElement("div");
       row.className="browse-item";
       const a=document.createElement("a");
-      const dest=e.file+pathFor(e,key.startsWith("path:")?key.slice(5):safeBranch);
+      const activePath=key.startsWith("path:")?key.slice(5):safeBranch||state.recent?.path;
+      const dest=e.file+(pathFor(e,activePath)||(activePath&&activePath!=="full"?"?preview=1":""));
       a.href=dest+(hit?.hash||"");
       if(e===here)a.setAttribute("aria-current","page");
       const label=document.createElement("span");
@@ -290,4 +301,5 @@
   for(const btn of all("[data-close]"))btn.onclick=()=>btn.closest("dialog").close();
   nav.addEventListener("click",e=>{if(e.target.closest("a"))nav.close()});
   showState();
+  if(location.hash==="#cite")one('[data-open="study-cite"]')?.click();
 })();

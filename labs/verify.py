@@ -142,8 +142,8 @@ def content(page,base):
         page.locator('#paths a[href$="path='+route+'"]').click()
         for step in range(1,steps+1):
             page.wait_for_load_state("domcontentloaded")
-            page.locator("#route-info").filter(has_text=f"Lesson {step} of {steps}").wait_for(state="attached",timeout=8000)
-            assert f"Lesson {step} of {steps}" in page.locator("#route-info").inner_text(), (route,step,page.url)
+            page.locator("#route-info").filter(has_text=f"Step {step} of {steps}").wait_for(state="attached",timeout=8000)
+            assert f"Step {step} of {steps}" in page.locator("#route-info").inner_text(), (route,step,page.url)
             link=page.locator("#next")
             next_url=link.evaluate("a=>a.href")
             link.click()
@@ -174,6 +174,14 @@ def reader_paths(page,base):
     for query in ["2","LAB 02","Lab #2","experiment 2"]:
         page.fill("#query",query)
         assert sorted(page.locator("#results li").evaluate_all("list=>list.map(el=>el.dataset.type)"))==["guide","lab","question"],query
+    for phrase,part in [("Chapter 12","chapter-12.html"),("Lesson 3","ride-through-and-return.html"),("300 MW capstone","capstone-300.html")]:
+        page.fill("#query",phrase)
+        assert page.locator("#results li").count()==1,phrase
+        assert part in page.locator("#results li a").first.get_attribute("href")
+    page.fill("#query","N+1")
+    assert 0<page.locator("#results li").count()<20
+    page.fill("#query","300 MW")
+    assert "300 ms" not in page.locator("#results").inner_text()
     page.fill("#query","voltage dip")
     for category in ["book","course","question","guide","lab"]:
         page.locator(f'button[data-scope="{category}"]').click()
@@ -186,7 +194,23 @@ def reader_paths(page,base):
         page.goto(base+"/course/"+slug)
         page.wait_for_selector("#"+slug.split("#")[1]+" #preview-route",state="attached",timeout=4000)
         assert page.evaluate(read_state)==original,slug
-    print("Exact lab numbers, combined search and course resume verified",flush=True)
+    for lesson in (ROOT/"course").glob("*.html"):
+        doc=BeautifulSoup(lesson.read_text("utf8"),"html.parser")
+        for model in doc.select("details[id^='method-']"):
+            panel=model.find_parent("details")
+            if not panel or not panel.get("id"):continue
+            page.goto(base+"/course/"+lesson.name+"#"+model["id"])
+            page.wait_for_selector("#"+panel["id"]+" #preview-route",state="attached",timeout=4000)
+            assert page.evaluate(read_state)==original,model["id"]
+    page.evaluate("localStorage.removeItem('dcgi:course:'+new URL('./',location.href).pathname)")
+    page.goto(base+"/course/workload-and-demand.html?path=foundations")
+    page.locator(".toggle-read").first.click()
+    page.goto(base+"/course/")
+    assert page.locator("#unfinished").get_attribute("href").endswith("campus-power-paths.html?path=foundations")
+    page.locator("#unfinished").click()
+    assert "Step 2 of 6" in page.locator("#route-info").inner_text()
+    assert page.locator(".ms-search").get_attribute("href").endswith("search.html?path=foundations")
+    print("Technical search, model previews and path-specific continuation verified",flush=True)
 
 def main():
     data=ROOT/"course/capstone-data"

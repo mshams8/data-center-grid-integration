@@ -7,6 +7,7 @@ from html import escape as e
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from functools import lru_cache
+from study_notes import TAKEAWAYS, time_plot
 
 root=Path(__file__).resolve().parents[1]
 site=Path(sys.argv[1]).resolve()
@@ -51,6 +52,9 @@ def page(path,title,description,tag,body,kind='TechArticle',sources=(),related=(
 <p class="small">Use the page URL for this online supplement. The {link(archive,'archived Book 2.6 and Course 2.9')} have a shared DOI ({doi}). The archive preserves the original release.</p></aside></main>
 <footer><nav aria-label="Related resources">{link(origin,author)}{link(base+'requirements/','Global tracker')}{link(base+'teach/','For educators')}{link(base+'reader-feedback.html','Feedback')}{link(base+'index.html#reader-privacy','Reader privacy')}</nav></footer></body></html>
 """
+    feedback_match=re.search(r'course/course-feedback[.]html[?]chapter=l[0-9]+&amp;context=(?:guide|question)-[0-9]+',body)
+    if feedback_match:
+        html=html.replace(link(base+'reader-feedback.html','Feedback'),link(base+feedback_match[0].replace('&amp;', '&'),'Feedback'))
     save(root/path/'index.html',html.replace('href="'+base,'href="/data-center-grid-integration/').replace('src="'+base,'src="/data-center-grid-integration/').replace('rel="canonical" href="/data-center-grid-integration/','rel="canonical" href="'+base))
     return dict(title=title,url=u,summary=description,sources=sources,related=related)
 
@@ -85,10 +89,10 @@ def figure(key,v,w,name):
     def bar(x,t,style):
         return f'<div>{e(t)} · <strong>{num(x)}</strong></div><div class="chart" aria-hidden="true"><span class="bar {style}" style="left:{100*(min(0,x)-low)/span:.5f}%;width:{100*abs(x)/span:.5f}%"></span><span class="axis" style="left:{-100*low/span:.5f}%"></span></div>'
     return f'<figure><figcaption>{e(label(key))}</figcaption>{bar(v,"Base case","")}{bar(w,name,"alt")}<small>Calculated comparison on a common scale. The dark line marks zero.</small></figure>'
-def table(a,b,left,right,metric=False):
+def table(a,b,left,right,metric=False,units=None):
     out=''
     for k,v in a.items():
-        name=k if left=='Input' else label(k)
+        name=(units or {}).get(k,k) if left=='Input' else label(k)
         tag='strong' if v!=b[k] else 'span'
         rightvalue='No latch' if k=='first_latch_s' and b[k]==-1 else num(b[k])
         if k in ['saving_million','total_PV_million','max_fee_million'] and b.get('gap_MW',0)>0:rightvalue='Infeasible'
@@ -119,7 +123,7 @@ for x in sorted(doc('labs/index.html').select('li[data-topic]'),key=lambda x:x.s
         a={v[0]:v[-1] for v in m['fields']}
         name,delta=m['compare'][:2]
         solve=lambda c:ns['solve'](c)['metrics']
-        eq,limit,interpret=m['eq'],m['limit'],m['read']
+        eq,limit=m['eq'],m['limit']
         chapter=m['chapter'];lesson='course/'+m['lesson']+'.html'
         reading=[(urljoin(base+'labs/',m['reading'][1]),m['reading'][0])]
         names={r[0]:r[1] for r in m['fields']}
@@ -133,7 +137,6 @@ for x in sorted(doc('labs/index.html').select('li[data-topic]'),key=lambda x:x.s
         pp=d.find_all('p')
         eq=pp[0].get_text(' ',strip=True)
         limit=pp[1].get_text(' ',strip=True).removeprefix('Assumptions. ')
-        interpret=qs[i][2] if i in qs else {12:'Compare the remaining swing with each intervention alone and in combination. Check the extra workload time as well as battery duty.',15:'Use the second disturbance for testing. A low fitting error on the first event can conceal a large prediction error on the deeper event.'}[i]
         reading=[];names={}
     b={**a,**delta}
     v,w=solve(a),solve(b)
@@ -163,12 +166,23 @@ for x in sorted(doc('labs/index.html').select('li[data-topic]'),key=lambda x:x.s
     if i==1:changed='Grid condition · normal supply → common voltage dip'
     if i==11:changed='Converter · battery inverter → conventional STATCOM'
     hint={3:'A value of −1 in the Python results means the controller never latches.',9:'Status 1 means the selected checks are met, 0 means a modeled miss and −1 means review. Check the chosen route and its applicability in the interactive lab.',10:'No solution indicates that the selected steady-state branch has no feasible voltage in this model.',15:'Set test to 2 in both cases to evaluate the held-out disturbance.',19:'Only schedules that cover all four years can support the full deferral. A lower cost for an infeasible schedule is not a saving.'}.get(i,'')
-    body=navigation+connected+'<h2>Compare two cases</h2><p>'+e(changed)+'</p>'+graphic+'<h2>How to read the result</h2><p>'+e(interpret)+'</p><p>'+e(hint)+'</p>'+table(v,w,'Output','Variant')+'<h2>Calculation and limits</h2><p>'+e(eq)+'</p><p>'+e(limit)+'</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p>'+table(a,b,'Input','Variant')+'</details>'+sources(items)+links((base+'experiments/','All 40 guides'),(base+'labs/','Experiment catalogue'))
+    trace=time_plot(i,ns['solve'],a,b)
+    interpret=TAKEAWAYS[i-1]
+    unit_names={}
+    if trace:
+        trace+=links((run+'&mode=explore','View traces in the interactive lab →'))
+    if i==9:
+        unit_names={'route':'route (code)','voltage':'voltage (pu)','duration':'duration (ms)','power':'power (%)','wait':'wait (ms)','ramp':'ramp (ms)'}
+        hint+=' Both runs use route 1, the illustrative ERCOT proportional retention case. Route 2 examines a different Texas recovery condition and route 3 tests Irish recovery after a qualified fault. The wait starts at clearance. The ramp is the time from the retained level to full demand.'
+    report=links((base+f'course/course-feedback.html?chapter=l{chapter}&context=guide-{i}',f'Report an issue with Guide {i:02d}'))
+    body=navigation+connected+'<h2>Compare two cases</h2><p>'+e(changed)+'</p>'+graphic+trace+'<h2>Engineering takeaway</h2><p>'+e(interpret)+'</p><p>'+e(hint)+'</p>'+table(v,w,'Output','Variant')+'<h2>Calculation and limits</h2><p>'+e(eq)+'</p><p>'+e(limit)+'</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p>'+table(a,b,'Input','Variant',units=unit_names)+'</details>'+report+sources(items)+links((base+'experiments/','All 40 guides'),(base+'labs/','Experiment catalogue'))
     entry=page(path,title,desc,f'Lab {i:02d} · '+x['data-application'],body,'LearningResource',resources,[run,py,ch,base+lesson])
     entry.update(number=i,chapter=chapter,lesson=base+lesson,experiment=run,python=py,inputs=[a,b],outputs=[v,w],comparison=name,limits=limit)
     labs.append(entry)
     if i in qs:
+        feedback=links((base+f'course/course-feedback.html?chapter=l{chapter}&context=question-{i}',f'Report an issue with this question'))
         body='<h2>Engineering check</h2><p>'+e(check)+'</p><p class="tag">Illustrative calculation · Lab '+f'{i:02d}</p><p>'+e(changed)+'</p>'+graphic+'<p>'+e(limit)+'</p>'+links((u,'See both calculations','action'),(run,'Run the experiment'),(ch,f'Chapter {chapter}'),(base+lesson,'Course lesson'))+sources(items)+links((base+'questions/','All engineering questions'),(base+'requirements/','Check requirements'))
+        body+=feedback
         question=page(qp,q,answer,x['data-application']+' · Engineering answer',body,'TechArticle',resources,[u,run,ch,base+lesson])
         question.update(lab=i,chapter=chapter,engineering_check=check)
         questions.append(question)
@@ -194,6 +208,24 @@ page('experiments','40 worked guides to data center grid experiments','Compare t
 rows=[[item.get('lab',item.get('number')),item['title'],item['url'].removeprefix(base)+'index.html',
        item['summary'],item.get('engineering_check','')] for item in questions+labs]
 save(root/'assets/guide-index.js','window.guideIndex='+json.dumps(rows,ensure_ascii=False)+';\n')
+study=json.JSONDecoder().raw_decode(read(root/'course/assets/study-data.js').split('=',1)[1])[0]
+directory={'lessons':[{k:r[k] for k in ('file','number','title','label','group')} for r in study['entries'] if r['number']],
+           'paths':study['paths'],'labs':[]}
+for lab in labs:
+    i=lab['number']
+    question=next((a['url'].removeprefix(base) for a in questions if a['lab']==i),'')
+    directory['labs'].append(dict(number=i,guide=lab['url'].removeprefix(base),question=question,
+        chapter=lab['chapter'],url=lab['experiment'].removeprefix(base),note=TAKEAWAYS[i-1]))
+save(root/'assets/study-directory.js','window.studyDirectory='+json.dumps(directory,ensure_ascii=False)+';\n')
+for relative in ['course/course-feedback.html','reader-feedback.html','course/capstone-300.html','course/capstone-data/solution.html','labs/bench.html']+[f'chapter-{j:02}.html' for j in range(1,14)]+['course/'+r['file'] for r in directory['lessons']]:
+    dest=root/relative
+    raw=read(dest)
+    prefix='../'*relative.count('/')
+    if 'assets/study-directory.js' not in raw:
+        tags=f'<script src="{prefix}assets/study-directory.js"></script>'
+        if 'feedback.html' not in relative:
+            tags+=f'<script defer src="{prefix}assets/study-links.js"></script>'
+        save(dest,raw.replace('</head>',tags+'</head>'))
 for group,items in [('questions',questions),('experiments',labs)]:
     save(root/group/'index.json',encode(items))
     save(root/group/'index.md','# Data Center Grid Integration · '+group+'\n\n'+''.join('## ['+j['title']+']('+j['url']+')\n\n'+j['summary']+'\n\n'+j.get('engineering_check',j.get('limits',''))+'\n\n'+' '.join('[Source '+str(no)+']('+url+')' for no,url in enumerate(j['sources'],1))+'\n\n' for j in items).rstrip()+'\n')
