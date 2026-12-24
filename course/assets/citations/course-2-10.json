@@ -1,0 +1,27 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Data Center Grid Integration",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "id": "course-2-10",
+    "edition": "Self-paced course 2.10",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          24
+        ]
+      ]
+    },
+    "note": "Shared book and course archive https://doi.org/10.5281/zenodo.25589123"
+  }
+]

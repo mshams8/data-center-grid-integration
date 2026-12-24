@@ -13,9 +13,9 @@ root=Path(__file__).resolve().parents[1]
 site=Path(sys.argv[1]).resolve()
 origin='https://mshams8.github.io/'
 base=origin+'data-center-grid-integration/'
-doi='10.5281/zenodo.25557620'
+doi='10.5281/zenodo.25589123'
 archive='https://doi.org/'+doi
-date='2026-12-23'
+date='2026-12-24'
 author='Mohamed Shamseldein'
 def read(p):return p.read_text(encoding='utf8')
 def save(p,t):
@@ -49,7 +49,7 @@ def page(path,title,description,tag,body,kind='TechArticle',sources=(),related=(
 <p class="lead">{e(description)}</p>{body}
 <aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">{e(citation)}</p>
 <button id="copy" type="button" hidden>Copy citation</button>
-<p class="small">Use the page URL for this online supplement. The {link(archive,'archived Book 2.6 and Course 2.9')} have a shared DOI ({doi}). The archive preserves the original release.</p></aside></main>
+<p class="small">Use the page URL for this online supplement. The {link(archive,'archived Book 2.7 and Course 2.10')} have a shared DOI ({doi}). The archive preserves the original release.</p></aside></main>
 <footer><nav aria-label="Related resources">{link(origin,author)}{link(base+'requirements/','Global tracker')}{link(base+'teach/','For educators')}{link(base+'reader-feedback.html','Feedback')}{link(base+'index.html#reader-privacy','Reader privacy')}</nav></footer></body></html>
 """
     feedback_match=re.search(r'course/course-feedback[.]html[?]chapter=l[0-9]+&amp;context=(?:guide|question)-[0-9]+',body)
@@ -205,7 +205,7 @@ def listing(entries):
         cards+=f'<article data-lab="{n}" data-tags="{e(item.get("engineering_check",item.get("region","")))}"><span class="tag">{e(tag)}</span><h2>{link(item["url"],item["title"])}</h2><p>{e(text)}</p></article>'
     return '<div class="filter"><label for="find">Filter by keyword</label><input type="search" id="find" placeholder="Try Lab 2 or voltage dip"><p role="status" id="count"></p></div><div class="grid">'+cards+'</div>'
 page('questions','Data center grid integration questions','Explore 25 engineering questions, from UPS behavior during voltage dips to who pays for new capacity. Each answer includes a calculation, sources and a related experiment.','Engineering reference',links((base+'experiments/','Browse all 40 worked guides'),(base+'requirements/compare/','Compare jurisdictions'))+listing(questions),'CollectionPage',[],[q['url'] for q in questions])
-page('experiments','40 worked guides to data center grid experiments','Compare two calculated cases before running each experiment. Open the interactive model, inspect its limits or reproduce the results in Python.','Book 2.6 · Course 2.9',links((base+'labs/','Interactive catalogue'),(base+'questions/','Engineering questions'))+listing(labs),'CollectionPage',[],[l['url'] for l in labs])
+page('experiments','40 worked guides to data center grid experiments','Compare two calculated cases before running each experiment. Open the interactive model, inspect its limits or reproduce the results in Python.','Book 2.7 · Course 2.10',links((base+'labs/','Interactive catalogue'),(base+'questions/','Engineering questions'))+listing(labs),'CollectionPage',[],[l['url'] for l in labs])
 # Small, offline search supplement generated from the same records as the directories.
 rows=[[item.get('lab',item.get('number')),item['title'],item['url'].removeprefix(base)+'index.html',
        item['summary'],item.get('engineering_check','')] for item in questions+labs]
@@ -255,7 +255,7 @@ syllabus=f"""Data Center Grid Integration — free book and interactive course
 Mohamed Shamseldein
 
 Suggested reading
-Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.6 with Course 2.9). Zenodo. {archive}
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.7 with Course 2.10). Zenodo. {archive}
 
 Read online  {base}
 Study online  {base}course/
@@ -318,8 +318,8 @@ save(site/'llms.txt',f"""# Mohamed Shamseldein
 - [Research]({origin}research/)
 - [Publications]({origin}publications/)
 - [Learning resources]({origin}learn/)
-- [Book 2.6]({base})
-- [Course 2.9]({base}course/)
+- [Book 2.7]({base})
+- [Course 2.10]({base}course/)
 - [Archived book and course]({archive})
 - [Structured publication and lesson index]({base}agent-index.json)
 

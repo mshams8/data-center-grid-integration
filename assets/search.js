@@ -50,8 +50,8 @@
     const hits=[],query=parse(raw),phrase=norm(raw);
     if(!phrase)return hits;
     if(/^(how (do i|to) )?(cite|citation|citations|doi|bibtex)( (the |this )?(book|course))?$/.test(phrase)){
-      return [{type:"book",label:"Book 2.6",title:"Cite the book or a chapter",passage:"Choose a citation format and copy it from the citation tool.",url:"index.html#cite",score:100},
-        {type:"course",label:"Course 2.9",title:"Cite the course or a lesson",passage:"Cite the course, an individual lesson or its archived edition.",url:"course/index.html#cite",score:100}];
+      return [{type:"book",label:"Book 2.7",title:"Cite the book or a chapter",passage:"Choose a citation format and copy it from the citation tool.",url:"index.html#cite",score:100},
+        {type:"course",label:"Course 2.10",title:"Cite the course or a lesson",passage:"Cite the course, an individual lesson or its archived edition.",url:"course/index.html#cite",score:100}];
     }
     const named=phrase.match(/^(chapter|lesson)\s*0*(\d+)$/);
     if(named){

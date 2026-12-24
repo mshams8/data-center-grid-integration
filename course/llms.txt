@@ -1,12 +1,12 @@
 # Data Center Grid Integration
 
-[Book 2.6 and Course 2.9 on Zenodo](https://doi.org/10.5281/zenodo.25557620)
+[Book 2.7 and Course 2.10 on Zenodo](https://doi.org/10.5281/zenodo.25589123)
 
-Course 2.9 · [Citation metadata](CITATION.cff)
+Course 2.10 · [Citation metadata](CITATION.cff)
 
-- [Book 2.6 PDF · 169 pages](../Data-Center-Grid-Integration-2.6.pdf)
+- [Book 2.7 PDF · 172 pages](../Data-Center-Grid-Integration-2.7.pdf)
 - [Structured index](agent-index.json)
-- [Archived Book 2.5 and Course 2.8](https://doi.org/10.5281/zenodo.25516140)
+- [Archived Book 2.6 and Course 2.9](https://doi.org/10.5281/zenodo.25557620)
 
 - [Lesson 12 · How much is a four-year delay worth?](investment-deferral.html#deferral-check)
 
@@ -37,6 +37,8 @@ Course 2.9 · [Citation metadata](CITATION.cff)
 - [Check demand recovery at the meter](../labs/bench.html?lab=recovery-balance)
 - [Compare pre-event baselines](../labs/bench.html?lab=baseline-window)
 - [Earlier edition, Book 2.4 and Course 2.7](https://doi.org/10.5281/zenodo.25489257)
+
+- [Lab 39 extension · What does the meter miss?](https://mshams8.github.io/data-center-grid-integration/replay.html#meter)
 
 ## Online engineering guides
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+<defs>
+<linearGradient id="bg" x2=".7" y2="1"><stop stop-color="#122e40"/><stop offset="1" stop-color="#064c4b"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#ade4ca" stroke-opacity=".09"/></pattern>
+<g id="server" stroke="#b2ede1" stroke-width="1.5" stroke-linejoin="round"><path fill="#093d44" d="M0 0l53-25 35 17v127l-53 25L0 127z"/><path fill="#0f5c5e" d="M0 0l35 17 53-25-35-17z"/><path fill="#072f39" d="M35 17v127l53-25V-8z"/><path d="M6 15l23 11M6 26l23 11M6 37l23 11M6 48l23 11M6 59l23 11M6 70l23 11M6 81l23 11M6 92l23 11M6 103l23 11M6 114l23 11" stroke-width="3" stroke="#6ab7aa"/><path d="M42 31l39-19m-39 27 39-19m-39 27 39-19m-39 83 39-19m-39 27 39-19m-39 27 39-19" stroke="#387d7d"/><path d="M43 63l7-3m-7 10 7-3m-7 10 7-3" stroke-width="3.5" stroke="#fac679"/></g>
+</defs>
+<rect width="480" height="600" fill="url(#bg)"/><rect y="200" width="480" height="400" fill="url(#grid)"/><path fill="#ffffff" opacity=".06" d="M0 0h13v600H0z"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#a9e4d7" font-size="15" letter-spacing="2.5"><text x="42" y="49">MOHAMED SHAMSELDEIN</text><text x="42" y="566" fill="#ffd292">WEB EDITION   /   2.7</text></g>
+<g font-family="Georgia,serif" fill="#fffdf5" font-size="55" letter-spacing="-1.6"><text x="40" y="128">Data Center</text><text x="40" y="189">Grid Integration</text></g>
+<g fill="none" stroke="#a4d8cd" stroke-width="2" stroke-linejoin="round">
+<path d="M66 457l48-213 48 213-67-51 42-41-30-37 17-32m-40 161 47-51-40-41 29-37-16-32M45 347h138l-48-15H93zm14-48h110l-43-14h-24zM87 365h55m-65 42h74M45 347v17m138-17v17M59 299v15m110-15v15"/>
+<path d="M-30 291q52 33 89 23M-40 342q48 27 85 22M169 314q71 25 135-45t180 14M183 364q78 21 141-42t162 12" stroke="#80b2b1" stroke-width="1.35"/>
+<path stroke-width="3" stroke="#ffc87b" d="M114 446v23l102 49 83-40 48 23 69-33v-56"/>
+<circle cx="114" cy="446" r="5" fill="#ffc87b"/><circle cx="216" cy="518" r="5" fill="#ffc87b"/></g>
+<use href="#server" x="344" y="287"/><use href="#server" x="284" y="316"/><use href="#server" x="224" y="345"/>
+</svg>
