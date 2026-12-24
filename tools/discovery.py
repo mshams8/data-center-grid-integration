@@ -167,6 +167,8 @@ for x in sorted(doc('labs/index.html').select('li[data-topic]'),key=lambda x:x.s
     if i==11:changed='Converter · battery inverter → conventional STATCOM'
     hint={3:'A value of −1 in the Python results means the controller never latches.',9:'Status 1 means the selected checks are met, 0 means a modeled miss and −1 means review. Check the chosen route and its applicability in the interactive lab.',10:'No solution indicates that the selected steady-state branch has no feasible voltage in this model.',15:'Set test to 2 in both cases to evaluate the held-out disturbance.',19:'Only schedules that cover all four years can support the full deferral. A lower cost for an infeasible schedule is not a saving.'}.get(i,'')
     trace=time_plot(i,ns['solve'],a,b)
+    if i==39:
+        trace+=links((base+'replay.html#meter','What does the meter miss? Compare five averaging intervals →'))
     interpret=TAKEAWAYS[i-1]
     unit_names={}
     if trace:
