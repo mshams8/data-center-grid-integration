@@ -23,3 +23,16 @@ The December 18 online supplement includes four additional studies and a [reprod
 [PSCAD ride-through guide](https://mshams8.github.io/data-center-grid-integration/research/ride-through/) · December 19 web supplement, experiments 31–34. This edition includes the assessment guide and study kit.
 
 [PSCAD Practical Workshop](https://mshams8.github.io/data-center-grid-integration/pscad/) · Online supplement with 13 tutorials, downloadable cases, comparison data, transcripts and a printable field guide.
+
+## Testing without traffic
+
+Use a local preview or an isolated browser profile for tests. Before opening other pages in a live review, load [review mode](https://mshams8.github.io/?qa=all) in that profile. This turns off both counters in the profile across the portfolio, book and course. Reload any tabs that were already open. Visit [resume counting](https://mshams8.github.io/?qa=0) when finished. For a single tab, append ?qa=1 (or &qa=1 after existing parameters). With storage disabled, apply the switch on each request. For automated runs also block external analytics requests. Avoid visiting archive downloads in repeated tests.
+
+The automatic checks exclude WebDriver, common headless and crawler signatures and embedded pages. As a fallback, six page loads within eight seconds in the same tab suspend counting from the sixth load until a minute of inactivity. This heuristic can miss unmarked tests or exclude rapid navigation.
+
+### Interpreting Umami events
+
+- lesson-complete counts a new manual or quiz-based completion once per page load. Undo and reloading saved answers do not create completions.
+- course-complete counts the first time all 13 lessons are marked complete for this course edition in this browser. It does not certify an exam pass. A short path alone does not qualify. Clearing browser storage or changing devices can count a learner again.
+- return-day counts an opted-in browser visiting again on a later UTC day. returning-learner counts that browser opening a course lesson or lab workbench on another UTC day after a previous such visit. Each event counts at most once a day per browser under normal use. These are return days, not unique people. Neither event sends the stored dates or a learner identifier.
+- Events begin when the page uses this tracking code. Do not divide completions by starts in the same week to estimate a cohort completion rate.

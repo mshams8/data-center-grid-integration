@@ -1,4 +1,33 @@
-const opt=document.getElementById('optReturn');
- function disabled(){opt.disabled=true;document.getElementById('optStatus').textContent=' This browser has disabled storage.'}
- try{opt.checked=localStorage.getItem('dcgi:allow-return-count')==='yes'}catch{disabled()}
- opt.onchange=()=>{try{if(opt.checked)localStorage.setItem('dcgi:allow-return-count','yes');else{localStorage.removeItem('dcgi:allow-return-count');localStorage.removeItem('dcgi:previous-day')}}catch{disabled()}}
+(() => {
+  'use strict';
+  const opt = document.getElementById('optReturn');
+  const status = document.getElementById('optStatus');
+  const key = 'dcgi:allow-return-count';
+  function disabled() {
+    opt.disabled = true;
+    opt.checked = false;
+    status.textContent = ' This browser has disabled storage.';
+  }
+  function sync() {
+    try { opt.checked = localStorage.getItem(key) === 'yes'; } catch { disabled(); }
+  }
+  sync();
+  opt.addEventListener('change', () => {
+    try {
+      if (opt.checked) {
+        localStorage.setItem(key,'yes');
+        localStorage.setItem('dcgi:previous-day',new Date().toISOString().slice(0,10));
+        status.textContent = ' Preference saved. Browser privacy settings still apply.';
+      } else {
+        localStorage.removeItem(key);
+        localStorage.removeItem('dcgi:previous-day');
+        localStorage.removeItem('dcgi:previous-learning-day');
+        status.textContent = ' Return counting is off. Saved dates removed.';
+      }
+    } catch { disabled(); }
+  });
+  window.addEventListener('storage',event => {
+    if (!event.key || event.key === key) { sync(); status.textContent = ''; }
+  });
+  window.addEventListener('pageshow',sync);
+})();

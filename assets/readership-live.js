@@ -3,10 +3,37 @@
   'use strict';
   const host = 'mshams8.github.io';
   const root = '/data-center-grid-integration/';
+  // The portfolio and course share an origin. Keep this guard identical in both.
+  function excludeStudyTraffic() {
+    const mode = new URLSearchParams(location.search).get('qa');
+    const key = 'dcgi:qa';
+    try {
+      if (mode === 'all') localStorage.setItem(key, '1');
+      if (mode === '1') sessionStorage.setItem(key, '1');
+      if (mode === '0') {
+        localStorage.removeItem(key);
+        sessionStorage.removeItem(key);
+        sessionStorage.removeItem(key + ':burst');
+      }
+      if (localStorage.getItem(key) || sessionStorage.getItem(key)) return true;
+    } catch {} // The explicit URL switch also works without storage.
+    if (mode === '1' || mode === 'all' || window.top !== window.self ||
+        navigator.webdriver || navigator.globalPrivacyControl ||
+        [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => ['1','yes',1].includes(v)) ||
+        /bot\b|crawler|spider|headless|playwright|puppeteer|lighthouse|pagespeed|prerender|selenium|phantomjs/i.test(navigator.userAgent)) return true;
+    // A fallback for unmarked scripted sweeps. Keep only timing in this tab.
+    // Suppress from the sixth rapid load until a minute of inactivity.
+    try {
+      const now = Date.now(), burst = key + ':burst';
+      const times = JSON.parse(sessionStorage.getItem(burst) || '[]');
+      const recent = times.filter(t => now >= t && now - t <= 8000);
+      const sweeping = (times.length === 6 && now - times[5] < 60000) || recent.length >= 5;
+      sessionStorage.setItem(burst, JSON.stringify(sweeping ? Array(6).fill(now) : [...recent, now]));
+      return sweeping;
+    } catch { return false; }
+  }
   if (location.protocol !== 'https:' || location.hostname !== host ||
-      !location.pathname.startsWith(root) || navigator.webdriver ||
-      [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(x => x === 'yes' || x === '1' || x === 1) ||
-      navigator.globalPrivacyControl || /bot\b|crawler|spider|headless/i.test(navigator.userAgent)) return;
+      !location.pathname.startsWith(root) || excludeStudyTraffic()) return;
   const canonical = document.querySelector('link[rel="canonical"]')?.href;
   if (!canonical || !canonical.startsWith('https://' + host + root)) return;
   const page = new URL(canonical);
@@ -33,8 +60,12 @@
     } catch { return null; }
   })();
   const title = document.title;
-  const allowed = new Set(['course-start','experiment-start','lesson-complete','chapter-open','lesson-open','lab-open','return-day']);
-  window.bookViewOnly = (type, p) => type === 'event' && (!p.name || allowed.has(p.name)) ? {
+  const allowed = new Set(['course-start','experiment-start','lesson-complete','chapter-open','lesson-open','lab-open','return-day','returning-learner','course-complete']);
+  let paused = false;
+  window.addEventListener('storage', e => {
+    if (e.key === 'dcgi:qa' && e.newValue) paused = true;
+  });
+  window.bookViewOnly = (type, p) => !paused && type === 'event' && (!p.name || allowed.has(p.name)) ? {
     ...(p.name ? {name:p.name} : {}),
     website: p.website, hostname: host, url: page.href, title, referrer: source,
     screen: p.screen, language: p.language
@@ -52,7 +83,7 @@
   const counted = new Set();
   let ready = false;
   function count(name) {
-    if (counted.has(name)) return;
+    if (paused || counted.has(name)) return;
     counted.add(name);
     if (ready) window.umami?.track(name);
   }
@@ -64,9 +95,6 @@
   document.addEventListener('click', e => {
     if (!e.isTrusted) return;
     if (e.target.closest('.forecast .pick button, #bench button[type="submit"], .sys-lab [data-preset], #replay-virginia button')) count('experiment-start');
-    if (!page.pathname.startsWith(root+'course/')) return;
-    const mark = e.target.closest('.toggle-read');
-    if (mark?.getAttribute('aria-pressed') === 'true') count('lesson-complete');
   });
   if (assistantReferrer) {
     const section = page.pathname.startsWith(root+'course/') ? 'course' :
@@ -80,17 +108,37 @@
   const unit = window.DCGI?.entries?.find(e=>e.file===page.pathname.split('/').pop());
   if (window.DCGI?.course && !location.hash && route && unit && route[3][0]===unit.number)
     count('course-start');
-  // An optional, explicitly enabled, device-local day marker. No identifier or date is sent.
+  // Both manual marking and a successful pair of quiz submissions use this transition.
+  const isLesson = window.DCGI?.course && unit?.number && page.pathname.startsWith(root+'course/');
   if (/chapter-\d+\.html$/.test(page.pathname)) count('chapter-open');
-  if (page.pathname.startsWith(root+'course/') && unit?.number) count('lesson-open');
+  if (isLesson) count('lesson-open');
   if (page.pathname.startsWith(root+'labs/')) count('lab-open');
-  try {
-    if(localStorage.getItem('dcgi:allow-return-count')==='yes'){
-      const today=new Date().toISOString().slice(0,10),prev=localStorage.getItem('dcgi:previous-day');
-      if(prev&&prev!==today) count('return-day');
-      localStorage.setItem('dcgi:previous-day',today);
-    }
-  } catch {}
+  if (isLesson) document.addEventListener('dcgi:completed', e => {
+    if (paused) return;
+    count('lesson-complete');
+    if (!e.detail?.fullCourse) return;
+    const key = 'dcgi:course-finished:' + window.DCGI.version;
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key,'1');
+      count('course-complete');
+    } catch {} // Do not guess whether this browser has finished before.
+  });
+
+  // The only cross-day markers are optional UTC dates. Never send those dates.
+  const seenDay = (key, eventName) => {
+    try {
+      if (paused || localStorage.getItem('dcgi:allow-return-count') !== 'yes') return;
+      const today = new Date().toISOString().slice(0,10);
+      const previous = localStorage.getItem(key);
+      if (today === previous) return;
+      localStorage.setItem(key, today);
+      if (previous && previous < today) count(eventName);
+    } catch {}
+  };
+  seenDay('dcgi:previous-day','return-day');
+  if (isLesson || page.pathname.endsWith('/labs/bench.html'))
+    seenDay('dcgi:previous-learning-day','returning-learner');
   tag.onload = () => {
     ready = true;
     window.umami?.track();

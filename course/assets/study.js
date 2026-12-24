@@ -168,13 +168,15 @@
     if(nav.open)renderList();
   };
   if(one(".toggle-read"))one(".toggle-read").disabled=false;
+  let checkedBoth = false;
   // Only a learner submission can complete a lesson. Replaying stored quiz
   // answers must never undo an explicit completion reset.
   for(const quiz of all('form.quiz'))quiz.addEventListener('submit',event=>{
     if(!event.isTrusted||!thisUnit)return;
     if(persistent)load();
     if(!state.done.includes(thisUnit)&&all('form.quiz .feedback[data-ok="true"]').filter(e=>e.textContent).length===2){
-      one('.toggle-read').click();
+      checkedBoth = true;
+      try { one('.toggle-read').click(); } finally { checkedBoth = false; }
       const status=one('#check-complete');
       if(status)status.textContent='Both checks passed. Lesson marked complete. You can undo this at the end of the lesson.';
     }
@@ -184,12 +186,17 @@
     if(!window.confirm("Clear your "+edition+" completion marks and saved reading position in this browser?"))return;
     state={done:[],recent:null,bookmarks:{}};save();dirty=false;showState();
   };
-  one(".toggle-read")?.addEventListener("click",()=>{
+  one(".toggle-read")?.addEventListener("click",event=>{
     if(persistent)load();
     preview=false;
     if(one("#preview-route"))one("#preview-route").hidden=true;
     state.done=state.done.includes(thisUnit)?state.done.filter(n=>n!==thisUnit):[...state.done,thisUnit];
     if(dirty)rememberSection();else remember(state.recent?.file===here.file?state.recent.hash:location.hash);save();showState();
+    if (course && thisUnit && state.done.includes(thisUnit) && (event.isTrusted || checkedBoth)) {
+      const lessons = entries.filter(e=>e.number);
+      const fullCourse = persistent && lessons.length === 13 && lessons.every(e=>state.done.includes(e.number));
+      document.dispatchEvent(new CustomEvent('dcgi:completed',{detail:{fullCourse}}));
+    }
   });
   window.addEventListener("storage",ev=>{if(ev.key===storeKey){load();showState()}});
   window.addEventListener("pageshow",ev=>{

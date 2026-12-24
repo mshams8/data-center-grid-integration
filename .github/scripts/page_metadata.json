@@ -1,5 +1,5 @@
 {
-  "privacy": "The online edition uses <a href=\"https://umami.is/privacy\">Umami</a> to count page views, referring sites, chapter and lesson visits, course starts, lab visits, first experiment interactions, lesson completions and optional return visits. It excludes your answers, drafts, code, searches and feedback text, and sends nothing when your browser signals Do Not Track or Global Privacy Control.",
+  "privacy": "The online edition uses <a href=\"https://umami.is/privacy\">Umami</a> to count page views, referring sites, chapter, lesson and lab visits, course starts, experiment interactions, lesson completions and course completions. Completing all 13 lessons counts once per course edition in this browser. A local flag prevents repeat counts. Return counts are optional. The site excludes your answers, drafts, code, searches and feedback text, and sends nothing when your browser signals Do Not Track or Global Privacy Control.",
   "descriptions": {
     "chapter-01.html": "Why two data centers with the same annual energy can need different grid connections: workloads, ownership, coincident peak and committed versus contingent phases.",
     "chapter-02.html": "Trace the UPS, bypass, standby and cooling paths inside a data center campus, and see why redundant paths can still change grid demand together during a dip.",
