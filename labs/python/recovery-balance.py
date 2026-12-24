@@ -3,7 +3,7 @@ def solve(case):
     c = case["cooling_MW"]
     start = case["restart_s"]
     q = case["charger_MW"]
-    stop = min(case["charge_s"], 3.6*case["room_kWh"]/q) if q else 0
+    stop = min(case["charge_s"]+case.get("stop_delay_s",0), 3.6*case["room_kWh"]/q) if q and case["charge_s"]>0 else 0
     grid, cooling, charging = [], [], []
     for t in sorted(set([0, start, stop, max(start,stop)+2])):
         # Apply simultaneous changes atomically. A zero duration never creates a spike.

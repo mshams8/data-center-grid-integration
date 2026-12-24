@@ -1,0 +1,21 @@
+Book 2.8 / Course 2.11   •   Teaching plan
+Prerequisites: three-phase power, per-unit quantities, algebra and discounting. Check 60 MW at 0.95 power factor in MVA and discount one payment before starting. Review Appendix A if needed. Browser labs require no PSCAD. Python 3 is optional for reproducing calculations. Allow 1 h discussion, 1 h practical and 2 h independent work per week, adjustable for self-study.
+
+Three applications
+Use the 40 MW example in Lessons 10–13 to draft and revise one decision. Follow the six Cedar Campus checkpoints during the course and finish the 300 MW project as supported practice. Use a new ledger for the independent Harbor assessment (180 MW). Restore the assigned starting charge by midnight. The 25% reserve is a floor.
+
+Week / Outcome | Reading | Practice | Evidence
+1. Map the meter boundary and classify loads | 1–2 | 01 | annotated single line
+2. Calculate retained input and DC energy | 3 | 02–04 | workshop 1
+3. Interpret sampled oscillations | 4 | 05–06 | aliasing sketch
+4. Screen network strength and voltage | 5 | 10 | two operating points
+5. Choose controls and safe fallback | 6 | 06 | mitigation note
+6. Separate power and energy limits | 7 | dispatch | midterm
+7. Choose and challenge model fidelity | 8 | model comparison | residual plot
+8. Authorize a second call | 9 | 39 | workshop 2
+9. Locate the binding asset | 10 | 40 MW case | capacity ledger
+10. Allocate downside risk | 11 | tariff | payer memo
+11. Value timing and uncertainty | 12 | deferral notebook | workshop 3
+12. Defend a service offer | 13 | Harbor | final and oral defense
+
+Suggested weights: workshops 30%, midterm 20%, Harbor 35%, final 15%. For a short module use weeks 1, 2 and 8. All cases use synthetic data. Link to the published resources under their existing terms. Obtain author permission before copying, adapting, reposting or distributing files. No additional rights are granted by this preview.

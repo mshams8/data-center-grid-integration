@@ -25,7 +25,7 @@ def build():
             time = tick / freq["sample_rate_Hz"]
             p = 280 + freq["peak_MW"] * math.sin(2 * math.pi * freq["frequency_Hz"] * time)
             out.writerow([f"{time:.8f}", f"{p:.8f}"])
-    files = ["case.json", "one-line.svg", "hourly-demand.csv", "meter-oscillation.csv",
+    files = ["test-evidence-record.csv", "case.json", "one-line.svg", "hourly-demand.csv", "meter-oscillation.csv",
              "student-assignment.md", "rubric.md", "sensitivity.py"]
     with ZipFile(HERE / "student-pack.zip", "w", ZIP_DEFLATED) as archive:
         for name in files:
@@ -33,7 +33,7 @@ def build():
     if not (HERE / "solution.html").is_file():
         return  # A standalone student pack contains no instructor files.
     with ZipFile(HERE / "reference-solution.zip", "w", ZIP_DEFLATED) as archive:
-        for name in ("build_assets.py","case.json","hourly-demand.csv","meter-oscillation.csv","reference-calculation.py",
+        for name in ("build_assets.py","test-evidence-record.csv","case.json","hourly-demand.csv","meter-oscillation.csv","reference-calculation.py",
                      "sensitivity.py","sensitivity-results.csv","independent_capstone.py","student-assignment.md","one-line.svg","rubric.md"):
             archive.write(HERE / name, name)
         solution=(HERE/"solution.html").read_text(encoding="utf8").replace("../../labs/lab.css","solution.css")

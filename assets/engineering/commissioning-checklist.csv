@@ -12,3 +12,5 @@ Commissioning,Oscillation monitoring,Check measurement passband sampling filteri
 Commissioning,Model validation,Hold out a disturbance and compare tolerances and uncertainty for every agreed metric,Versioned field-to-model comparison and interpretation,
 Closeout,Nonconformance,Investigate time base sign configuration limits and unresolved disagreement; retest or restrict operation,Issue action owner status operating limit and retest,
 In service,Reassessment,Agree dates and triggers for material firmware electrical settings topology cooling or workload changes,Owner interval triggers records and release authority,
+SAT,Cooling restart failure,Replay delayed or failed drive restart before accepting pickup,Time-aligned flow and rack inlet temperature plus permissives and fallback. Facility lead verifies site limits before operator release,
+SAT,Charger stop latency,Compare command with measured AC reduction before cooling pickup,Capture latency and peak PCC MW. If headroom is insufficient protect cooling and curtail charging or IT. Record release owner,

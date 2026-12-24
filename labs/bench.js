@@ -118,6 +118,8 @@
     b.onclick=()=>{for(const [k,v] of Object.entries({...defaults,...preset}))controls[k].value=v;if(label==="Reset")el("code").value=cfg.source_code;change()};el("presets").append(b);
   }
   if(id==='recovery-balance'){
+    const delayed=document.createElement('button');delayed.type='button';delayed.textContent='Stop 0.5 s late';
+    delayed.onclick=()=>{for(const [k,v] of Object.entries({...defaults,charge_s:10,stop_delay_s:0.5}))controls[k].value=v;change()};el('presets').append(delayed);
     const meter=document.createElement('a');meter.href='../replay.html#meter';meter.textContent='What does the meter miss? Try the original schedule';
     el('back').append(' · ',meter);
   }

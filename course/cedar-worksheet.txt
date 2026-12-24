@@ -1,5 +1,5 @@
 CEDAR CAMPUS  /  300 MW CONNECTION REQUEST
-Data Center Grid Integration  ·  Book 2.7  /  Course 2.10
+Data Center Grid Integration  ·  Book 2.8  /  Course 2.11
 
 Cedar Campus requests 300 MW of firm grid service. You are reviewing the application. What can you offer now, under what conditions, and who pays if the project changes?
 This fictional project uses its own data. Keep the smaller lesson examples separate.
@@ -36,8 +36,10 @@ https://mshams8.github.io/data-center-grid-integration/course/dispatch-and-recov
 
 5. RECOVERY   /   LESSON 9
 When can the site recharge?
-Use the reduced 288.5 MW schedule. At 19:00 the normal load is 260 MW. The site wants to restore 40 MW of deferred work for two hours and charge at 30 MW. Assume a 300 MW import cap once the network is restored.
-Compare simultaneous and staggered recovery. Give the operator a stop condition if the transformer is still out.
+Carry forward 288.5 MW gross. At 19:00, 80 MWh of work and 60 MWh of stored energy are owed.
+At 19:00 the network returns. IT is 210 MW and cooling 50 MW through 22:00. Then they fall to 180 and 45 MW. The proposed deadline for 80 MWh of deferred work is 21:00. Assume all work uses the 240 MW continuous IT path at unity power factor. The separate site battery needs 60 MWh stored, with 95% charge efficiency and a 30 MW AC charger. Import is capped at 300 MW. Assume no incremental cooling for this screen.
+Can the racks meet the deadline? Test a one-hour extension and specify when to block recovery.
+Hourly inputs in course/capstone-data/hourly-demand.csv
 My decision and evidence _________________________________________
 https://mshams8.github.io/data-center-grid-integration/course/operating-handover.html#cedar-check
 
@@ -53,3 +55,6 @@ Offer and operating limit ________________________________________
 Fallback and verification ______________________________________
 Who pays and under what conditions ______________________________
 https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html
+
+Record the 28.5 MW battery trip while the 40 MW shift holds. Recalculate import and state the independent response required to enforce the 220 MW limit. Assume no unverified delay.
+Attach a completed test-evidence-record.csv for loss of the BESS. Name the fallback controller, deadline evidence and release owner.

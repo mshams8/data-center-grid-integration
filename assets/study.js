@@ -58,7 +58,7 @@
     if(course)state.bookmarks[safeBranch||"full"]=state.recent;
     save();
   }
-  const candidates=()=>all("article details#practice,article details#challenge,article .practice details[open][id],article .lab-question[id],article #memo,article h2[id],article section[id],article figure[id],article details#experiment,article #power-path,article .anchor[id^=Figure_],article .quiz[id]");
+  const candidates=()=>all("#cedar-start,#cedar-check,article details#practice,article details#challenge,article .practice details[open][id],article .lab-question[id],article #memo,article h2[id],article section[id],article figure[id],article details#experiment,article #power-path,article .anchor[id^=Figure_],article .quiz[id]");
   let dirty=false;
   function rememberSection(){
     if(!dirty || !thisUnit)return;
@@ -67,10 +67,21 @@
     const top=(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+12;
     const focused=document.activeElement?.closest(".lab-code,.lab-question,#challenge,#memo,#project,.quiz");
     if(focused?.id&&document.activeElement.matches("input,textarea,select")&&document.activeElement.getBoundingClientRect().bottom>0&&document.activeElement.getBoundingClientRect().top<innerHeight){remember("#"+focused.id);return}
+    const cedar=one("#cedar-check")||one("#cedar-start");
+    if(cedar){
+      const r=cedar.getBoundingClientRect();
+      if(r.top<innerHeight*.60 && r.bottom>top+36){remember("#"+cedar.id);return}
+    }
     const anchor=candidates().filter(el=>el.getBoundingClientRect().top<=top+(parseFloat(getComputedStyle(el).scrollMarginTop)||0) && el.getClientRects().length).at(-1);
     remember(anchor?"#"+anchor.id:"");
   }
   if(thisUnit){
+    const checkpoint=one("#cedar-check");
+    if(checkpoint)for(const [i,box] of [...checkpoint.querySelectorAll("details")].entries()){
+      const k=storeKey+":cedar:"+filename+":"+i;
+      try{box.open=localStorage.getItem(k)==="open"}catch{}
+      box.addEventListener("toggle",()=>{try{if(box.open)localStorage.setItem(k,"open");else localStorage.removeItem(k)}catch{};remember("#cedar-check")});
+    }
     remember(location.hash);
     document.addEventListener("input",e=>{
       const block=e.target.closest(".lab-code,.lab-question,#challenge,#memo,#project,.quiz,.practice");

@@ -79,11 +79,17 @@ def review():
     equal(pcc,330);equal(pcc-ratings[-1],110)
     # Agreed 300 MW import sensitivity. Check every changing hourly baseline.
     start=case["contingency_window"]["end_hour_local_exclusive"]
-    stop=start+int(rr["return_duration_h"])
-    end=stop+charge_time
-    staggered=[float(gross[h]+(returned/rr["return_duration_h"] if h<stop else rr["AC_charge_limit_MW"])) for h in range(start,int(np.ceil(end)))]
-    assert staggered==[300,300,290,255,255] and max(staggered)<=300
-    equal((end-23)*60,6.31578947368421)
+    # IT-only and grid constraints are checked separately.
+    it_limit=rr["IT_continuous_MW"]
+    equal(returned-2*(it_limit-210),20)
+    work=[30,30,20,0]
+    rates=[10,10,20,30]
+    end=22+(ac-sum(rates[:3]))/rates[-1]
+    staggered=[float(gross[start+j]+work[j]+rates[j]) for j in range(4)]
+    assert all(i+w<=it_limit for i,w in zip([210,210,210,180],work))
+    equal(sum(work[:3]),returned)
+    assert staggered==[300,300,300,255] and max(staggered)<=rr["import_cap_MW"]
+    equal((end-22)*60,46.31578947368421)
     # The area between the linear recovery and full load integrates the missing DC energy.
     equ=case["dip"]; peak_it=case["power_base"]["IT_MW"]
     pin=case["power_base"]["UPS_input_MVA"]*equ["voltage_pu"]*equ["UPS_input_current_command_pu"]
@@ -111,7 +117,7 @@ def review():
     saving=lambda p:120-((1-p)*success+p*early)
     equal(round(saving(prob),6),6.868086)
     return {"thermal_screens_MW":ratings,"profile_excess_MWh":float(excess.sum()),"hours_over_screen":int((excess>0).sum()),
-            "LP_covered_gross_MW":results,"recharge_AC_MWh":ac,"deferred_work_return_MWh":returned,"recharge_h":charge_time,
+            "LP_covered_gross_MW":results,"recharge_AC_MWh":ac,"deferred_work_return_MWh":returned,"minimum_unconstrained_charge_h":charge_time,"scheduled_charge_h":end-start,
             "staggered_peak_MW":max(staggered),"staggered_charge_end_hour":end,"simultaneous_thermal_test_MW":pcc,"recovery_peak_PCC_MW":pcc,"outage_recovery_over_screen_MW":pcc-ratings[-1],
             "dip_PCC_MW":pin+equ["cooling_remains_grid_fed_MW"],"UPS_MWh":float(energy),"cooling_assumed_current_pu":cooling_i,
             "oscillation_Hz":float(k/5),"oscillation_peak_MW":float(spec[k]),"dispatch_USD":costs,

@@ -45,10 +45,10 @@ window.mountAssessment = function({read,write,ledgerRows,draftState,scoreLines,s
  });
  block.append(make('p','Use these findings when you write both offers. Describe the change you would require before relying on the site’s response.','eng-tail'));
  document.querySelector('#memo .path-chart').after(block);
- const destination=make('div','','eng-export'),exportBtn=make('button','Download assessment report'),label=make('p');
+ const destination=make('div','','eng-export'),exportBtn=make('button','Download both offers and assessment'),label=make('p');
  exportBtn.type='button';exportBtn.id='assessment-report';
  destination.append(make('h3','Data Center Connection Assessment Report'),label,exportBtn,make('small','HTML file · Open offline or print to PDF. Answers stay on this device.'));
- document.querySelector('#memo').after(destination);
+ document.querySelector('#project .file-actions').before(destination);
  const ok=(r,i)=>r.engineering?.[i]===tests[i][3];
  const count=r=>tests.filter((t,i)=>ok(r,i)).length;
  const finished=r=>count(r)===5&&[0,1,2].every(i=>r['checked'+i]===true)&&draftState()==='Self-reviewed';
@@ -81,7 +81,7 @@ window.mountAssessment = function({read,write,ledgerRows,draftState,scoreLines,s
   page.head.prepend(charset,viewport);
   page.head.append(make('style','body{max-width:47rem;margin:3rem auto;padding:0 5%;font:1rem/1.55 system-ui;color:#172f40;overflow-wrap:anywhere}h1,h2,h3{line-height:1.2;break-after:avoid}h2{color:#006856;border-top:2px solid #007864;padding-top:1rem;margin-top:2rem}p{white-space:pre-wrap}section{break-inside:avoid}small{color:#435768}@media print{body{margin:0;padding:0;font-size:10.5pt}}'));
   const body=page.body;
-  body.append(make('small','Data Center Grid Integration · Course 2.0 · '+new Date().toISOString().slice(0,10)+' UTC'),make('h1',page.title),make('strong',finished(r)?'Self-review complete':'Draft · Items remain open'),make('p','Illustrative student assessment for a 40 MW request. This exercise does not authorize a connection. Written decisions are self-reviewed.'),make('h2','1. Capacity and cost exposure'),make('p','105 MW path. Other demand starts at 70 MW and grows by 10 MW each year. No firm generator credit. The customer guarantees up to 25 MW of curtailment from 40 MW. The applicant must secure the equipment order.'));
+  body.append(make('small','Data Center Grid Integration · Course 2.11 · '+new Date().toISOString().slice(0,10)+' UTC'),make('h1',page.title),make('strong',finished(r)?'Self-review complete':'Draft · Items remain open'),make('p','Illustrative student assessment for a 40 MW request. This exercise does not authorize a connection. Written decisions are self-reviewed.'),make('h2','1. Capacity and cost exposure'),make('p','105 MW path. Other demand starts at 70 MW and grows by 10 MW each year. No firm generator credit. The customer guarantees up to 25 MW of curtailment from 40 MW. The applicant must secure the equipment order.'));
   ledgerRows().forEach(([name,summary,filled],i)=>{
    body.append(make('h3',name),make('p',filled?((r['checked'+i]===true?'Checked':r['checked'+i]===false?'Revisit':'Unchecked')+' · '+summary):'Unanswered'));
   });
@@ -90,6 +90,12 @@ window.mountAssessment = function({read,write,ledgerRows,draftState,scoreLines,s
    const area=make('section'),val=r.engineering?.[i];
    area.append(make('h3',topic+' · '+(ok(r,i)?'Supported':'Open')),make('p',prompt),make('strong',options[val]||'Unanswered'),make('p',ok(r,i)?why:hint));body.append(area);
   });
+  const f=document.getElementById('memo29');
+  if(f){
+    body.append(make('h3','Proposed service'),make('p','Continuous MW through Year 3 — '+(f.elements.firm.value||'Undecided')+'\n'+f.elements.plan.selectedOptions[0].textContent));
+    for(const flag of f.querySelectorAll('input[type=checkbox]'))body.append(make('p',(flag.checked?'[x] ':'[ ] ')+flag.parentNode.textContent.trim()));
+    body.append(make('p',document.getElementById('check29').textContent||'Numerical offer not checked.'));
+  }
   body.append(make('h2','3. Connection decision'),make('p','Offer status · '+draftState()),make('h3','Upgrade at the start of Year 4'),make('p',r.first||'No draft yet.'),make('h3','Delay to the start of Year 5'),make('p',r.revised||'No revised offer yet.'),make('h3','Self-review'));
   body.append(make('p',scoreSummary()));
   scoreLines().forEach(line=>body.append(make('p',line)));

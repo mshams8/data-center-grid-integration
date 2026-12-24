@@ -44,7 +44,7 @@ def calculate():
             "whole_day_excess_MWh_without_dispatch":excess_full_day, "two_hour_gross_demand_screen_MW":conditional_max,
             "sag_PCC_MW":sag+dip["cooling_remains_grid_fed_MW"],
             "UPS_energy_MWh":missing*(dip["duration_s"] + ramp / 2) / 3600,
-            "DFT_peak_MW":bins[k-1], "DFT_frequency_Hz":k*c["oscillation"]["sample_rate_Hz"]/n,
+            "DFT_spacing_Hz":c["oscillation"]["sample_rate_Hz"]/n, "DFT_bin":k, "DFT_RMS_MW":bins[k-1]/2**0.5, "DFT_peak_MW":bins[k-1], "DFT_frequency_Hz":k*c["oscillation"]["sample_rate_Hz"]/n,
             "available_AC_MWh":usable, "battery_only_minutes":60*usable/required,
             "shortfall_with_workload_MWh":(required-bess["available_workload_shift_MW"])*bess["sustained_response_h"]-usable,
             "required_workload_shift_MW":required-usable/bess["sustained_response_h"], "success_PV_MUSD":good,

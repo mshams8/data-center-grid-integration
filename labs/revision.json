@@ -1949,10 +1949,18 @@
         300,
         1,
         60
+      ],
+      [
+        "stop_delay_s",
+        "Charger stop delay (s)",
+        0,
+        3,
+        0.1,
+        0
       ]
     ],
     "aim": "The grid meter reads 100 MW. Is cooling back at full power? Predict what happens when the remaining cooling starts while a separate battery charges.",
-    "eq": "Grid import = 80 MW of IT + cooling + AC charging. Charging stops at the earlier of the requested time and the energy limit. At constant power, seconds to fill = 3.6 × headroom in kWh ÷ MW. Zero power means no charging.",
+    "eq": "Meter MW = 80 + cooling + charging. An active charger runs for the command duration plus stop delay, capped by energy headroom. A zero-duration command never starts charging.",
     "compare": [
       "Stop at restart",
       {
@@ -1964,7 +1972,7 @@
         "charger_MW": 0
       }
     ],
-    "read": "Solid green shows grid MW. The dashed brown trace is cooling and the dotted purple trace is charging. At the default settings the latter traces overlap for ten seconds. The meter initially looks normal, then reaches 110 MW. Compare both presets. Which internal signals would you request?",
+    "read": "Compare a stop at restart with a 0.5 s stop delay. The extra 10 MW lasts half a second. Check measured reduction before authorizing pickup. Cooling protection takes priority.",
     "limit": "Illustrative steps with no losses, generation or other loads. The 100 MW ceiling is a study assumption. Check actual charger limits, thermal margin and reserve before concluding the site can sustain a second dip.",
     "columns": [
       "Cooling (MW)",
@@ -1977,7 +1985,7 @@
       "NERC technical conference · Day 3",
       "https://www.nerc.com/globalassets/standards/projects/2026-03/related-files/project-2026-03-webinar-day-3-12172026.pdf"
     ],
-    "source_code": "\"\"\"Illustrative AC balance after service to IT returns. Lossless separate charger.\"\"\"\ndef solve(case):\n    c = case[\"cooling_MW\"]\n    start = case[\"restart_s\"]\n    q = case[\"charger_MW\"]\n    stop = min(case[\"charge_s\"], 3.6*case[\"room_kWh\"]/q) if q else 0\n    grid, cooling, charging = [], [], []\n    for t in sorted(set([0, start, stop, max(start,stop)+2])):\n        # Apply simultaneous changes atomically. A zero duration never creates a spike.\n        for before in ([True, False] if t > 0 else [False]):\n            plant = c if t < start or (before and t == start) else 20\n            power = q if t < stop or (before and t == stop) else 0\n            grid.append([t,80+plant+power])\n            cooling.append([t,plant])\n            charging.append([t,power])\n    return {\"metrics\":{\"Initial grid import (MW)\":grid[0][1],\n             \"Initial cooling shortfall (MW)\":20-cooling[0][1],\n             \"Peak grid import (MW)\":max(p for t,p in grid),\n             \"Seconds above 100 MW\": stop if 80+c+q>100 else max(0,stop-start),\n             \"Charging energy (kWh)\":q*stop/3.6,\n             \"Remaining headroom (kWh)\":max(0,case[\"room_kWh\"]-q*stop/3.6)},\n            \"series\":grid,\"other\":[cooling,charging]}"
+    "source_code": "\"\"\"Illustrative AC balance after service to IT returns. Lossless separate charger.\"\"\"\ndef solve(case):\n    c = case[\"cooling_MW\"]\n    start = case[\"restart_s\"]\n    q = case[\"charger_MW\"]\n    stop = min(case[\"charge_s\"]+case.get(\"stop_delay_s\",0), 3.6*case[\"room_kWh\"]/q) if q and case[\"charge_s\"]>0 else 0\n    grid, cooling, charging = [], [], []\n    for t in sorted(set([0, start, stop, max(start,stop)+2])):\n        # Apply simultaneous changes atomically. A zero duration never creates a spike.\n        for before in ([True, False] if t > 0 else [False]):\n            plant = c if t < start or (before and t == start) else 20\n            power = q if t < stop or (before and t == stop) else 0\n            grid.append([t,80+plant+power])\n            cooling.append([t,plant])\n            charging.append([t,power])\n    return {\"metrics\":{\"Initial grid import (MW)\":grid[0][1],\n             \"Initial cooling shortfall (MW)\":20-cooling[0][1],\n             \"Peak grid import (MW)\":max(p for t,p in grid),\n             \"Seconds above 100 MW\": stop if 80+c+q>100 else max(0,stop-start),\n             \"Charging energy (kWh)\":q*stop/3.6,\n             \"Remaining headroom (kWh)\":max(0,case[\"room_kWh\"]-q*stop/3.6)},\n            \"series\":grid,\"other\":[cooling,charging]}"
   },
   "baseline-window": {
     "title": "Which pre-event demand should be used?",

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite Book 2.7 using the edition and shared Zenodo DOI."
+message: "Cite Book 2.8 using the edition and URL."
 title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
 authors:
   - &author
@@ -7,19 +7,17 @@ authors:
     given-names: Mohamed
     orcid: "https://orcid.org/0000-0001-9062-2329"
 date-released: 2026-12-24
-doi: "10.5281/zenodo.25589123"
-version: "2.7"
+version: "2.8"
 url: "https://mshams8.github.io/data-center-grid-integration/"
 
 
 preferred-citation:
   year: 2026
-  doi: "10.5281/zenodo.25589123"
   type: book
 
   title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
   authors:
     - *author
-  edition: "Illustrated web edition 2.7"
+  edition: "Illustrated web edition 2.8"
   url: "https://mshams8.github.io/data-center-grid-integration/"
 

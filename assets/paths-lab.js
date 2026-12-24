@@ -264,14 +264,19 @@ function cedar(C,mode){
  if(mode==='return'){
  const rec=C.recovery_sensitivity,work=shift*span*rec.return_energy_ratio,repay=work/rec.return_duration_h,
   energy=usable/b.one_way_discharge_efficiency/rec.charge_efficiency,rate=rec.AC_charge_limit_MW,hours=energy/rate;
- const base=C.after_MW;
- return {title:'Cedar · can work and charging return together?',unit:'MW',ref:load,traceName:'Import',legend:'The requested service is 300 MW. The restored corridor can carry 360 MW.',discrete:true,steps:['Base','19:00','21:00','Charge ends'].map(snap),height:244,info:'Separate sensitivity. The corridor and both transformers are restored at 19:00. Assume 80 MWh of deferred work and the full usable BESS swing. This simultaneous restart tests the thermal margin. Check the agreed import limit before scheduling it.',
+ const cases=[
+ ['Request',260,40,30,210,'Rejected. The requested recovery would exceed both the PCC limit and the IT rating.'],
+ ['Delay charge',260,40,0,210,'The meter fits, but the UPS path is still 10 MW over its continuous rating. Only 60 MWh can return in two hours.'],
+ ['19–21 h',260,30,10,210,'With permission to extend the deadline, return 60 MWh and take 20 MWh for charging.'],
+ ['21–22 h',260,20,20,210,'Finish the last 20 MWh of work. Charging has taken 40 MWh AC in total.'],
+ ['22–22:46',225,0,30,180,'Charge the remaining '+fmt(energy-40,2)+' MWh AC. Confirm stored energy, flow and temperature.']];
+ return {title:'Cedar · can both limits be met?',unit:'MW',ref:load,traceName:'Import',legend:'Two rejected alternatives, then three intervals of a conditional schedule.',discrete:true,steps:cases.map(v=>v[0]).map(snap),height:244,info:'Only after network restoration. The IT path is limited to 240 MW continuously. The site charger bypasses that path. Check the cooling assumption before release.',
  frame(t,i){
- const q=i===1||i===2?rate:0,added=i===1?repay:0,g=base+added+q;
+ const [label,base,added,q,it,msg]=cases[i],g=base+added+q,bad=g>load||it+added>240;
  const diag=bus(146,22,222,[42,120,200])+node(59,120,'Grid meter',mw(g),g>load?'bad':'in',115)+wire(116,120,146,120)+
- wire(146,42,228,42)+node(296,42,'Base load',mw(base),'',135)+wire(146,120,228,120,flow(added))+node(296,120,'Work return',mw(added),flow(added),135)+
- wire(146,200,228,200,flow(q))+node(296,200,'BESS charge',mw(q),flow(q),135);
- return data(diag,mw(g)+' import',['Compare the evening baseline with the combined restart.','The peak fits the corridor but exceeds the service request. With a 300 MW cap, delay charging until 21:00. Import then reaches 290 MW and falls to 255 MW at 22:00. Reserve returns around 23:06.','In the simultaneous case, work ends. Charging continues for about '+fmt((hours-rec.return_duration_h)*60,1)+' more minutes.','Charging needs '+fmt(energy)+' MWh AC over '+fmt(hours,3)+' hours. Check the next call before offering another dispatch.'][i],g,{bad:g>load,balance:fmt(base)+' base + '+fmt(added)+' work + '+fmt(q)+' charge = '+mw(g),tag:g>load?mw(g-load)+' over requested service':mw(load-g)+' below requested service',detail:mw(normal-g)+' of corridor margin'});
+ wire(146,42,228,42)+node(296,42,'IT incl. return',mw(it+added),it+added>240?'bad':'in',135)+wire(146,120,228,120)+node(296,120,'Cooling',mw(base-it),'in',135)+
+ wire(146,200,228,200,flow(q))+node(296,200,'Site charge',mw(q),flow(q),135);
+ return data(diag,mw(g)+' import',msg,g,{bad,balance:fmt(base)+' base + '+fmt(added)+' work + '+fmt(q)+' charge = '+mw(g),tag:bad?'Limit exceeded':'Within both screens',detail:mw(it+added)+' IT against 240 MW'});
  }};
  }
  if(mode==='dispatch'){

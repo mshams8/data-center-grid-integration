@@ -10,3 +10,12 @@ All site, cost and performance data are synthetic. Open one-line.svg for the ele
 7. **Decision memo.** Write one page: requested service, limiting risk, quantified evidence, firm/conditional/phased/defer recommendation, enforceable conditions, and residual uncertainty. Alternative decisions earn full credit when assumptions and risk allocations are defensible.
 
 **Optional constrained-dispatch sensitivity.** An alternative contract could deliver up to 55 MW of shifted workload. During the same two hours, minimize total variable cost subject to 80 MW of relief per hour and 57 MWh of available AC battery energy. Start with USD 110/MWh for shifting and USD 180/MWh for battery discharge. Re-solve with USD 70/MWh for battery discharge. Keep this counterfactual distinct from the base offer of 40 MW.
+
+## Required operating checks
+
+At 19:00 the network returns. IT is 210 MW and cooling 50 MW through 22:00. Then they fall to 180 and 45 MW. The proposed deadline for 80 MWh of deferred work is 21:00. Assume all work uses the 240 MW continuous IT path at unity power factor. The separate site battery needs 60 MWh stored, with 95% charge efficiency and a 30 MW AC charger. Import is capped at 300 MW. Assume no incremental cooling for this screen.
+Can the racks meet the deadline? Test a one-hour extension and specify when to block recovery. Include the stored energy, AC energy and meter readings. Confirm the actual cooling and protection evidence that an operator would need. Attach one completed test-evidence-record.csv for a battery trip or failed workload control. Name the responsible person and fallback.
+
+For an additional sensitivity only, assume Vsource = 1 pu, X = 1/strength on 300 MVA, Q = 0 and strengths 3 and 2. At 220 MW compare the high-voltage roots of u² − u + (XP)² = 0 where u = V². Test an illustrative 0.95 pu minimum. Explain the missing network evidence.
+
+If you select the optional dispatch problem, test both optima against the proposed repayment deadline. State whether the annual fee includes calls and find the break-even all-in fee.

@@ -301,8 +301,10 @@
    else{$(".decision-check [role=status]").textContent="";fields.forEach(e=>e.removeAttribute("aria-invalid"))}
   }
   if(original){
-   original.value=record.first??legacy.memo??"";revised.value=record.revised||"";
-   $("#save-memo").disabled=!original.value.trim();
+   let prior='';
+   try{prior=JSON.parse(localStorage.getItem('dcgi:offer:'+location.pathname)||'{}').text||''}catch{}
+   original.value=record.first??legacy.memo??prior;
+   if(original.value && !record.first && !legacy.memo)storeCase({first:original.value});revised.value=record.revised||"";
    $("#draft-status").textContent=local?"Both drafts stay in this browser.":warning;
   }
   ledger();
@@ -320,17 +322,15 @@
   for(const e of [original,revised])e.oninput=()=>{
    storeCase({rubric:[],scores:[],[e===original?"first":"revised"]:e.value});
    $("#draft-status").textContent=local?"Draft saved in this browser.":warning;
-   $("#save-memo").disabled=!original.value.trim();
   };
-  $("#save-memo").onclick=()=>download("Connection-decision.txt",original.value);
  }
- $("#export-case").onclick=()=>{
+ if($("#export-case"))$("#export-case").onclick=()=>{
   const lines=ledgerRows().map(([label,desc,filled],i)=>label+" · "+(filled?signed(record["checked"+i])+" · "+desc:"Unanswered"));
   download("40-MW-decision-record.txt",["Data Center Grid Integration · 40 MW teaching case","105 MW path · 70 MW other demand at opening · 10 MW annual growth","No firm generator credit · up to 25 MW of curtailment from 40 MW","",...lines,"","Decision · "+draftState()+" (self-assessment only)",scoreSummary(),...scoreLines(),"","Original offer · Upgrade at start of Year 4",record.first||"No draft yet","","Revised offer · Upgrade at start of Year 5",record.revised||"No draft yet"].join("\n"));
  };
  $("#retry-case").onclick=()=>{
   if(!confirm("Clear all four steps, reliability findings and both offers for this case on this device? Download your assessment report first if you want to keep a copy."))return;
-  record={first:"",revised:""};save(projectKey,record);hydrate();$(".stage-key").open=false;
+  document.querySelector("#memo29")?.reset();document.dispatchEvent(new Event("reset-offer"));record={first:"",revised:""};save(projectKey,record);hydrate();$(".stage-key").open=false;
   status.textContent=local?"Case restarted.":warning;
  };
  window.addEventListener("storage",e=>{if(e.key===projectKey){record=read(projectKey);hydrate()}});
