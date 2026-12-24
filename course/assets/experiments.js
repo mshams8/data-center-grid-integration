@@ -27,7 +27,7 @@
   function loadEngine() {
     if (!engine) engine = new Promise((resolve,reject) => {
       const script = document.createElement("script");
-      script.src = "assets/python-local.js";
+      script.src = "../assets/python-local.js";
       script.onload = () => resolve(URL.createObjectURL(new Blob([window.labPythonSource], {type:"text/javascript"})));
       script.onerror = () => {
         engine = null;

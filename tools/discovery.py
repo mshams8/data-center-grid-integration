@@ -34,12 +34,21 @@ def page(path,title,description,tag,body,kind='TechArticle',sources=(),related=(
     if kind=='LearningResource':metadata.update(learningResourceType='Worked example',teaches=title)
     listing='listing' if kind=='CollectionPage' else ''
     schema=encode(metadata).replace('<',r'\u003c')
+    extra_ld=''
+    if path.startswith('questions/') and path!='questions':
+        faq={'@context':'https://schema.org','@type':'FAQPage','mainEntity':[{'@type':'Question','name':title,'acceptedAnswer':{'@type':'Answer','text':description}}]}
+        crumb={'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Data Center Grid Integration','item':base},{'@type':'ListItem','position':2,'name':'Engineering Questions','item':base+'questions/'},{'@type':'ListItem','position':3,'name':title,'item':u}]}
+        extra_ld='<script type="application/ld+json">'+encode(faq).replace('<',r'\u003c')+'</script><script type="application/ld+json">'+encode(crumb).replace('<',r'\u003c')+'</script>'
     html=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(heading)}</title><link rel="canonical" href="{u}"><meta name="description" content="{e(description)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Data Center Grid Integration">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{u}">
+<meta property="og:image" content="{base}assets/social-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Data Center Grid Integration — Book 2.7, Course 2.10, and 40 interactive labs with campus power and cooling cutaway">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{base}assets/social-card.jpg">
 <meta name="author" content="{author}"><link rel="stylesheet" href="{base}assets/guide.css">
-<script type="application/ld+json">{schema}</script>
+<script type="application/ld+json">{schema}</script>{extra_ld}
 <link rel="stylesheet" href="{base}shared26.css">
 <script defer src="{base}shared26.js"></script><script defer src="{base}experiment-lookup.js"></script>
 <script defer src="{base}assets/guide.js"></script><script defer src="{base}assets/readership-live.js"></script></head>

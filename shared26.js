@@ -20,7 +20,7 @@ a.ms-skip:not(:focus){position:absolute!important;left:-9999px!important}
   document.head.appendChild(fallback);
 }
 const base='/data-center-grid-integration/', path=location.pathname;
-const section=path.startsWith(base+'labs/')?'Labs':path.startsWith(base+'teach/')?'Teach':path.startsWith(base+'course/')?'Course':path.startsWith(base)?'Book':'Portfolio';
+const section=(path.startsWith(base+'labs/')||path===base+'replay.html')?'Labs':path.startsWith(base+'teach/')?'Teach':path.startsWith(base+'course/')?'Course':path.startsWith(base)?'Book':'Portfolio';
 const links={'Portfolio':'/','Book':base,'Course':base+'course/','Labs':base+'labs/','Teach':base+'teach/'};
 const menu=Object.entries(links).map(([label,url])=>'<a href="'+url+'"'+(section===label?' aria-current="true"':'')+'>'+label+'</a>').join('');
 for(const existing of document.querySelectorAll('body>header:not([role])'))existing.setAttribute('role','presentation');
@@ -53,5 +53,51 @@ for(const a of document.links)if(a.hostname==='mshams8.github.io')a.href=a.pathn
   const reveal=()=>{b.hidden=true;v.controls=true};
   const start=()=>{reveal();v.focus({preventScroll:true});v.play().catch(()=>{v.controls=true})};
   b.onclick=start;v.addEventListener('play',reveal);v.addEventListener('click',()=>{if(!b.hidden)start()});
+ }
+})();
+// Reuse the lesson navigation on phones, keeping links and path state intact.
+(()=>{
+ const row=document.querySelector('.study-row'), local=document.querySelector('body>nav.local29');
+ if(!row||!local)return;
+ const menu=document.createElement('details'),panel=document.createElement('div');
+ menu.className='dc-jump';menu.innerHTML='<summary>Sections</summary>';menu.append(panel);
+ const slots=[local,document.querySelector('.lesson-top .jump')].filter(Boolean).map(n=>{
+  const mark=document.createComment('navigation');n.before(mark);return [n,mark];
+ });
+ const small=matchMedia('(max-width:720px)');
+ function mount(){
+  if(small.matches){row.append(menu);for(const [n] of slots)panel.append(n)}
+  else {for(const [n,m] of slots)m.after(n);menu.remove();menu.open=false}
+ }
+ mount();small.addEventListener('change',mount);
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.firstChild.focus()}});
+ const counter=document.querySelector('details#dip-counter');
+ if(counter){
+  const target=()=>document.getElementById(location.hash.slice(1));
+  if(small.matches&&!counter.contains(target()))counter.open=false;
+  window.addEventListener('hashchange',()=>{if(counter.contains(target()))counter.open=true});
+ }
+})();
+// Keep reading preferences local. Diagrams and media retain their original colors.
+(()=>{
+ const bar=document.querySelector('#study-nav');
+ if(!bar)return;
+ const box=document.createElement('label');box.className='dc-tone';
+ box.innerHTML='Reading theme <select><option value="light">Light</option><option value="sepia">Sepia</option><option value="dark">Dark</option></select>';
+ const picker=box.querySelector('select'),key='dcgi:reading-theme';
+ function apply(mode){
+   picker.value=['sepia','dark'].includes(mode)?mode:'light';
+   document.documentElement.dataset.tone=picker.value;
+ }
+ try{apply(localStorage.getItem(key))}catch{apply('light')}
+ picker.onchange=()=>{apply(picker.value);try{localStorage.setItem(key,picker.value)}catch{}};
+ const list=bar.querySelector('#browse-list');
+ if(list)list.before(box);else bar.append(box);
+ const cite=document.querySelector('#study-cite');
+ if(cite&&!cite.querySelector('a[href$="zenodo.24952482"]')){
+  const all=document.createElement('p');
+  all.innerHTML='Sharing the latest edition? <a href="https://doi.org/10.5281/zenodo.24952482">Use the permanent link for all editions</a>. Cite the edition you used for a specific result.';
+  cite.append(all);
  }
 })();

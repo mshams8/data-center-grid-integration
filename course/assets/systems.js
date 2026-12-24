@@ -149,7 +149,7 @@
  let pythonURL;
  function engine(){
   if(window.labPythonSource)return Promise.resolve(window.labPythonSource);
-  if(!pythonURL)pythonURL=new Promise((ok,no)=>{const tag=document.createElement('script');tag.src='assets/python-local.js';tag.onload=()=>ok(window.labPythonSource);tag.onerror=()=>{pythonURL=null;no(Error('Extract the full course archive to use Python.'))};document.head.append(tag)});
+  if(!pythonURL)pythonURL=new Promise((ok,no)=>{const tag=document.createElement('script');tag.src='../assets/python-local.js';tag.onload=()=>ok(window.labPythonSource);tag.onerror=()=>{pythonURL=null;no(Error('Extract the full course archive to use Python.'))};document.head.append(tag)});
   return pythonURL;
  }
  for(const host of document.querySelectorAll('.sys-lab')){

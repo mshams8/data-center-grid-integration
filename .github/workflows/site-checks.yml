@@ -1,0 +1,64 @@
+name: Site quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install check dependencies
+        run: pip install beautifulsoup4 pypdf pillow
+      - name: Verify regulatory tracker provisions
+        run: python requirements/test_provisions.py
+      - name: Verify book metadata and PDF parity
+        run: python .github/scripts/check_book_metadata.py
+      - name: Verify HTML SEO, JSON-LD, and accessibility baseline
+        run: |
+          python - <<'EOF'
+          import json, re
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          root = Path(".")
+          htmls = [p for p in root.rglob("*.html") if ".git" not in p.parts]
+          errors = []
+          for p in htmls:
+              s = p.read_text("utf-8", errors="replace")
+              soup = BeautifulSoup(s, "html.parser")
+              if not soup.head:
+                  continue
+              if not soup.find("meta", attrs={"name": "description"}):
+                  errors.append(f"Missing description: {p}")
+              if not soup.find("link", attrs={"rel": "canonical"}):
+                  errors.append(f"Missing canonical: {p}")
+              if not soup.find("meta", attrs={"property": "og:image"}):
+                  errors.append(f"Missing og:image: {p}")
+              lds = soup.find_all("script", attrs={"type": "application/ld+json"})
+              if not lds:
+                  errors.append(f"Missing JSON-LD: {p}")
+              for tag in lds:
+                  try:
+                      json.loads(tag.string or "")
+                  except Exception as exc:
+                      errors.append(f"Invalid JSON-LD in {p}: {exc}")
+              for img in soup.find_all("img"):
+                  if not img.has_attr("alt"):
+                      errors.append(f"Missing alt in {p}")
+          assert not errors, "\n".join(errors[:25])
+          print(f"Verified {len(htmls)} HTML pages cleanly.")
+          EOF
+      - name: Check experiments, archives and browser layouts
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python labs/verify.py

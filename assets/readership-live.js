@@ -40,7 +40,9 @@
   page.hash = '';
   page.search = '';
   // Allow one fixed campaign label. Discard all other query data.
-  if (new URLSearchParams(location.search).get('utm_source') === 'linkedin') page.search = '?utm_source=linkedin';
+  const utmAllow = new Set(['linkedin','youtube','github','ieee','newsletter','syllabus','scholar','zenodo']);
+  const utm = new URLSearchParams(location.search).get('utm_source');
+  if (utmAllow.has(utm)) page.search = '?utm_source=' + utm;
   let source = '';
   try {
     const ref = new URL(document.referrer);
@@ -52,7 +54,10 @@
       ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'],
       ['perplexity.ai', 'perplexity'], ['www.perplexity.ai', 'perplexity'],
       ['claude.ai', 'claude'], ['gemini.google.com', 'gemini'],
-      ['copilot.microsoft.com', 'copilot'], ['grok.com', 'grok']
+      ['copilot.microsoft.com', 'copilot'], ['grok.com', 'grok'],
+      ['deepseek.com', 'deepseek'], ['chat.deepseek.com', 'deepseek'],
+      ['kagi.com', 'kagi'], ['you.com', 'you'],
+      ['notebooklm.google.com', 'notebooklm'], ['phind.com', 'phind'], ['meta.ai', 'metaai']
     ]);
     try {
       const ref = new URL(document.referrer);

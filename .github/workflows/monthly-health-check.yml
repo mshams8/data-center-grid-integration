@@ -1,0 +1,69 @@
+name: Monthly external source health check
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install requests
+        run: pip install requests
+      - name: Probe tracked regulatory and reference URLs
+        run: |
+          python - <<'EOF'
+          import csv, json, concurrent.futures
+          from pathlib import Path
+          import requests
+
+          urls = set()
+          for p in [Path("requirements/clo-sources.json"), Path("requirements/compare/sources.json"), Path("requirements/register.json")]:
+              if not p.exists():
+                  continue
+              txt = p.read_text("utf-8", errors="replace")
+              import re
+              for u in re.findall(r'https://[^"\s<>\]]+', txt):
+                  urls.add(u.rstrip('.,;)'))
+
+          def probe(u):
+              try:
+                  r = requests.get(u, timeout=15, headers={"User-Agent": "Mozilla/5.0 (DCGI-Link-Check)"})
+                  return (u, r.status_code, "ok" if r.status_code < 400 else "warn")
+              except Exception as e:
+                  return (u, 0, str(e)[:80])
+
+          with concurrent.futures.ThreadPoolExecutor(6) as ex:
+              results = sorted(ex.map(probe, sorted(urls)))
+
+          out = Path("source-health-report.csv")
+          with out.open("w", newline="", encoding="utf-8") as f:
+              w = csv.writer(f)
+              w.writerow(["url", "http_status", "note"])
+              w.writerows(results)
+
+          broken = [r for r in results if r[1] in (404, 410) or r[1] >= 500]
+          print(f"Checked {len(results)} URLs; {len(broken)} hard failures (404/410/5xx).")
+          Path("broken-summary.txt").write_text(
+              "\n".join(f"- [{r[1]}] {r[0]}" for r in broken[:40]), encoding="utf-8"
+          )
+          EOF
+      - name: Upload CSV health report
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-source-health-report
+          path: source-health-report.csv
+          retention-days: 90
+      - name: Highlight sources for manual verification
+        run: |
+          if test -s broken-summary.txt; then
+            cat broken-summary.txt >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Check the source report for possible link changes."
+          fi

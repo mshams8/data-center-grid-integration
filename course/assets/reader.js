@@ -126,6 +126,28 @@
       copyManually(text);
     }
   });
+  const ghBtn=document.getElementById('github-issue');
+  if(ghBtn){
+    const pane=document.createElement('section');
+    pane.hidden=true;pane.id='public-preview';
+    pane.innerHTML='<h2>Review your public feedback</h2><p>Anyone can read a published GitHub issue. Remove personal details, employer information and project data. Nothing from this form is sent to GitHub automatically.</p><label>Public draft<textarea rows="7" style="width:100%;box-sizing:border-box"></textarea></label><p><button type="button">Copy public draft</button> <a target="_blank" rel="noopener noreferrer" href="https://github.com/mshams8/data-center-grid-integration/issues/new">Open a blank GitHub issue ↗</a></p><span role="status"></span>';
+    form.after(pane);
+    const draft=pane.querySelector('textarea');
+    ghBtn.setAttribute('aria-controls',pane.id);
+    ghBtn.setAttribute('aria-expanded','false');
+    ghBtn.onclick=()=>{
+      if(!pane.hidden){pane.hidden=true;draft.value='';ghBtn.setAttribute('aria-expanded','false');return;}
+      if(!valid())return;
+      const {subject,body}=message();
+      draft.value=subject+'\n\n'+body;
+      pane.hidden=false;ghBtn.setAttribute('aria-expanded','true');draft.focus();
+    };
+    pane.querySelector('button').onclick=async()=>{
+      const notice=pane.querySelector('[role=status]');
+      try{await navigator.clipboard.writeText(draft.value);notice.textContent='Copied. Paste the reviewed text into GitHub when ready.';}
+      catch{draft.select();notice.textContent='Use your browser’s Copy command.';}
+    };
+  }
   form.hidden = false;
   const endpoint = new URL("api/feedback",location.href);
   if (/^https?:$/.test(location.protocol) && !["127.0.0.1","localhost"].includes(location.hostname) && !location.hostname.endsWith(".github.io")) {

@@ -1,0 +1,30 @@
+name: Interactive Lab or Python Issue
+description: Report a bug, edge case, or browser-vs-Python mismatch in one of the 40 labs or PSCAD guides.
+title: "[Lab] "
+labels: ["reader-feedback", "lab-bug"]
+body:
+  - type: input
+    id: lab
+    attributes:
+      label: Lab number and URL
+      placeholder: "e.g., Lab 19 — /course/investment-deferral.html#experiment"
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Input values / scenario link
+      description: Paste the URL from "Copy scenario link" or list modified parameters.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser / OS / Python version (optional)
+      placeholder: "e.g., Chrome 131 / Windows 11 / Python 3.11"

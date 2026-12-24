@@ -4,3 +4,13 @@
 *.png binary
 *.webp binary
 *.jpg binary
+*.py text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.ipynb text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.json text eol=lf
+*.yml text eol=lf

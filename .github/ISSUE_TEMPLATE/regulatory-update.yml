@@ -1,0 +1,30 @@
+name: Regulatory / Standards Tracker Update
+description: Flag a new rule, FERC docket, ISO tariff filing, or updated link for the International Requirements Tracker.
+title: "[Tracker] "
+labels: ["regulatory-update"]
+body:
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction / Authority
+      placeholder: "e.g., ERCOT, IESO, PJM, CAISO, ENTSO-E, IEEE, NERC"
+    validations:
+      required: true
+  - type: input
+    id: document
+    attributes:
+      label: Instrument title / Docket / Effective date
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official primary source URL
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What changed?
+    validations:
+      required: true

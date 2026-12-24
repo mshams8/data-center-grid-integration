@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private email feedback (no GitHub account required)
+    url: https://mshams8.github.io/data-center-grid-integration/reader-feedback.html
+    about: Send private corrections or suggestions without posting publicly.
+  - name: Reader corrections log
+    url: https://mshams8.github.io/data-center-grid-integration/reader-corrections.html
+    about: Check whether an issue has already been logged and resolved.

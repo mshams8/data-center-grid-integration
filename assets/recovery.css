@@ -76,7 +76,7 @@ footer{border:0;border-top:1px solid var(--line);margin-top:.9rem;padding-bottom
 }
 @media(max-width:650px){
  .bar{display:grid;grid-template-columns:1fr 1fr auto}.bar #repeat{grid-column:1/2;margin:0}.bar #show{grid-column:2/-1}.speed select{width:100%}
- .bar button,.bar select{padding:.35rem .35rem;min-width:0}.bar button.solid{min-width:0}
+ .bar button,.bar select{padding:.35rem .5rem;min-width:0;line-height:1.25}.bar #repeat,.bar #show{padding:.45rem .6rem;white-space:normal}.bar button.solid{min-width:0}
  #steps{display:grid;grid-template-columns:1fr 1fr}#steps button{text-align:left;min-height:46px}
  .status{display:grid;gap:0}.status span{font-size:.81rem}nav,footer{gap:.8rem;font-size:.83rem}nav span{margin-left:0}
  .labels{font-size:16px}.labels .value{font-size:17px}

@@ -12,6 +12,13 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from zipfile import ZipFile
+
+def check_copy(archive, path, name):
+    data, expected = archive.read(name), path.read_bytes()
+    if path.suffix in {".txt",".csv",".md",".svg",".json",".py",".html"}:
+        data, expected = (x.replace(b"\r\n", b"\n") for x in (data,expected))
+    assert data == expected, name
+
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 from build import LABS, EXISTING, ROOT
@@ -208,6 +215,8 @@ def reader_paths(page,base):
     page.goto(base+"/course/")
     assert page.locator("#unfinished").get_attribute("href").endswith("campus-power-paths.html?path=foundations")
     page.locator("#unfinished").click()
+    page.wait_for_url("**/campus-power-paths.html?path=foundations",wait_until="domcontentloaded")
+    page.locator("#route-info").filter(has_text="Step 2 of 6").wait_for(state="attached",timeout=10000)
     assert "Step 2 of 6" in page.locator("#route-info").inner_text()
     assert page.locator(".ms-search").get_attribute("href").endswith("search.html?path=foundations")
     print("Technical search, model previews and path-specific continuation verified",flush=True)
@@ -229,7 +238,7 @@ def main():
     for k,v in {"peak_MW":300,"intact_margin_MW":60,"hours_at_peak":2,"N_minus_one_limit_MW":220,"sag_PCC_MW":180,"UPS_energy_MWh":.205,"DFT_peak_MW":12,"DFT_frequency_Hz":2,"available_AC_MWh":57,"shortfall_with_workload_MWh":23,"required_workload_shift_MW":51.5,"expected_saving_MUSD":6.8680857352}.items():close(got[k],v)
     with ZipFile(data/"student-pack.zip") as z:
         assert not any("solution" in n or "reference-calculation" in n for n in z.namelist())
-        for n in z.namelist(): assert z.read(n)==(data/n).read_bytes()
+        for n in z.namelist(): check_copy(z,data/n,n)
     with ZipFile(data/"reference-solution.zip") as z:
         assert any(n.endswith("reference-calculation.py") for n in z.namelist())
     external=os.getenv("LAB_PREVIEW_URL")
@@ -241,10 +250,11 @@ def main():
             thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start();base="http://127.0.0.1:"+str(srv.server_port)
         try:
             with sync_playwright() as pw, ZipFile(ROOT/"course/assets/Python-experiments.zip") as files:
+                assert (ROOT/"course/assets/Python-experiments.zip").read_bytes()==(ROOT/"assets/Python-experiments.zip").read_bytes()
                 assert sum(n.endswith(".py") for n in files.namelist())==40
                 for name in files.namelist():
-                    assert files.read(name)==(path/name).read_bytes(),name
-                b=pw.chromium.launch(channel="chrome",headless=True)
+                    check_copy(files,path/name,name)
+                b=pw.chromium.launch(headless=True)
                 page=b.new_page(viewport={"width":1280,"height":850}); errors=[]
                 page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base+"/") else route.abort())
                 page.on("pageerror",lambda e:errors.append(str(e)))

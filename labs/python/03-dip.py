@@ -8,6 +8,8 @@ def solve(case):
     ceiling = 80 * case["voltage_pu"] * case["limit_pu"]
     retained = min(80, 80 * case["voltage_pu"] * active_current)
     missing = 80 - retained
+    if not case["ramp_MW_s"] > 0:
+        raise ValueError("The recovery ramp must be positive.")
     seconds = missing / case["ramp_MW_s"]
     # Rectangular dip plus triangular ramp. 1 MW s = 1 MJ = 1/3.6 kWh.
     dip = missing * case["duration_ms"] / 1000

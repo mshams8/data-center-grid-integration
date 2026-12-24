@@ -90,6 +90,8 @@
   const unmarked=ids=>ids.find(id=>!state.done.includes(id));
   const showState=()=>{
     const completed=state.done.length;
+    const record=document.querySelector('#record');
+    if(record)record.hidden=completed!==13;
     for(const count of all("[data-progress]"))count.textContent=completed+" of 13 "+noun+"s complete";
     for(const p of all(".study-home progress"))p.value=completed;
     const mark=one(".toggle-read");
@@ -120,7 +122,7 @@
         resume.href=prev.file+pathFor(prev,state.recent.path)+safeHash(state.recent.hash);
         resume.textContent="Revisit lesson "+prev.number;
       }
-      one("#resume-note").textContent=(!persistent?"Temporary progress. ":"")+(target?"Step "+(ids.indexOf(target.number)+1)+" · "+target.title:"Path complete");
+      const earliest=unitFor(unmarked(ids));const skippedNote=target&&earliest&&ids.indexOf(earliest.number)<ids.indexOf(target.number)?" · Earlier unfinished: Lesson "+earliest.number:"";one("#resume-note").textContent=(!persistent?"Temporary progress. ":"")+(target?"Step "+(ids.indexOf(target.number)+1)+" · "+target.title+skippedNote:"Path complete");
       for(const a of all(".ms-search"))a.href="../search.html?path="+key;
     }
     for(const linked of all(".toc a, .syllabus a, .rail a")){
@@ -300,7 +302,18 @@
   };
   for(const btn of all("[data-open]"))btn.onclick=()=>{
     const dlg=document.getElementById(btn.dataset.open);
-    if(dlg===nav) renderList();else cite();
+    if(dlg===nav){
+      renderList();
+      const tag=document.querySelector("script[data-passages]");
+      if(tag && !window.bookPassages && !tag.dataset.loading){
+        tag.dataset.loading="1";
+        const index=document.createElement("script");
+        index.src=tag.dataset.passages;
+        index.onload=()=>{if(nav.open)renderList()};
+        index.onerror=()=>{delete tag.dataset.loading};
+        document.head.append(index);
+      }
+    }else cite();
     dlg.showModal();
     dlg.scrollTop=0;
     (dlg===nav?search:scope).focus({preventScroll:true});

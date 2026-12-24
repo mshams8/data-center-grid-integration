@@ -29,7 +29,7 @@
       <p id="status" class="status" role="status"></p>
       <div id="result" hidden><h2 id="response-title" tabindex="-1">3 · Interpret</h2><p id="verdict"></p>
       <div id="metrics" class="metrics"></div><figure><div id="legend"></div><div id="plot"></div></figure>
-      <p id="read"></p><div id="compare"></div><button id="pin">Save as baseline</button><button id="unpin" hidden>Clear baseline</button><button id="export" type="button" disabled>Download results (CSV)</button>
+      <p id="read"></p><div id="compare"></div><button id="pin">Save as baseline</button><button id="unpin" hidden>Clear baseline</button><button id="export" type="button" disabled>Download results (CSV)</button> <button id="share-scenario" type="button">Copy scenario link</button> <span id="share-status" class="status" role="status" aria-live="polite"></span>
       <section id="check" class="task"><h2>4 · Check</h2><p>${test}</p><div id="answers"></div><p id="feedback" role="status"></p><button id="again">Predict again</button><button id="more">Explore variants</button></section></div></section>
     </div>
     <p id="back"></p><details id="editor"><summary>Read or edit the Python calculation</summary><p>Python runs locally in a browser worker. Running an edit opens engineering exploration. Reset restores the original code and inputs.</p><textarea id="code" aria-label="Python model source" spellcheck="false"></textarea><button id="run" type="button">Run edited Python</button> <a id="download" download>Download original Python</a></details>`;
@@ -95,6 +95,24 @@
   form.onsubmit=e=>{e.preventDefault();guided?predict():schedule()};
   const read=()=>Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,Number(v.value)]));
   const defaults=Object.fromEntries(cfg.fields.map(([key,,,,,v])=>[key,v]));
+  // Hydrate optional shareable scenario parameters (?v_<field>=<value>), validated against control bounds.
+  const initParams=new URLSearchParams(location.search);
+  let hasSharedValues=false;
+  for(const [name,,min,max] of cfg.fields){
+    const raw=initParams.get('v_'+name);
+    if(raw===null || !raw.trim() || !Number.isFinite(Number(raw)))continue;
+    const value=Number(raw),ctrl=controls[name];
+    if(value<min || value>max)continue;
+    if(name==='bypass'){
+      if(value!==0 && value!==1)continue;
+      ctrl.value=String(value);
+    }else{
+      ctrl.value=String(value);
+      if(!ctrl.validity.valid){ctrl.value=String(defaults[name]);continue;}
+    }
+    hasSharedValues=true;
+  }
+  if(hasSharedValues)guided=false;
   for (const [label,preset] of [["Reset",{}],...(id==="shared-connection"?[["Load loss only · battery idle",{battery_MW:0}]]:[]),[cfg.compare[0],cfg.compare[1]],[cfg.compare[2],cfg.compare[3]]]) {
     const b=document.createElement("button");b.type="button";b.textContent=label;
     b.onclick=()=>{for(const [k,v] of Object.entries({...defaults,...preset}))controls[k].value=v;if(label==="Reset")el("code").value=cfg.source_code;change()};el("presets").append(b);
@@ -109,12 +127,12 @@
     const b=document.createElement('button');b.type='button';b.textContent='Recovery replay';b.id='match-replay';
     b.onclick=()=>{use();change()};el('presets').append(b);
     const back=document.createElement('a');back.href='../replay.html';back.textContent='Open the Lesson 9 replay';el('back').append(' · ',back);
-    if(new URLSearchParams(location.search).get('preset')==='replay')use();
+    if(!hasSharedValues && initParams.get('preset')==='replay')use();
   }
   let loaded,worker,seq=0,last,timer,timeout;
   function workerURL(){
     if (!loaded) loaded=new Promise((resolve,reject)=>{
-      const script=document.createElement("script");script.src="../course/assets/python-local.js";
+      const script=document.createElement("script");script.src="../assets/python-local.js";
       script.onerror=()=>{loaded=undefined;reject(Error("The local Python engine could not load."))};
       script.onload=()=>{
         const receiver='self.onmessage=async ({data})=>{try{Sk.configure({__future__:Sk.python3,execLimit:6000,output:()=>{},read:n=>{if(!Object.prototype.hasOwnProperty.call(Sk.builtinFiles.files,n))throw Error("Unavailable import");return Sk.builtinFiles.files[n]}});const m=await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<lab>",false,data,true));self.postMessage({result:Sk.ffi.remapToJs(m.$d.result)})}catch(e){self.postMessage({error:String(e)})}};';
@@ -374,5 +392,22 @@
   el('code').oninput=()=>{cancel();el('status').textContent='Python edited. Run the calculation to update the graph.'};
   el('run').onclick=()=>chooseMode(false);
   chooseMode(guided);
+  el('share-scenario')?.addEventListener('click',async()=>{
+    const out=el('share-status');
+    if(!form.reportValidity()){out.textContent='Correct the highlighted input first.';return;}
+    const url=new URL('https://mshams8.github.io/data-center-grid-integration/labs/bench.html');
+    url.searchParams.set('lab',id);
+    url.searchParams.set('mode','explore');
+    for(const [k,v] of Object.entries(read()))url.searchParams.set('v_'+k,String(v));
+    const note=el('code').value===cfg.source_code?'':' Includes inputs only. Edited Python stays here.';
+    try{await navigator.clipboard.writeText(url.href);out.textContent='Scenario link copied.'+note;}
+    catch{
+      out.textContent='Copy the selected link.'+note;
+      const field=document.createElement('input');
+      field.readOnly=true;field.value=url.href;field.setAttribute('aria-label','Scenario link');
+      out.append(field);field.focus();field.select();return;
+    }
+    setTimeout(()=>{if(out.textContent)out.textContent='';},3500);
+  });
   if(location.hash==='#equation')el('model').open=true;
 })();

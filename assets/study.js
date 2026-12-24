@@ -297,7 +297,18 @@
   };
   for(const btn of all("[data-open]"))btn.onclick=()=>{
     const dlg=document.getElementById(btn.dataset.open);
-    if(dlg===nav) renderList();else cite();
+    if(dlg===nav){
+      renderList();
+      const tag=document.querySelector("script[data-passages]");
+      if(tag && !window.bookPassages && !tag.dataset.loading){
+        tag.dataset.loading="1";
+        const index=document.createElement("script");
+        index.src=tag.dataset.passages;
+        index.onload=()=>{if(nav.open)renderList()};
+        index.onerror=()=>{delete tag.dataset.loading};
+        document.head.append(index);
+      }
+    }else cite();
     dlg.showModal();
     dlg.scrollTop=0;
     (dlg===nav?search:scope).focus({preventScroll:true});

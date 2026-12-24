@@ -159,7 +159,16 @@
     save();
   });
   const dialog=$("#definition");
-  const lookup=term=>{
+  let lastTermBtn=null;
+  if(dialog){
+    dialog.addEventListener("close",()=>{
+      if(lastTermBtn){lastTermBtn.setAttribute("aria-expanded","false");lastTermBtn.focus({preventScroll:true});lastTermBtn=null;}
+    });
+  }
+  const lookup=(term,trigger)=>{
+    if(lastTermBtn)lastTermBtn.setAttribute("aria-expanded","false");
+    lastTermBtn=trigger||null;
+    if(lastTermBtn)lastTermBtn.setAttribute("aria-expanded","true");
     $("#term-title").textContent=term;
     $("#term-meaning").textContent=terms[term];
     dialog.showModal();
@@ -183,8 +192,8 @@
         first.add(name);
         const btn=document.createElement("button");
         btn.type="button";btn.className="term-link";btn.textContent=term;
-        btn.title="Define "+term;btn.setAttribute("aria-label","Define "+term);btn.setAttribute("aria-haspopup","dialog");
-        btn.onclick=()=>lookup(term);
+        btn.title="Define "+term;btn.setAttribute("aria-label","Define "+term);btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");
+        btn.onclick=()=>lookup(term,btn);
         frag.append(node.nodeValue.slice(end,match.index),btn);end=match.index+term.length;
       }
       if(end){frag.append(node.nodeValue.slice(end));node.replaceWith(frag)}

@@ -1,0 +1,36 @@
+name: Book or Course Errata
+description: Report a technical error, typo, equation discrepancy, or unclear explanation.
+title: "[Errata] "
+labels: ["reader-feedback", "errata"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping keep *Data Center Grid Integration* accurate. Please do not include confidential project data or personal information.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Book 2.7 (Web / PDF)
+        - Course 2.10
+        - Both / Other
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Chapter, lesson, page, or URL
+      placeholder: "e.g., Chapter 8, Figure 8.3 or /course/ride-through-and-return.html"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What looks wrong or unclear?
+      description: Quote the text/equation or describe the discrepancy.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Suggested correction or authoritative source (optional)

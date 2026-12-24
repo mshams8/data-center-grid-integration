@@ -209,12 +209,13 @@ def main():
     if html[start:end] != payload:
         page.write_text(html[:start] + payload + html[end:], encoding="utf8")
     archive = ROOT / "course/assets/Python-experiments.zip"
-    scripts = sorted((HERE/"python").glob("*.py"))
+    # Preserve earlier public script URLs but package only the current catalogue.
+    scripts = sorted({HERE / row.select_one("a[download]")["href"] for row in links})
     assert len(scripts) == len(links)
     with ZipFile(archive, "w", ZIP_DEFLATED) as out:
         for script in scripts:
             member = ZipInfo(script.name, (2026, 12, 23, 0, 0, 0))
-            out.writestr(member, script.read_bytes(), compress_type=ZIP_DEFLATED)
+            out.writestr(member, script.read_text("utf8").encode("utf8"), compress_type=ZIP_DEFLATED)
     (ROOT/"assets/Python-experiments.zip").write_bytes(archive.read_bytes())
 
 if __name__ == "__main__":
