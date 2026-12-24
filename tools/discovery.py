@@ -13,8 +13,8 @@ root=Path(__file__).resolve().parents[1]
 site=Path(sys.argv[1]).resolve()
 origin='https://mshams8.github.io/'
 base=origin+'data-center-grid-integration/'
-doi=''
-archive=base
+doi='10.5281/zenodo.25593363'
+archive='https://doi.org/'+doi
 date='2026-12-24'
 author='Mohamed Shamseldein'
 def read(p):return p.read_text(encoding='utf8')
@@ -58,7 +58,7 @@ def page(path,title,description,tag,body,kind='TechArticle',sources=(),related=(
 <p class="lead">{e(description)}</p>{body}
 <aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">{e(citation)}</p>
 <button id="copy" type="button" hidden>Copy citation</button>
-<p class="small">Use the page URL for this online supplement. Include the web edition and access date.</p></aside></main>
+<p class="small">Use the page URL for this online supplement. The {link(archive,'archived Book 2.8 and Course 2.11')} have a shared DOI ({doi}). The archive preserves the original release.</p></aside></main>
 <footer><nav aria-label="Related resources">{link(origin,author)}{link(base+'requirements/','Global tracker')}{link(base+'teach/','For educators')}{link(base+'reader-feedback.html','Feedback')}{link(base+'index.html#reader-privacy','Reader privacy')}</nav></footer></body></html>
 """
     feedback_match=re.search(r'course/course-feedback[.]html[?]chapter=l[0-9]+&amp;context=(?:guide|question)-[0-9]+',body)
@@ -264,7 +264,7 @@ syllabus=f"""Data Center Grid Integration — free book and interactive course
 Mohamed Shamseldein
 
 Suggested reading
-Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.8 with Course 2.11). Web edition. {base}
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.8 with Course 2.11). Zenodo. {archive}
 
 Read online  {base}
 Study online  {base}course/

@@ -7,7 +7,7 @@
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published",
-  "citation": "Cite the web edition by title, version and page URL. The previous archive covers Book 2.7 and Course 2.10.",
+  "citation": "Book 2.8 and Course 2.11 share the edition DOI 10.5281/zenodo.25593363.",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "labs/index.html",
@@ -1946,10 +1946,10 @@
   "lastReviewed": "2026-12-24",
   "pdf_pages": 180,
   "public_archive": {
-    "edition": "2.7",
-    "doi": "10.5281/zenodo.25589123",
-    "book": "2.7",
-    "course": "2.10",
+    "edition": "2.8",
+    "doi": "10.5281/zenodo.25593363",
+    "book": "2.8",
+    "course": "2.11",
     "datePublished": "2026-12-24"
   },
   "chapters": 13,
@@ -2093,11 +2093,11 @@
     "model_testing": "pscad/Model-testing.zip"
   },
   "previous_archive": {
-    "book": "2.6",
-    "course": "2.9",
-    "edition": "2.6",
-    "datePublished": "2026-12-23",
-    "doi": "10.5281/zenodo.25557620"
+    "edition": "2.7",
+    "doi": "10.5281/zenodo.25589123",
+    "book": "2.7",
+    "course": "2.10",
+    "datePublished": "2026-12-24"
   },
   "reader_pdf_edition": "2.8",
   "citation_record_scope": "Book 2.8",
@@ -2611,7 +2611,7 @@
     "python": "meter-reading.py"
   },
   "assessment": "course/harbor/index.html",
-  "edition_doi": null,
-  "archive_doi": null,
+  "edition_doi": "10.5281/zenodo.25593363",
+  "archive_doi": "10.5281/zenodo.25593363",
   "datePublished": "2026-12-24"
 }

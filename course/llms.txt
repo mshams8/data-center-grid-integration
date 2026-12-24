@@ -1,6 +1,6 @@
 # Data Center Grid Integration
 
-[Book 2.8 and Course 2.11 online](https://mshams8.github.io/data-center-grid-integration/)
+[Book 2.8 and Course 2.11 on Zenodo](https://doi.org/10.5281/zenodo.25593363)
 
 Course 2.11 · [Citation metadata](CITATION.cff)
 
