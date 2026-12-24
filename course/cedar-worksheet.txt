@@ -1,0 +1,55 @@
+CEDAR CAMPUS  /  300 MW CONNECTION REQUEST
+Data Center Grid Integration  ·  Book 2.7  /  Course 2.10
+
+Cedar Campus requests 300 MW of firm grid service. You are reviewing the application. What can you offer now, under what conditions, and who pays if the project changes?
+This fictional project uses its own data. Keep the smaller lesson examples separate.
+
+Use this file locally. Record MW at the PCC, duration, assumptions and unresolved risks.
+
+1. DEMAND   /   LESSON 2
+What does the utility have to supply?
+From 17:00 to 19:00, the racks need 240 MW and cooling needs 60 MW. Both batteries are idle. Neglect losses.
+Mark the metering point. Record both the peak power and the energy imported during those two hours.
+My decision and evidence _________________________________________
+https://mshams8.github.io/data-center-grid-integration/course/campus-power-paths.html#cedar-check
+
+2. DISTURBANCE   /   LESSON 4
+Could the servers stay online while grid demand falls?
+At peak, voltage falls to 0.50 pu for 0.15 s. The UPS draws 1.0 pu active current on a 240 MVA base. Hold grid-fed cooling at 60 MW and leave the site battery idle. Assume unity power factor and no losses.
+Predict the meter reading. Name a measurement that would help you test your explanation.
+My decision and evidence _________________________________________
+https://mshams8.github.io/data-center-grid-integration/course/oscillations-and-shafts.html#cedar-check
+
+3. NETWORK   /   LESSON 5
+Which outage limits import?
+The corridor carries 360 MW intact and 250 MW after losing one path. Two 220 MVA transformers share the load. Test the loss of one transformer separately at unity power factor, with no emergency overload allowance.
+Record the import ceiling and the relief needed in each outage. State what else you would check before offering firm service.
+My decision and evidence _________________________________________
+https://mshams8.github.io/data-center-grid-integration/course/connection-assessment.html#cedar-check
+
+4. RELIEF   /   LESSON 7
+Can the battery cover both peak hours?
+One transformer is out. The operator can shift 40 MW of work for two hours. The separate site battery can discharge at 80 MW and stores 100 MWh. It starts at 80% charge, must retain 20%, and delivers 95% of withdrawn energy to the AC bus.
+Size the two-hour relief at the meter. How much of the 300 MW schedule still needs another solution?
+My decision and evidence _________________________________________
+https://mshams8.github.io/data-center-grid-integration/course/dispatch-and-recovery.html#cedar-check
+
+5. RECOVERY   /   LESSON 9
+When can the site recharge?
+Use the reduced 288.5 MW schedule. At 19:00 the normal load is 260 MW. The site wants to restore 40 MW of deferred work for two hours and charge at 30 MW. Assume a 300 MW import cap once the network is restored.
+Compare simultaneous and staggered recovery. Give the operator a stop condition if the transformer is still out.
+My decision and evidence _________________________________________
+https://mshams8.github.io/data-center-grid-integration/course/operating-handover.html#cedar-check
+
+6. DECISION   /   LESSON 13
+What service can you recommend?
+The applicant wants 300 MW firm. A network upgrade costs US$120 million today. In the financial sensitivity, a feasible three-year deferral would save US$6.87 million in expected present value under the supplied assumptions.
+Write a recommendation. Identify the missing evidence, who bears non-delivery risk and what would change your decision.
+My decision and evidence _________________________________________
+https://mshams8.github.io/data-center-grid-integration/course/connection-decision.html#cedar-check
+
+FINAL MEMO
+Offer and operating limit ________________________________________
+Fallback and verification ______________________________________
+Who pays and under what conditions ______________________________
+https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html

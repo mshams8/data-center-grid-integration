@@ -96,3 +96,16 @@ body main .lab-resources nav a{font-size:.96rem;line-height:1.4}
 }
 #dc-print-record{display:none}
 @media print{body:has(#dc-print-record)>:not(#dc-print-record){display:none!important}body #dc-print-record{display:block!important;font:11pt/1.45 system-ui;color:#111}#dc-print-record h1{font-size:21pt}#dc-print-record h2{font-size:15pt}}
+
+.cedar-box{margin:1.7rem 0;padding:1.1rem clamp(.85rem,2vw,1.55rem);background:#edf6f2;border-left:4px solid #06776c;color:#10323b;scroll-margin-top:6rem;font:1rem/1.55 system-ui,sans-serif}
+.cedar-box small,.cedar-box>strong{font-weight:700;color:#005850;font-size:.92rem}
+.cedar-box h2{font:normal clamp(1.45rem,2.6vw,2rem)/1.2 Georgia,serif;margin:.6rem 0}
+.cedar-box p{margin:.7rem 0;max-width:68ch}
+.cedar-box details{margin:.85rem 0;padding:.5rem .8rem;background:#fff}
+.cedar-box summary{cursor:pointer;padding:.4rem 0;font-weight:650;color:#005850}
+.cedar-box a,.cedar-stops a{color:#005850;text-decoration:underline;text-underline-offset:.17em}
+.cedar-stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem .7rem;margin:.85rem 0}
+.cedar-stops a{display:flex;align-items:center;gap:.4rem;min-height:44px;font:600 .945rem/1.4 system-ui,sans-serif}
+.cedar-stops b{font-size:.84rem;border-radius:50%;min-width:1.45rem;background:#075a57;color:#fff;line-height:1.45rem;text-align:center}
+@media(max-width:630px){.cedar-stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:355px){.cedar-stops{grid-template-columns:1fr}}
