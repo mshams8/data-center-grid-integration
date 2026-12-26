@@ -1,5 +1,5 @@
 CEDAR CAMPUS  /  300 MW CONNECTION REQUEST
-Data Center Grid Integration  ·  Book 2.8  /  Course 2.11
+Data Center Grid Integration  ·  Book 2.9  /  Course 2.12
 
 Cedar Campus requests 300 MW of firm grid service. You are reviewing the application. What can you offer now, under what conditions, and who pays if the project changes?
 This fictional project uses its own data. Keep the smaller lesson examples separate.

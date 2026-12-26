@@ -13,9 +13,9 @@ root=Path(__file__).resolve().parents[1]
 site=Path(sys.argv[1]).resolve()
 origin='https://mshams8.github.io/'
 base=origin+'data-center-grid-integration/'
-doi='10.5281/zenodo.25593363'
-archive='https://doi.org/'+doi
-date='2026-12-24'
+doi=''
+archive=base
+date='2026-12-26'
 author='Mohamed Shamseldein'
 def read(p):return p.read_text(encoding='utf8')
 def save(p,t):
@@ -45,7 +45,7 @@ def page(path,title,description,tag,body,kind='TechArticle',sources=(),related=(
 <meta property="og:type" content="article"><meta property="og:site_name" content="Data Center Grid Integration">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{u}">
 <meta property="og:image" content="{base}assets/social-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Data Center Grid Integration — Book 2.8, Course 2.11, and 40 interactive labs with campus power and cooling cutaway">
+<meta property="og:image:alt" content="Data Center Grid Integration — Book 2.9, Course 2.12, and 45 interactive labs with campus power and cooling cutaway">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{base}assets/social-card.jpg">
 <meta name="author" content="{author}"><link rel="stylesheet" href="{base}assets/guide.css">
 <script type="application/ld+json">{schema}</script>{extra_ld}
@@ -58,7 +58,7 @@ def page(path,title,description,tag,body,kind='TechArticle',sources=(),related=(
 <p class="lead">{e(description)}</p>{body}
 <aside id="cite"><h2>Cite this page</h2><p id="citation" class="ref">{e(citation)}</p>
 <button id="copy" type="button" hidden>Copy citation</button>
-<p class="small">Use the page URL for this online supplement. The {link(archive,'archived Book 2.8 and Course 2.11')} have a shared DOI ({doi}). The archive preserves the original release.</p></aside></main>
+<p class="small">Use the page URL for this online supplement. Include the web edition and access date.</p></aside></main>
 <footer><nav aria-label="Related resources">{link(origin,author)}{link(base+'requirements/','Global tracker')}{link(base+'teach/','For educators')}{link(base+'reader-feedback.html','Feedback')}{link(base+'index.html#reader-privacy','Reader privacy')}</nav></footer></body></html>
 """
     feedback_match=re.search(r'course/course-feedback[.]html[?]chapter=l[0-9]+&amp;context=(?:guide|question)-[0-9]+',body)
@@ -186,7 +186,7 @@ for x in sorted(doc('labs/index.html').select('li[data-topic]'),key=lambda x:x.s
         unit_names={'route':'route (code)','voltage':'voltage (pu)','duration':'duration (ms)','power':'power (%)','wait':'wait (ms)','ramp':'ramp (ms)'}
         hint+=' Both runs use route 1, the illustrative ERCOT proportional retention case. Route 2 examines a different Texas recovery condition and route 3 tests Irish recovery after a qualified fault. The wait starts at clearance. The ramp is the time from the retained level to full demand.'
     report=links((base+f'course/course-feedback.html?chapter=l{chapter}&context=guide-{i}',f'Report an issue with Guide {i:02d}'))
-    body=navigation+connected+'<h2>Compare two cases</h2><p>'+e(changed)+'</p>'+graphic+trace+'<h2>Engineering takeaway</h2><p>'+e(interpret)+'</p><p>'+e(hint)+'</p>'+table(v,w,'Output','Variant')+'<h2>Calculation and limits</h2><p>'+e(eq)+'</p><p>'+e(limit)+'</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p>'+table(a,b,'Input','Variant',units=unit_names)+'</details>'+report+sources(items)+links((base+'experiments/','All 40 guides'),(base+'labs/','Experiment catalogue'))
+    body=navigation+connected+'<h2>Compare two cases</h2><p>'+e(changed)+'</p>'+graphic+trace+'<h2>Engineering takeaway</h2><p>'+e(interpret)+'</p><p>'+e(hint)+'</p>'+table(v,w,'Output','Variant')+'<h2>Calculation and limits</h2><p>'+e(eq)+'</p><p>'+e(limit)+'</p><details><summary>Reproduce both cases in Python</summary><p>Download the Python calculation above. Use the input names below in the dictionary passed to solve(). Bold values change in the second run.</p>'+table(a,b,'Input','Variant',units=unit_names)+'</details>'+report+sources(items)+links((base+'experiments/','All 45 guides'),(base+'labs/','Experiment catalogue'))
     entry=page(path,title,desc,f'Lab {i:02d} · '+x['data-application'],body,'LearningResource',resources,[run,py,ch,base+lesson])
     entry.update(number=i,chapter=chapter,lesson=base+lesson,experiment=run,python=py,inputs=[a,b],outputs=[v,w],comparison=name,limits=limit)
     labs.append(entry)
@@ -213,8 +213,8 @@ def listing(entries):
         text=item['summary']
         cards+=f'<article data-lab="{n}" data-tags="{e(item.get("engineering_check",item.get("region","")))}"><span class="tag">{e(tag)}</span><h2>{link(item["url"],item["title"])}</h2><p>{e(text)}</p></article>'
     return '<div class="filter"><label for="find">Filter by keyword</label><input type="search" id="find" placeholder="Try Lab 2 or voltage dip"><p role="status" id="count"></p></div><div class="grid">'+cards+'</div>'
-page('questions','Data center grid integration questions','Explore 25 engineering questions, from UPS behavior during voltage dips to who pays for new capacity. Each answer includes a calculation, sources and a related experiment.','Engineering reference',links((base+'experiments/','Browse all 40 worked guides'),(base+'requirements/compare/','Compare jurisdictions'))+listing(questions),'CollectionPage',[],[q['url'] for q in questions])
-page('experiments','40 worked guides to data center grid experiments','Compare two calculated cases before running each experiment. Open the interactive model, inspect its limits or reproduce the results in Python.','Book 2.8 · Course 2.11',links((base+'labs/','Interactive catalogue'),(base+'questions/','Engineering questions'))+listing(labs),'CollectionPage',[],[l['url'] for l in labs])
+page('questions','Data center grid integration questions','Explore 25 engineering questions, from UPS behavior during voltage dips to who pays for new capacity. Each answer includes a calculation, sources and a related experiment.','Engineering reference',links((base+'experiments/','Browse all 45 worked guides'),(base+'requirements/compare/','Compare jurisdictions'))+listing(questions),'CollectionPage',[],[q['url'] for q in questions])
+page('experiments','45 worked guides to data center grid experiments','Compare two calculated cases before running each experiment. Open the interactive model, inspect its limits or reproduce the results in Python.','Book 2.9 · Course 2.12',links((base+'labs/','Interactive catalogue'),(base+'questions/','Engineering questions'))+listing(labs),'CollectionPage',[],[l['url'] for l in labs])
 # Small, offline search supplement generated from the same records as the directories.
 rows=[[item.get('lab',item.get('number')),item['title'],item['url'].removeprefix(base)+'index.html',
        item['summary'],item.get('engineering_check','')] for item in questions+labs]
@@ -264,7 +264,7 @@ syllabus=f"""Data Center Grid Integration — free book and interactive course
 Mohamed Shamseldein
 
 Suggested reading
-Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.8 with Course 2.11). Zenodo. {archive}
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.9 with Course 2.12). Web edition. {base}
 
 Read online  {base}
 Study online  {base}course/
@@ -292,7 +292,7 @@ def striplinks(content):
 def nav(p,items,marker='</main>',heading='Explore'):
     prefix='../' * (len(p.relative_to(root).parts)-1) if root in p.parents else '/data-center-grid-integration/'
     insert(p,striplinks('<strong>'+heading+'</strong>'+''.join(link(u,s) for u,s in items).replace('href="'+base,'href="'+prefix)),marker)
-first=[(base+'questions/','25 engineering questions'),(base+'experiments/','40 worked lab guides'),(base+'requirements/compare/','International tracker')]
+first=[(base+'questions/','25 engineering questions'),(base+'experiments/','45 worked lab guides'),(base+'requirements/compare/','International tracker')]
 for n in ['index.html','course/index.html']:
     nav(root/n,first,'<section class="study-home"')
 nav(root/'labs/index.html',first[:2],'<div class="filterbar"')
@@ -327,15 +327,15 @@ save(site/'llms.txt',f"""# Mohamed Shamseldein
 - [Research]({origin}research/)
 - [Publications]({origin}publications/)
 - [Learning resources]({origin}learn/)
-- [Book 2.8]({base})
-- [Course 2.11]({base}course/)
+- [Book 2.9]({base})
+- [Course 2.12]({base}course/)
 - [Archived book and course]({archive})
 - [Structured publication and lesson index]({base}agent-index.json)
 
 ## Online supplements
 
 - [25 engineering questions and sources]({base}questions/index.md)
-- [40 worked experiments]({base}experiments/)
+- [45 worked experiments]({base}experiments/)
 - [Inputs, outputs, code links and limitations]({base}experiments/index.json)
 - [Connection requirements and official sources]({base}requirements/compare/)
 - [Syllabus and sample assignment]({base}teach/syllabus.txt)

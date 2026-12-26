@@ -1,16 +1,16 @@
 # Data Center Grid Integration
 
-[Book 2.8 and Course 2.11 on Zenodo](https://doi.org/10.5281/zenodo.25593363)
+[Book 2.9 and Course 2.12 online](https://mshams8.github.io/data-center-grid-integration/)
 
-Book 2.8 and Course 2.11 · [180-page PDF](Data-Center-Grid-Integration-2.8.pdf)
+Book 2.9 and Course 2.12 · [185-page PDF](Data-Center-Grid-Integration-2.9.pdf)
 
-Previous edition · [Book 2.7 and Course 2.10](https://doi.org/10.5281/zenodo.25589123)
+Previous edition · [Book 2.8 and Course 2.11](https://doi.org/10.5281/zenodo.25593363)
 
-Archived Book 2.5 and Course 2.8 · December 22, 2026 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25516140) · [Previous edition](https://doi.org/10.5281/zenodo.25489257)
+Archived Book 2.5 and Course 2.9 · December 22, 2026 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25516140) · [Previous edition](https://doi.org/10.5281/zenodo.25489257)
 
-[Read the book](https://mshams8.github.io/data-center-grid-integration/) · [Open the course](https://mshams8.github.io/data-center-grid-integration/course/) · [40 experiments](https://mshams8.github.io/data-center-grid-integration/labs/) · [300 MW connection project](https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html)
+[Read the book](https://mshams8.github.io/data-center-grid-integration/) · [Open the course](https://mshams8.github.io/data-center-grid-integration/course/) · [45 experiments](https://mshams8.github.io/data-center-grid-integration/labs/) · [300 MW connection project](https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html)
 
-The 180-page book includes ten single-line studies. Follow changes at the meter during disturbances, try two recovery experiments and evaluate an import agreement using an hourly demand profile.
+The 185-page book includes ten single-line studies. Follow changes at the meter during disturbances, try two recovery experiments and evaluate an import agreement using an hourly demand profile.
 
 © Mohamed Shamseldein. All rights reserved for original material. The Dominion Energy load-return slide appears with permission in the book only. Source publications and third-party components retain their own terms. [Skulpt licence](assets/Skulpt-LICENSE.txt).
 

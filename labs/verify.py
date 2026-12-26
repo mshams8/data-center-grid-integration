@@ -251,7 +251,7 @@ def main():
         try:
             with sync_playwright() as pw, ZipFile(ROOT/"course/assets/Python-experiments.zip") as files:
                 assert (ROOT/"course/assets/Python-experiments.zip").read_bytes()==(ROOT/"assets/Python-experiments.zip").read_bytes()
-                assert sum(n.endswith(".py") for n in files.namelist())==40
+                assert sum(n.endswith(".py") for n in files.namelist())==45
                 for name in files.namelist():
                     check_copy(files,path/name,name)
                 b=pw.chromium.launch(headless=True)

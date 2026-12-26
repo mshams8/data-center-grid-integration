@@ -17,7 +17,7 @@
     back.className="search-return";
     el("search-form").before(back);
   }
-  const vocabulary=["N+1","2N","AI","AFL","BESS","CLO-003-1","EMT","PCC","PERC1","PERC2","PSU","PUE","SCR","SSCI","SSTI","UIF","UPS","300 MW capstone","voltage dip","ride-through","load recovery","shaft torque","how to cite"];
+  const vocabulary=["N+1","2N","AI","AFL","BESS","CLO-003-1","EMT","GFM","SVC","STATCOM","PCC","PERC1","PERC2","PSU","PUE","SCR","SSCI","SSTI","UIF","UPS","300 MW capstone","voltage dip","ride-through","load recovery","shaft torque","how to cite"];
   const suggest=el("topic-suggestions");
   function complete(){
     const prefix=input.value.trim().toLowerCase();
@@ -50,8 +50,8 @@
     const hits=[],query=parse(raw),phrase=norm(raw);
     if(!phrase)return hits;
     if(/^(how (do i|to) )?(cite|citation|citations|doi|bibtex)( (the |this )?(book|course))?$/.test(phrase)){
-      return [{type:"book",label:"Book 2.8",title:"Cite the book or a chapter",passage:"Choose a citation format and copy it from the citation tool.",url:"index.html#cite",score:100},
-        {type:"course",label:"Course 2.11",title:"Cite the course or a lesson",passage:"Cite the course, an individual lesson or its archived edition.",url:"course/index.html#cite",score:100}];
+      return [{type:"book",label:"Book 2.9",title:"Cite the book or a chapter",passage:"Choose a citation format and copy it from the citation tool.",url:"index.html#cite",score:100},
+        {type:"course",label:"Course 2.12",title:"Cite the course or a lesson",passage:"Cite the course, an individual lesson or its archived edition.",url:"course/index.html#cite",score:100}];
     }
     const named=phrase.match(/^(chapter|lesson)\s*0*(\d+)$/);
     if(named){

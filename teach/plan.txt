@@ -1,4 +1,4 @@
-Book 2.8 / Course 2.11   •   Teaching plan
+Book 2.9 / Course 2.12   •   Teaching plan
 Prerequisites: three-phase power, per-unit quantities, algebra and discounting. Check 60 MW at 0.95 power factor in MVA and discount one payment before starting. Review Appendix A if needed. Browser labs require no PSCAD. Python 3 is optional for reproducing calculations. Allow 1 h discussion, 1 h practical and 2 h independent work per week, adjustable for self-study.
 
 Three applications

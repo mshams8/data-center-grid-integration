@@ -1,12 +1,12 @@
 # Data Center Grid Integration
 
-[Book 2.8 and Course 2.11 on Zenodo](https://doi.org/10.5281/zenodo.25593363)
+[Book 2.9 and Course 2.12 online](https://mshams8.github.io/data-center-grid-integration/)
 
-Course 2.11 · [Citation metadata](CITATION.cff)
+Course 2.12 · [Citation metadata](CITATION.cff)
 
-- [Book 2.8 PDF · 180 pages](../Data-Center-Grid-Integration-2.8.pdf)
+- [Book 2.9 PDF · 185 pages](../Data-Center-Grid-Integration-2.9.pdf)
 - [Structured index](agent-index.json)
-- [Archived Book 2.7 and Course 2.10](https://doi.org/10.5281/zenodo.25589123)
+- [Archived Book 2.8 and Course 2.11](https://doi.org/10.5281/zenodo.25593363)
 
 - [Lesson 12 · How much is a four-year delay worth?](investment-deferral.html#deferral-check)
 
@@ -43,10 +43,12 @@ Course 2.11 · [Citation metadata](CITATION.cff)
 ## Online engineering guides
 
 - [25 engineering questions](https://mshams8.github.io/data-center-grid-integration/questions/)
-- [40 worked lab guides](https://mshams8.github.io/data-center-grid-integration/experiments/)
+- [45 worked lab guides](https://mshams8.github.io/data-center-grid-integration/experiments/)
 - [International tracker](https://mshams8.github.io/data-center-grid-integration/requirements/compare/)
 - [Questions with references](https://mshams8.github.io/data-center-grid-integration/questions/index.md)
 - [Experiment limits](https://mshams8.github.io/data-center-grid-integration/experiments/index.md)
 - [Paired numerical cases](https://mshams8.github.io/data-center-grid-integration/experiments/index.json)
 
 Cite individual web supplements by URL. The edition DOI identifies the archived release.
+
+- [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)

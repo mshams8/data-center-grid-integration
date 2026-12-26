@@ -1,19 +1,20 @@
 {
   "title": "Data Center Grid Integration",
-  "edition": "2.11",
+  "edition": "2.12",
   "type": "Course",
   "author": {
     "name": "Mohamed Shamseldein",
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published",
-  "citation": "Book 2.8 and Course 2.11 share the edition DOI 10.5281/zenodo.25593363.",
+  "citation": "Cite the web edition by title, version and page URL. The previous archive covers Book 2.8 and Course 2.11.",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "../labs/index.html",
     "Global requirements tracker": "../requirements/index.html",
     "300 MW capstone": "capstone-300.html",
-    "Model comparison and reproducibility package": "../research/model-comparison/index.html"
+    "Model comparison and reproducibility package": "../research/model-comparison/index.html",
+    "Live Model Explorer": "../models/index.html"
   },
   "citation_record": "CITATION.cff",
   "entries": [
@@ -47,7 +48,7 @@
           "url": "workload-and-demand.html#workload-traces"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-1.json",
+      "csl": "assets/citations/course-2-12-lesson-1.json",
       "sources": [
         "https://www.esig.energy/reports-briefs/large-loads-behaviors-capabilities/",
         "https://www.esig.energy/reports-briefs/transmission-planning-large-loads/",
@@ -117,7 +118,7 @@
           "url": "campus-power-paths.html#campus-circuits"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-2.json",
+      "csl": "assets/citations/course-2-12-lesson-2.json",
       "sources": [
         "https://uptimeinstitute.com/tiers",
         "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf",
@@ -209,7 +210,7 @@
           "url": "ride-through-and-return.html#import-recovery"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-3.json",
+      "csl": "assets/citations/course-2-12-lesson-3.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf",
@@ -304,7 +305,7 @@
           "url": "oscillations-and-shafts.html#voltage-fluctuation"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-4.json",
+      "csl": "assets/citations/course-2-12-lesson-4.json",
       "sources": [
         "https://arxiv.org/abs/2605.17190",
         "https://doi.org/10.1016/j.segan.2025.101735",
@@ -381,7 +382,7 @@
           "url": "connection-assessment.html#assessment-route"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-5.json",
+      "csl": "assets/citations/course-2-12-lesson-5.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
         "https://prod.nerc.com/initiatives/large-loads-action-plan",
@@ -458,7 +459,7 @@
           "url": "select-mitigation.html#storage-coordination"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-6.json",
+      "csl": "assets/citations/course-2-12-lesson-6.json",
       "sources": [
         "https://www.ercot.com/files/docs/2025/05/15/11-Megapack-at-Data-Centers-_-ERCOT-LLWG_5.16.25_vShare.pdf#page=8",
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
@@ -522,7 +523,7 @@
           "url": "dispatch-and-recovery.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-7.json",
+      "csl": "assets/citations/course-2-12-lesson-7.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
         "https://www.osti.gov/servlets/purl/1174175"
@@ -588,7 +589,7 @@
           "url": "models-and-validation.html#held-out-response"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-8.json",
+      "csl": "assets/citations/course-2-12-lesson-8.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
         "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf",
@@ -657,7 +658,7 @@
           "url": "operating-handover.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-9.json",
+      "csl": "assets/citations/course-2-12-lesson-9.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
@@ -724,7 +725,7 @@
           "url": "capacity-and-investment.html#alternative-investments"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-10.json",
+      "csl": "assets/citations/course-2-12-lesson-10.json",
       "sources": [
         "https://www.epa.gov/green-power-markets/green-power-pricing",
         "https://www.esig.energy/report-quantifies-how-large-loads-affect-electricity-rates-for-existing-customers/",
@@ -792,7 +793,7 @@
           "url": "rates-and-recovery.html#payer-ledger"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-11.json",
+      "csl": "assets/citations/course-2-12-lesson-11.json",
       "sources": [
         "https://www.aepohio.com/company/about/rates/data-center-tariff/",
         "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf",
@@ -857,7 +858,7 @@
           "url": "investment-deferral.html#deferral-check"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-12.json",
+      "csl": "assets/citations/course-2-12-lesson-12.json",
       "sources": [
         "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B405F849E-0000-C449-97A0-2EC5B2475A0F%7D",
         "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B809F1F9C-0000-C535-9ED3-8FC0D97EE293%7D",
@@ -913,7 +914,7 @@
           "url": "connection-decision.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-11-lesson-13.json",
+      "csl": "assets/citations/course-2-12-lesson-13.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
         "https://www.esig.energy/reports-briefs/transmission-planning-large-loads/",
@@ -1186,23 +1187,53 @@
       "url": "../labs/bench.html?lab=baseline-window",
       "python": "../labs/python/baseline-window.py",
       "evidence": "Synthetic pre-event ramp"
+    },
+    {
+      "name": "PERC1 and PERC2 recovery timers",
+      "url": "../models/41.html",
+      "python": "../labs/python/41-explorer.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Who supports the UPS DC link?",
+      "url": "../models/42.html",
+      "python": "../labs/python/42-explorer.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Reactive support during a voltage dip",
+      "url": "../models/43.html",
+      "python": "../labs/python/43-explorer.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "When does battery support end?",
+      "url": "../models/44.html",
+      "python": "../labs/python/44-explorer.py",
+      "evidence": "Illustrative engineering calculation"
+    },
+    {
+      "name": "Grid-forming control at the current limit",
+      "url": "../models/45.html",
+      "python": "../labs/python/45-explorer.py",
+      "evidence": "Illustrative engineering calculation"
     }
   ],
   "field_studies": "../studies.html",
   "public_url": "https://mshams8.github.io/data-center-grid-integration/course/",
   "lastReviewed": "2026-12-24",
-  "reader_pdf": "../Data-Center-Grid-Integration-2.8.pdf",
-  "pdf_pages": 180,
+  "reader_pdf": "../Data-Center-Grid-Integration-2.9.pdf",
+  "pdf_pages": 185,
   "public_archive": {
     "edition": "2.8",
-    "doi": "10.5281/zenodo.25593363",
     "book": "2.8",
     "course": "2.11",
+    "doi": "10.5281/zenodo.25593363",
     "datePublished": "2026-12-24"
   },
   "chapters": 13,
   "lessons": 13,
-  "experiment_count": 40,
+  "experiment_count": 45,
   "additional_resources": [
     {
       "title": "Laboratory catalogue",
@@ -1347,8 +1378,8 @@
     "course": "2.10",
     "datePublished": "2026-12-24"
   },
-  "reader_pdf_edition": "2.8",
-  "citation_record_scope": "Course 2.11",
+  "reader_pdf_edition": "2.9",
+  "citation_record_scope": "Course 2.12",
   "online_guides": {
     "engineering_answers": "https://mshams8.github.io/data-center-grid-integration/questions/",
     "answer_index": "https://mshams8.github.io/data-center-grid-integration/questions/index.json",
@@ -1718,6 +1749,51 @@
       "python": "https://mshams8.github.io/data-center-grid-integration/labs/python/baseline-window.py",
       "chapter": 5,
       "lesson": "https://mshams8.github.io/data-center-grid-integration/course/connection-assessment.html"
+    },
+    {
+      "number": 41,
+      "title": "PERC1 and PERC2 recovery timers",
+      "url": "https://mshams8.github.io/data-center-grid-integration/models/41.html#guide",
+      "experiment": "https://mshams8.github.io/data-center-grid-integration/models/41.html",
+      "python": "https://mshams8.github.io/data-center-grid-integration/labs/python/41-explorer.py",
+      "chapter": 8,
+      "lesson": "https://mshams8.github.io/data-center-grid-integration/course/models-and-validation.html"
+    },
+    {
+      "number": 42,
+      "title": "Who supports the UPS DC link?",
+      "url": "https://mshams8.github.io/data-center-grid-integration/models/42.html#guide",
+      "experiment": "https://mshams8.github.io/data-center-grid-integration/models/42.html",
+      "python": "https://mshams8.github.io/data-center-grid-integration/labs/python/42-explorer.py",
+      "chapter": 2,
+      "lesson": "https://mshams8.github.io/data-center-grid-integration/course/campus-power-paths.html"
+    },
+    {
+      "number": 43,
+      "title": "Reactive support during a voltage dip",
+      "url": "https://mshams8.github.io/data-center-grid-integration/models/43.html#guide",
+      "experiment": "https://mshams8.github.io/data-center-grid-integration/models/43.html",
+      "python": "https://mshams8.github.io/data-center-grid-integration/labs/python/43-explorer.py",
+      "chapter": 6,
+      "lesson": "https://mshams8.github.io/data-center-grid-integration/course/select-mitigation.html"
+    },
+    {
+      "number": 44,
+      "title": "When does battery support end?",
+      "url": "https://mshams8.github.io/data-center-grid-integration/models/44.html#guide",
+      "experiment": "https://mshams8.github.io/data-center-grid-integration/models/44.html",
+      "python": "https://mshams8.github.io/data-center-grid-integration/labs/python/44-explorer.py",
+      "chapter": 7,
+      "lesson": "https://mshams8.github.io/data-center-grid-integration/course/dispatch-and-recovery.html"
+    },
+    {
+      "number": 45,
+      "title": "Grid-forming control at the current limit",
+      "url": "https://mshams8.github.io/data-center-grid-integration/models/45.html#guide",
+      "experiment": "https://mshams8.github.io/data-center-grid-integration/models/45.html",
+      "python": "https://mshams8.github.io/data-center-grid-integration/labs/python/45-explorer.py",
+      "chapter": 8,
+      "lesson": "https://mshams8.github.io/data-center-grid-integration/course/models-and-validation.html"
     }
   ],
   "engineering_questions": [
@@ -1859,7 +1935,7 @@
     "python": "../meter-reading.py"
   },
   "assessment": "harbor/index.html",
-  "edition_doi": "10.5281/zenodo.25593363",
-  "archive_doi": "10.5281/zenodo.25593363",
-  "datePublished": "2026-12-24"
+  "datePublished": "2026-12-26",
+  "edition_doi": null,
+  "archive_doi": null
 }

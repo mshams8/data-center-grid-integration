@@ -319,3 +319,43 @@ Compare recovery decisions based on a single reading and a window mean.
 Synthetic linear trend and one-second return. No filtering or measurement noise. A specified assessment method takes precedence. Do not select the window after seeing the result.
 
 [Source 1](https://www.esig.energy/reports-briefs/large-load-interconnection-performance-requirements/) [Source 2](https://www.nerc.com/globalassets/our-work/guidelines/reliability/RG_Risk-Mitigation-For-Emerging-Large-Loads.pdf) [Source 3](https://www.nerc.com/globalassets/standards/projects/2026-03/related-files/project-2026-03-webinar-day-2-12162026.pdf)
+
+## [PERC1 and PERC2 recovery timers](https://mshams8.github.io/data-center-grid-integration/models/41.html#guide)
+
+Predict grid demand 300 ms after voltage recovery. Compare two simplified rules with the same dip and the same 80 MW UPS input and 20 MW cooling load.
+
+These are the simplified predictions from Lab 28. Compare 300 ms after clearance at 700 ms from onset for the base case and 500 ms for the variant. Full PERC2 adds other zones, combined current limits and load-dependent ramp timing.
+
+[PowerWorld · PERC1](https://www.powerworld.com/files/Power-Electronic-Reconnecting-and-Ceasing-PERC1-Load-Model.pdf) [PowerWorld · PERC2](https://www.powerworld.com/WebHelp/Content/TransientModels_HTML/Load%20Characteristic%20PERC2.htm)
+
+## [Who supports the UPS DC link?](https://mshams8.github.io/data-center-grid-integration/models/42.html#guide)
+
+The UPS feeds 80 MW of IT equipment while 20 MW of cooling stays grid-fed. Follow the capacitor and battery during the first 2 ms of a dip on the 80 MVA rectifier base.
+
+This ideal online UPS holds IT power constant. Cooling stays at 20 MW, unlike the voltage-dependent cooling in Lab 41. Battery power and energy are assumed sufficient. Losses, trips, voltage regulation and subsequent recharge are omitted.
+
+[Eaton · UPS topologies](https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/types-of-ups-systems.html)
+
+## [Reactive support during a voltage dip](https://mshams8.github.io/data-center-grid-integration/models/43.html#guide)
+
+Compare a static var compensator (SVC) with a static synchronous compensator (STATCOM) at their capacitive limits.
+
+At 0.60 pu, the respective currents are 60% and 100% of rated current. The curves show maximum capacitive output. Neither device sets the imposed bus voltage. The calculation excludes control delays, overload ratings, blocking and network feedback.
+
+[IEEE · STATCOM overview](https://technav.ieee.org/topic/statcom/)
+
+## [When does battery support end?](https://mshams8.github.io/data-center-grid-integration/models/44.html#guide)
+
+A battery energy storage system (BESS) supports a 100 MW site. Follow discharge, the reserve floor and recharge with 90% efficiency in each direction.
+
+The model holds site load constant and excludes thermal derating, auxiliary losses and ramp limits. A positive battery reading means discharge. The reserve is an illustrative operating choice.
+
+[WECC · battery model specification](https://www.wecc.org/sites/default/files/documents/meeting/2024/Battery%20Energy%20Storage%20Model%20Spec.pdf)
+
+## [Grid-forming control at the current limit](https://mshams8.github.io/data-center-grid-integration/models/45.html#guide)
+
+A grid-forming (GFM) source initially delivers 80 MW on a 100 MVA base. Compare two ways of limiting active and reactive current.
+
+Both command signals follow 0.1 dΔf/dt + Δf = 3(0.8 − Ppu), with t in seconds and Δf in Hz. They have no angle feedback. The example isolates current allocation. It cannot predict grid frequency or rank REGFM models.
+
+[WECC · REGFM_A1 droop](https://www.wecc.org/sites/default/files/documents/products/2024/Model%20Specification%20of%20Droop-Controlled%20Grid-Forming%20Inverters-REGFM_A1.pdf) [WECC · REGFM_B1 VSM](https://www.wecc.org/sites/default/files/documents/products/2024/Virtual%20Synchronous%20Machine%20Grid-Forming%20Inverter%20Model%20Specification-REGFM_B1.pdf)

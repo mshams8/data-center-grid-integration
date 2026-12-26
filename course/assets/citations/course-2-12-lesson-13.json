@@ -1,0 +1,28 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Lesson 13 — Write the connection decision",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "13",
+    "id": "course-2-12-lesson-13",
+    "edition": "Self-paced course 2.12",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/connection-decision.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          26
+        ]
+      ]
+    }
+  }
+]
