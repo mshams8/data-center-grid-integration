@@ -322,7 +322,7 @@ Synthetic linear trend and one-second return. No filtering or measurement noise.
 
 ## [PERC1 and PERC2 recovery timers](https://mshams8.github.io/data-center-grid-integration/models/41.html#guide)
 
-Predict grid demand 300 ms after voltage recovery. Compare two simplified rules with the same dip and the same 80 MW UPS input and 20 MW cooling load.
+Compare a voltage dip, overvoltage and frequency protection. Compare two simplified rules with the same dip and the same 80 MW UPS input and 20 MW cooling load.
 
 These are the simplified predictions from Lab 28. Compare 300 ms after clearance at 700 ms from onset for the base case and 500 ms for the variant. Full PERC2 adds other zones, combined current limits and load-dependent ramp timing.
 
