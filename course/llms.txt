@@ -52,3 +52,5 @@ Course 2.12 · [Citation metadata](CITATION.cff)
 Cite individual web supplements by URL. The edition DOI identifies the archived release.
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
+
+[Book 2.9 and Course 2.12 on Zenodo](https://doi.org/10.5281/zenodo.25683893)

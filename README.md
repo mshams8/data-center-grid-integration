@@ -36,3 +36,5 @@ The automatic checks exclude WebDriver, common headless and crawler signatures a
 - course-complete counts the first time all 13 lessons are marked complete for this course edition in this browser. It does not certify an exam pass. A short path alone does not qualify. Clearing browser storage or changing devices can count a learner again.
 - return-day counts an opted-in browser visiting again on a later UTC day. returning-learner counts that browser opening a course lesson or lab workbench on another UTC day after a previous such visit. Each event counts at most once a day per browser under normal use. These are return days, not unique people. Neither event sends the stored dates or a learner identifier.
 - Events begin when the page uses this tracking code. Do not divide completions by starts in the same week to estimate a cohort completion rate.
+
+[Book 2.9 and Course 2.12 on Zenodo](https://doi.org/10.5281/zenodo.25683893)
