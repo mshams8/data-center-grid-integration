@@ -109,3 +109,4 @@ body main .lab-resources nav a{font-size:.96rem;line-height:1.4}
 .cedar-stops b{font-size:.84rem;border-radius:50%;min-width:1.45rem;background:#075a57;color:#fff;line-height:1.45rem;text-align:center}
 @media(max-width:630px){.cedar-stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:355px){.cedar-stops{grid-template-columns:1fr}}
+@media(max-width:800px){#ms-global nav a{flex:1 0 auto;white-space:nowrap;padding-inline:.2rem}}

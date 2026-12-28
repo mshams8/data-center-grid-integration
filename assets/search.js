@@ -3,7 +3,7 @@
   const el=id=>document.getElementById(id);
   const input=el("query"), results=el("results"), more=el("load-more");
   const {parse,norm,match,rows}=window.labLookup;
-  const scopes={all:"All",question:"Questions",guide:"Worked guides",lab:"Run labs",book:"Book",course:"Lessons"};
+  const scopes={all:"All",question:"Questions",guide:"Worked guides",lab:"Run labs",book:"Book",course:"Lessons",resource:"Resources"};
   const buttons=new Map();
   const {lessons,paths}=window.studyDirectory;
   const requested=new URLSearchParams(location.search).get("path");
@@ -17,7 +17,7 @@
     back.className="search-return";
     el("search-form").before(back);
   }
-  const vocabulary=["N+1","2N","AI","AFL","BESS","CLO-003-1","EMT","GFM","SVC","STATCOM","PCC","PERC1","PERC2","PSU","PUE","SCR","SSCI","SSTI","UIF","UPS","300 MW capstone","voltage dip","ride-through","load recovery","shaft torque","how to cite"];
+  const vocabulary=["Monthly challenge","Engineering tools","Research hub","Decision template","N+1","2N","AI","AFL","BESS","CLO-003-1","EMT","GFM","SVC","STATCOM","PCC","PERC1","PERC2","PSU","PUE","SCR","SSCI","SSTI","UIF","UPS","300 MW capstone","voltage dip","ride-through","load recovery","shaft torque","how to cite"];
   const suggest=el("topic-suggestions");
   function complete(){
     const prefix=input.value.trim().toLowerCase();
@@ -31,6 +31,8 @@
   }
   input.addEventListener("keydown",e=>{if(e.key==="Escape"&&suggest.children.length){e.preventDefault();suggest.replaceChildren()}});
 
+  let resources=[];
+  const resourceNorm = s => norm(s.replace(/pss[®/ -]*e\b/gi,'PSSE')).replace(/\bchallenges\b/g,'challenge');
   const passages=[];
   for(const [type,data] of [["book",window.bookPassages],["course",window.lessonPassages]]){
     for(const [url,label,title,passage] of data||[]){
@@ -72,6 +74,15 @@
       hits.push({type:"lab",url,label:"Run Lab "+id(n),title,passage:"Change the inputs and compare the results in the interactive experiment.",score:query.number!==null?90:60,first:0});
     }
     if(query.number===null && query.words.length){
+      const text=resourceNorm(raw);
+      if (text) for (const [label,title,url,passage,tags] of resources) {
+        const heading=resourceNorm(title);
+        const index=resourceNorm([label,title,passage,tags].join(' '));
+        if(!text.split(' ').every(word=>index.includes(word)))continue;
+        const score=heading===text ? 115 : resourceNorm(label)===text ? 110 :
+          heading.includes(text) ? 82 : resourceNorm(tags).includes(text) ? 72 : 22;
+        hits.push({type:'resource',url,label,title,passage,score,first:0});
+      }
       const seen=new Map();
       for(const row of passages){
         const {plain,title,passage}=row;
@@ -117,6 +128,8 @@
   function search(save){
     complete();
     const raw=input.value.trim(), hits=collect(raw);
+    const existing=new Set(hits.filter(h=>h.type!=='resource').map(h=>new URL(h.url,location.href).href));
+    const combined=hits.filter(h=>h.type!=='resource'||!existing.has(new URL(h.url,location.href).href));
     if(save){
       const hash=new URLSearchParams();
       if(raw)hash.set("q",raw);
@@ -125,15 +138,15 @@
       try{history.replaceState(null,"",url)}catch{}
     }
     for(const [key,button] of buttons){
-      const count=key==="all"?hits.length:hits.filter(x=>x.type===key).length;
+      const count=key==="all"?combined.length:hits.filter(x=>x.type===key).length;
       button.textContent=scopes[key]+(raw?" ("+count+")":"");
       button.setAttribute("aria-pressed",String(key===scope));
     }
-    filtered=scope==="all"?hits:hits.filter(x=>x.type===scope);
+    filtered=scope==="all"?combined:hits.filter(x=>x.type===scope);
     shown=0;results.replaceChildren();
     el("suggestions").hidden=!!raw&&!!filtered.length;
     el("count").textContent=!raw?"":filtered.length?filtered.length+(filtered.length===1?" result":" results"):
-      hits.length?"No matches in this category. Choose All to see other results.":"No matches. Try a shorter term or a lab number from 1 to 40.";
+      hits.length?"No matches in this category. Choose All to see other results.":"No matches. Try a shorter term or a lab number from 1 to 45.";
     render(false);
   }
   function restore(){
@@ -146,5 +159,17 @@
   input.addEventListener("input",()=>search(true));
   el("search-form").onsubmit=e=>{e.preventDefault();search(true)};
   window.addEventListener("hashchange",restore);
+  buttons.get('resource').hidden=true;
   restore();
+  // Read only the public catalogue. Search terms and learner state stay local.
+  if (location.protocol!=='file:') {
+    fetch('/assets/resource-index.json',{credentials:'omit',referrerPolicy:'no-referrer'})
+      .then(r=>r.ok?r.json():[])
+      .then(data=>{
+        if(!Array.isArray(data) || !data.length)return;
+        resources=data.filter(row=>Array.isArray(row)&&row.length===5&&row.every(x=>typeof x==='string')&&/^\/[a-z]/.test(row[2]));
+        buttons.get('resource').hidden=false;
+        if(input.value.trim())search(false);
+      }).catch(()=>{ /* Existing book and course search remains available offline. */ });
+  }
 })();
