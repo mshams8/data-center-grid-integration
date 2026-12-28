@@ -1,12 +1,14 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-[Book 2.10 and Course 2.13 online](https://mshams8.github.io/data-center-grid-integration/)
+[Book 2.11 and Course 2.14 on Zenodo](https://doi.org/10.5281/zenodo.25722344) · [Six engineering challenges](https://mshams8.github.io/data-center-grid-integration/challenges/)
 
-Book 2.10 · [Citation metadata](CITATION.cff)
+[Book 2.11 and Course 2.14 online](https://mshams8.github.io/data-center-grid-integration/)
 
-- [Book 2.10 PDF · 188 pages](Data-Center-Grid-Integration-2.10.pdf)
+Book 2.11 · [Citation metadata](CITATION.cff)
+
+- [Book 2.11 PDF · 200 pages](Data-Center-Grid-Integration-2.11.pdf)
 - [Structured index](agent-index.json)
-- [Archived Book 2.9 and Course 2.12](https://doi.org/10.5281/zenodo.25683893)
+- [Archived Book 2.10 and Course 2.13](https://doi.org/10.5281/zenodo.25688018)
 
 - [Preface · Reading a connection request](preface.html)
 - [Chapter 1 · Data centers, workloads and demand growth](chapter-01.html)
@@ -110,4 +112,4 @@ Cite individual web supplements by URL. The edition DOI identifies the archived 
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-[Book 2.10 and Course 2.13 on Zenodo](https://doi.org/10.5281/zenodo.25688018)
+[Book 2.11 and Course 2.14 on Zenodo](https://doi.org/10.5281/zenodo.25722344)

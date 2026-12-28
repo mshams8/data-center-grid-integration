@@ -1,0 +1,29 @@
+[
+  {
+    "type": "document",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Lesson 7 — Qualify flexibility for the full dispatch window",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "7",
+    "id": "course-2-14-lesson-7",
+    "edition": "Self-paced course 2.14",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/course/dispatch-and-recovery.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          28
+        ]
+      ]
+    },
+    "note": "Book 2.11 and Course 2.14 archive https://doi.org/10.5281/zenodo.25722344"
+  }
+]

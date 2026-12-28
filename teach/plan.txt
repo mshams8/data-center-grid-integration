@@ -1,4 +1,4 @@
-Book 2.10 / Course 2.13   •   Teaching plan
+Book 2.11 / Course 2.14   •   Teaching plan
 Prerequisites: three-phase power, per-unit quantities, algebra and discounting. Check 60 MW at 0.95 power factor in MVA and discount one payment before starting. Review Appendix A if needed. Browser labs require no PSCAD. Python 3 is optional for reproducing calculations. Allow 1 h discussion, 1 h practical and 2 h independent work per week, adjustable for self-study.
 
 Three applications
@@ -18,4 +18,15 @@ Week / Outcome | Reading | Practice | Evidence
 11. Value timing and uncertainty | 12 | deferral notebook | workshop 3
 12. Defend a service offer | 13 | Harbor | final and oral defense
 
-Suggested weights: workshops 30%, midterm 20%, Harbor 35%, final 15%. For a short module use weeks 1, 2 and 8. All cases use synthetic data. Link to the published resources under their existing terms. Obtain author permission before copying, adapting, reposting or distributing files. No additional rights are granted by this preview.
+Suggested weights: workshops 30%, midterm 20%, Harbor 35%, final 15%. For a short module use weeks 1, 2 and 8. All cases use synthetic data. Link to the published resources under their existing terms. Obtain author permission before copying, adapting, reposting or distributing files. 
+
+Six formative engineering challenges
+Use the diagram first. Request one record, obtain missing evidence if needed, calculate the margin and defend a recommendation. Complete the worksheet before reading the worked decision. In step 4, predict the effect of one change before opening the explanation. Use the eight-point rubric as feedback. These exercises carry no additional assessment weight.
+1 · Maintenance transfer | Chapter and Lesson 2 | Lab 01 | p. 189 | decision p. 195
+2 · Voltage support | Chapter and Lesson 5 | Lab 10 | p. 190 | decision p. 196
+3 · Battery dispatch | Chapter and Lesson 7 | Lab 13 | p. 191 | decision p. 197
+4 · Load recovery | Chapter and Lesson 9 | Lab 39 | p. 192 | decision p. 198
+5 · Station capacity | Chapter and Lesson 10 | Lab 17 | p. 193 | decision p. 199
+6 · Delayed opening | Chapter and Lesson 11 | Lab 18 | p. 194 | decision p. 200
+
+Keep the six exercises separate from the 40 MW example, Cedar practice and independent Harbor assessment.

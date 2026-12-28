@@ -1,0 +1,22 @@
+Engineering decision worksheet
+
+1 · Predict
+What do you expect before requesting a record? Identify the limiting quantity.
+
+
+2 · Request evidence
+Which record did you choose? What does it establish? What else would you request?
+
+
+3 · Show your calculation
+Define the boundary, interval, units and controlling limit. Report the remaining margin.
+
+
+4 · Recommend an action
+What can proceed, under what conditions, and what would trigger reassessment?
+
+
+5 · Defend the decision
+Change one assumption. Does the recommendation still hold?
+
+

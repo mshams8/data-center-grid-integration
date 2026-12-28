@@ -2,7 +2,7 @@ Data Center Grid Integration — free book and interactive course
 Mohamed Shamseldein
 
 Suggested reading
-Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.10 with Course 2.13). https://mshams8.github.io/data-center-grid-integration/
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.11 with Course 2.14). https://doi.org/10.5281/zenodo.25722344
 
 Read online  https://mshams8.github.io/data-center-grid-integration/
 Study online  https://mshams8.github.io/data-center-grid-integration/course/
@@ -16,3 +16,14 @@ https://mshams8.github.io/data-center-grid-integration/experiments/02-dip/
 https://mshams8.github.io/data-center-grid-integration/experiments/39-recovery-balance/
 
 Use the specific page URL and access date when referring to an online supplement. The edition DOI identifies the archived book and course.
+
+Six formative engineering challenges
+Use the diagram first. Request one record, obtain missing evidence if needed, calculate the margin and defend a recommendation. Complete the worksheet before reading the worked decision. In step 4, predict the effect of one change before opening the explanation. Use the eight-point rubric as feedback. These exercises carry no additional assessment weight.
+1 · Maintenance transfer | Chapter and Lesson 2 | Lab 01 | p. 189 | decision p. 195
+2 · Voltage support | Chapter and Lesson 5 | Lab 10 | p. 190 | decision p. 196
+3 · Battery dispatch | Chapter and Lesson 7 | Lab 13 | p. 191 | decision p. 197
+4 · Load recovery | Chapter and Lesson 9 | Lab 39 | p. 192 | decision p. 198
+5 · Station capacity | Chapter and Lesson 10 | Lab 17 | p. 193 | decision p. 199
+6 · Delayed opening | Chapter and Lesson 11 | Lab 18 | p. 194 | decision p. 200
+
+Keep the six exercises separate from the 40 MW example, Cedar practice and independent Harbor assessment.
