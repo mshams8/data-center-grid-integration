@@ -1,13 +1,13 @@
 {
   "title": "Data Center Grid Integration",
-  "edition": "2.14",
+  "edition": "2.15",
   "type": "Course",
   "author": {
     "name": "Mohamed Shamseldein",
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published",
-  "citation": "Cite the Book 2.11 and Course 2.14 archive at https://doi.org/10.5281/zenodo.25722344. Include the URL for the specific chapter, lesson or experiment.",
+  "citation": "Cite the Book 2.12 and Course 2.15 archive at https://doi.org/10.5281/zenodo.25749504. Include the URL for the specific chapter, lesson or experiment.",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "../labs/index.html",
@@ -16,7 +16,9 @@
     "Model comparison and reproducibility package": "../research/model-comparison/index.html",
     "Live Model Explorer": "../models/index.html",
     "Six engineering challenges": "../challenges/index.html",
-    "Teaching guide": "../teach/challenge-guide.pdf"
+    "Teaching guide": "../teach/challenge-guide.pdf",
+    "Advanced PSCAD SSTI workshop": "../ssti/index.html",
+    "Nine PSCAD projects and Python checks": "../ssti/SSTI-practice.zip"
   },
   "citation_record": "CITATION.cff",
   "entries": [
@@ -50,7 +52,7 @@
           "url": "workload-and-demand.html#workload-traces"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-1.json",
+      "csl": "assets/citations/course-2-15-lesson-1.json",
       "sources": [
         "https://www.esig.energy/reports-briefs/large-loads-behaviors-capabilities/",
         "https://www.esig.energy/reports-briefs/transmission-planning-large-loads/",
@@ -120,7 +122,7 @@
           "url": "campus-power-paths.html#campus-circuits"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-2.json",
+      "csl": "assets/citations/course-2-15-lesson-2.json",
       "sources": [
         "https://uptimeinstitute.com/tiers",
         "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design_0.pdf",
@@ -212,7 +214,7 @@
           "url": "ride-through-and-return.html#import-recovery"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-3.json",
+      "csl": "assets/citations/course-2-15-lesson-3.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.nerc.com/globalassets/our-work/reports/event-reports/incident_review_large_load_loss.pdf",
@@ -307,7 +309,7 @@
           "url": "oscillations-and-shafts.html#voltage-fluctuation"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-4.json",
+      "csl": "assets/citations/course-2-15-lesson-4.json",
       "sources": [
         "https://arxiv.org/abs/2605.17190",
         "https://doi.org/10.1016/j.segan.2025.101735",
@@ -384,7 +386,7 @@
           "url": "connection-assessment.html#assessment-route"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-5.json",
+      "csl": "assets/citations/course-2-15-lesson-5.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
         "https://prod.nerc.com/initiatives/large-loads-action-plan",
@@ -461,7 +463,7 @@
           "url": "select-mitigation.html#storage-coordination"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-6.json",
+      "csl": "assets/citations/course-2-15-lesson-6.json",
       "sources": [
         "https://www.ercot.com/files/docs/2025/05/15/11-Megapack-at-Data-Centers-_-ERCOT-LLWG_5.16.25_vShare.pdf#page=8",
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
@@ -525,7 +527,7 @@
           "url": "dispatch-and-recovery.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-7.json",
+      "csl": "assets/citations/course-2-15-lesson-7.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
         "https://www.osti.gov/servlets/purl/1174175"
@@ -591,7 +593,7 @@
           "url": "models-and-validation.html#held-out-response"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-8.json",
+      "csl": "assets/citations/course-2-15-lesson-8.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Modeling-for-Dynamic-Studies-report-2026d.pdf",
         "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/data_center_load_modeling_technical_reference_r3_clean.pdf",
@@ -660,7 +662,7 @@
           "url": "operating-handover.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-9.json",
+      "csl": "assets/citations/course-2-15-lesson-9.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
@@ -727,7 +729,7 @@
           "url": "capacity-and-investment.html#alternative-investments"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-10.json",
+      "csl": "assets/citations/course-2-15-lesson-10.json",
       "sources": [
         "https://www.epa.gov/green-power-markets/green-power-pricing",
         "https://www.esig.energy/report-quantifies-how-large-loads-affect-electricity-rates-for-existing-customers/",
@@ -795,7 +797,7 @@
           "url": "rates-and-recovery.html#payer-ledger"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-11.json",
+      "csl": "assets/citations/course-2-15-lesson-11.json",
       "sources": [
         "https://www.aepohio.com/company/about/rates/data-center-tariff/",
         "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf",
@@ -860,7 +862,7 @@
           "url": "investment-deferral.html#deferral-check"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-12.json",
+      "csl": "assets/citations/course-2-15-lesson-12.json",
       "sources": [
         "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B405F849E-0000-C449-97A0-2EC5B2475A0F%7D",
         "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B809F1F9C-0000-C535-9ED3-8FC0D97EE293%7D",
@@ -916,7 +918,7 @@
           "url": "connection-decision.html#media"
         }
       ],
-      "csl": "assets/citations/course-2-14-lesson-13.json",
+      "csl": "assets/citations/course-2-15-lesson-13.json",
       "sources": [
         "https://www.esig.energy/wp-content/uploads/2026/04/ESIG-Large-Loads-Resource-Adequacy-report-2026.pdf",
         "https://www.esig.energy/reports-briefs/transmission-planning-large-loads/",
@@ -1224,14 +1226,14 @@
   "field_studies": "../studies.html",
   "public_url": "https://mshams8.github.io/data-center-grid-integration/course/",
   "lastReviewed": "2026-12-24",
-  "reader_pdf": "../Data-Center-Grid-Integration-2.11.pdf",
-  "pdf_pages": 200,
+  "reader_pdf": "../Data-Center-Grid-Integration-2.12.pdf",
+  "pdf_pages": 206,
   "public_archive": {
-    "edition": "2.11",
-    "book": "2.11",
-    "course": "2.14",
-    "doi": "10.5281/zenodo.25722344",
-    "datePublished": "2026-12-28"
+    "edition": "2.12",
+    "book": "2.12",
+    "course": "2.15",
+    "doi": "10.5281/zenodo.25749504",
+    "datePublished": "2026-12-29"
   },
   "chapters": 13,
   "lessons": 13,
@@ -1374,14 +1376,14 @@
     "model_testing": "../pscad/Model-testing.zip"
   },
   "previous_archive": {
-    "edition": "2.10",
-    "book": "2.10",
-    "course": "2.13",
-    "doi": "10.5281/zenodo.25688018",
-    "datePublished": "2026-12-27"
+    "edition": "2.11",
+    "book": "2.11",
+    "course": "2.14",
+    "doi": "10.5281/zenodo.25722344",
+    "datePublished": "2026-12-28"
   },
-  "reader_pdf_edition": "2.11",
-  "citation_record_scope": "Course 2.14",
+  "reader_pdf_edition": "2.12",
+  "citation_record_scope": "Course 2.15",
   "online_guides": {
     "engineering_answers": "https://mshams8.github.io/data-center-grid-integration/questions/",
     "answer_index": "https://mshams8.github.io/data-center-grid-integration/questions/index.json",
@@ -1937,7 +1939,7 @@
     "python": "../meter-reading.py"
   },
   "assessment": "harbor/index.html",
-  "datePublished": "2026-12-28",
+  "datePublished": "2026-12-29",
   "edition_doi": null,
-  "archive_doi": "10.5281/zenodo.25722344"
+  "archive_doi": "10.5281/zenodo.25749504"
 }

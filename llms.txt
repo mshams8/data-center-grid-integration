@@ -1,14 +1,14 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-[Book 2.11 and Course 2.14 on Zenodo](https://doi.org/10.5281/zenodo.25722344) · [Six engineering challenges](https://mshams8.github.io/data-center-grid-integration/challenges/)
+[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504) · [Six engineering challenges](https://mshams8.github.io/data-center-grid-integration/challenges/)
 
-[Book 2.11 and Course 2.14 online](https://mshams8.github.io/data-center-grid-integration/)
+[Book 2.12 and Course 2.15 online](https://mshams8.github.io/data-center-grid-integration/)
 
-Book 2.11 · [Citation metadata](CITATION.cff)
+Book 2.12 · [Citation metadata](CITATION.cff)
 
-- [Book 2.11 PDF · 200 pages](Data-Center-Grid-Integration-2.11.pdf)
+- [Book 2.12 PDF · 206 pages](Data-Center-Grid-Integration-2.12.pdf)
 - [Structured index](agent-index.json)
-- [Archived Book 2.10 and Course 2.13](https://doi.org/10.5281/zenodo.25688018)
+- [Archived Book 2.11 and Course 2.14](https://doi.org/10.5281/zenodo.25722344)
 
 - [Preface · Reading a connection request](preface.html)
 - [Chapter 1 · Data centers, workloads and demand growth](chapter-01.html)
@@ -112,4 +112,8 @@ Cite individual web supplements by URL. The edition DOI identifies the archived 
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-[Book 2.11 and Course 2.14 on Zenodo](https://doi.org/10.5281/zenodo.25722344)
+[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504)
+
+Advanced SSTI workshop · Book 2.12, pp. 201–206 · Lesson 4
+https://mshams8.github.io/data-center-grid-integration/ssti/
+Nine PSCAD projects and Python verification · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-practice.zip

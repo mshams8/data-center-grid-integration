@@ -1,13 +1,13 @@
 {
   "title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
-  "edition": "2.11",
+  "edition": "2.12",
   "type": "Book",
   "author": {
     "name": "Mohamed Shamseldein",
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published",
-  "citation": "Cite the Book 2.11 and Course 2.14 archive at https://doi.org/10.5281/zenodo.25722344. Include the URL for the specific chapter, lesson or experiment.",
+  "citation": "Cite the Book 2.12 and Course 2.15 archive at https://doi.org/10.5281/zenodo.25749504. Include the URL for the specific chapter, lesson or experiment.",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "labs/index.html",
@@ -16,7 +16,9 @@
     "Model comparison and reproducibility package": "research/model-comparison/index.html",
     "Live Model Explorer": "models/index.html",
     "Six engineering challenges": "challenges/index.html",
-    "Teaching guide": "teach/challenge-guide.pdf"
+    "Teaching guide": "teach/challenge-guide.pdf",
+    "Advanced PSCAD SSTI workshop": "ssti/index.html",
+    "Nine PSCAD projects and Python checks": "ssti/SSTI-practice.zip"
   },
   "citation_record": "CITATION.cff",
   "entries": [
@@ -25,7 +27,7 @@
       "title": "Reading a connection request",
       "url": "preface.html",
       "sections": [],
-      "csl": "assets/citations/book-2-11-preface.json",
+      "csl": "assets/citations/book-2-12-preface.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
@@ -86,7 +88,7 @@
           "url": "chapter-01.html#workload-traces"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-1.json",
+      "csl": "assets/citations/book-2-12-chapter-1.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -186,7 +188,7 @@
           "url": "chapter-02.html#campus-circuits"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-2.json",
+      "csl": "assets/citations/book-2-12-chapter-2.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -324,7 +326,7 @@
           "url": "chapter-03.html#import-recovery"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-3.json",
+      "csl": "assets/citations/book-2-12-chapter-3.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.cru.ie/en-ie/publications/29222/",
@@ -455,7 +457,7 @@
           "url": "chapter-04.html#voltage-fluctuation"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-4.json",
+      "csl": "assets/citations/book-2-12-chapter-4.json",
       "sources": [
         "https://arxiv.org/abs/2605.17190",
         "https://doi.org/10.1016/j.segan.2025.101735",
@@ -576,7 +578,7 @@
           "url": "chapter-05.html#assessment-route"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-5.json",
+      "csl": "assets/citations/book-2-12-chapter-5.json",
       "sources": [
         "https://www.e-cigre.org/publications/detail/coll-cal-2026-colloquium-calgary-2026.html",
         "https://www.ercot.com/files/docs/2026/11/18/4.-BZ-VRT-Review-and-Next-Steps_Nov2026-LLWG.pdf#page=3"
@@ -680,7 +682,7 @@
           "url": "chapter-06.html#storage-coordination"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-6.json",
+      "csl": "assets/citations/book-2-12-chapter-6.json",
       "sources": [
         "https://www.ercot.com/files/docs/2025/05/15/11-Megapack-at-Data-Centers-_-ERCOT-LLWG_5.16.25_vShare.pdf#page=8",
         "https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/llwg/lltf_april_meeting__technical_workshop_presentations_.pdf#page=78"
@@ -798,7 +800,7 @@
           "url": "chapter-07.html#study"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-7.json",
+      "csl": "assets/citations/book-2-12-chapter-7.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -901,7 +903,7 @@
           "url": "chapter-08.html#held-out-response"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-8.json",
+      "csl": "assets/citations/book-2-12-chapter-8.json",
       "sources": [
         "https://arxiv.org/html/2611.21144v1",
         "https://www.pnnl.gov/publications/electromagnetic-transient-modeling-large-data-centers-grid-level-studies-beta-release",
@@ -983,7 +985,7 @@
           "url": "chapter-09.html#study"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-9.json",
+      "csl": "assets/citations/book-2-12-chapter-9.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/",
         "https://www.pjm.com/-/media/DotCom/committees-groups/committees/oc/2026/20260806/20260806-item-05---dominion-july-loss-of-load-event---presentation.pdf#page=33",
@@ -1090,7 +1092,7 @@
           "url": "chapter-10.html#alternative-investments"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-10.json",
+      "csl": "assets/citations/book-2-12-chapter-10.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -1190,7 +1192,7 @@
           "url": "chapter-11.html#payer-ledger"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-11.json",
+      "csl": "assets/citations/book-2-12-chapter-11.json",
       "sources": [
         "https://www.aepohio.com/lib/docs/ratesandtariffs/Ohio/November_2026_Ohio_Power_Tariff_Book.pdf#page=113",
         "https://www.e-cigre.org/publications/detail/coll-cal-2026-colloquium-calgary-2026.html",
@@ -1307,7 +1309,7 @@
           "url": "chapter-12.html#deferral-check"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-12.json",
+      "csl": "assets/citations/book-2-12-chapter-12.json",
       "sources": [
         "https://secure.in.gov/iurc/files/ord_46322_061726.pdf#page=38",
         "https://www.in.gov/iurc/files/ord_46442_111826.pdf#page=10"
@@ -1397,7 +1399,7 @@
           "url": "chapter-13.html#study"
         }
       ],
-      "csl": "assets/citations/book-2-11-chapter-13.json",
+      "csl": "assets/citations/book-2-12-chapter-13.json",
       "sources": [],
       "event_decisions": [],
       "figures": [
@@ -1437,7 +1439,7 @@
           "url": "appendix-a.html#engineering-resources"
         }
       ],
-      "csl": "assets/citations/book-2-11-appendix-a.json",
+      "csl": "assets/citations/book-2-12-appendix-a.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
@@ -1466,7 +1468,7 @@
           "url": "appendix-b.html#commissioning-downloads"
         }
       ],
-      "csl": "assets/citations/book-2-11-appendix-b.json",
+      "csl": "assets/citations/book-2-12-appendix-b.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
@@ -1481,7 +1483,7 @@
       "title": "Terms and units",
       "url": "appendix-c.html",
       "sections": [],
-      "csl": "assets/citations/book-2-11-appendix-c.json",
+      "csl": "assets/citations/book-2-12-appendix-c.json",
       "sources": [],
       "event_decisions": [],
       "figures": [],
@@ -1538,7 +1540,7 @@
           "url": "appendix-d.html#engineering-resources"
         }
       ],
-      "csl": "assets/citations/book-2-11-appendix-d.json",
+      "csl": "assets/citations/book-2-12-appendix-d.json",
       "sources": [
         "https://insidelines.pjm.com/pjm-proposal-would-cut-interconnection-process-time-in-half/",
         "https://prod.nerc.com/initiatives/large-loads-action-plan",
@@ -1600,7 +1602,7 @@
           "url": "references.html#engineering-resources"
         }
       ],
-      "csl": "assets/citations/book-2-11-references.json",
+      "csl": "assets/citations/book-2-12-references.json",
       "sources": [
         "https://arxiv.org/abs/2106.11750",
         "https://arxiv.org/abs/2508.14318v2",
@@ -1700,7 +1702,7 @@
     "assets/research/shaft-response.py",
     "assets/research/smoothing-options.py"
   ],
-  "reader_pdf": "Data-Center-Grid-Integration-2.11.pdf",
+  "reader_pdf": "Data-Center-Grid-Integration-2.12.pdf",
   "companion_course": "course/index.html",
   "engineering_experiments": [
     {
@@ -1977,13 +1979,13 @@
   "field_studies": "studies.html",
   "public_url": "https://mshams8.github.io/data-center-grid-integration/",
   "lastReviewed": "2026-12-24",
-  "pdf_pages": 200,
+  "pdf_pages": 206,
   "public_archive": {
-    "edition": "2.11",
-    "book": "2.11",
-    "course": "2.14",
-    "doi": "10.5281/zenodo.25722344",
-    "datePublished": "2026-12-28"
+    "edition": "2.12",
+    "book": "2.12",
+    "course": "2.15",
+    "doi": "10.5281/zenodo.25749504",
+    "datePublished": "2026-12-29"
   },
   "chapters": 13,
   "lessons": 13,
@@ -2126,14 +2128,14 @@
     "model_testing": "pscad/Model-testing.zip"
   },
   "previous_archive": {
-    "edition": "2.10",
-    "book": "2.10",
-    "course": "2.13",
-    "doi": "10.5281/zenodo.25688018",
-    "datePublished": "2026-12-27"
+    "edition": "2.11",
+    "book": "2.11",
+    "course": "2.14",
+    "doi": "10.5281/zenodo.25722344",
+    "datePublished": "2026-12-28"
   },
-  "reader_pdf_edition": "2.11",
-  "citation_record_scope": "Book 2.11",
+  "reader_pdf_edition": "2.12",
+  "citation_record_scope": "Book 2.12",
   "online_guides": {
     "engineering_answers": "https://mshams8.github.io/data-center-grid-integration/questions/",
     "answer_index": "https://mshams8.github.io/data-center-grid-integration/questions/index.json",
@@ -2689,7 +2691,7 @@
     "python": "meter-reading.py"
   },
   "assessment": "course/harbor/index.html",
-  "datePublished": "2026-12-28",
-  "edition_doi": "10.5281/zenodo.25722344",
-  "archive_doi": "10.5281/zenodo.25722344"
+  "datePublished": "2026-12-29",
+  "edition_doi": "10.5281/zenodo.25749504",
+  "archive_doi": "10.5281/zenodo.25749504"
 }

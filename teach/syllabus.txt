@@ -2,7 +2,7 @@ Data Center Grid Integration — free book and interactive course
 Mohamed Shamseldein
 
 Suggested reading
-Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.11 with Course 2.14). https://doi.org/10.5281/zenodo.25722344
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.12 with Course 2.15). https://doi.org/10.5281/zenodo.25749504
 
 Read online  https://mshams8.github.io/data-center-grid-integration/
 Study online  https://mshams8.github.io/data-center-grid-integration/course/
@@ -27,3 +27,7 @@ Use the diagram first. Request one record, obtain missing evidence if needed, ca
 6 · Delayed opening | Chapter and Lesson 11 | Lab 18 | p. 194 | decision p. 200
 
 Keep the six exercises separate from the 40 MW example, Cedar practice and independent Harbor assessment.
+
+Advanced SSTI workshop · Book 2.12, pp. 201–206 · Lesson 4
+https://mshams8.github.io/data-center-grid-integration/ssti/
+Nine PSCAD projects and Python verification · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-practice.zip

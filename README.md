@@ -1,16 +1,16 @@
 # Data Center Grid Integration
 
-[Book 2.11 and Course 2.14 online](https://mshams8.github.io/data-center-grid-integration/)
+[Book 2.12 and Course 2.15 online](https://mshams8.github.io/data-center-grid-integration/)
 
-Book 2.11 and Course 2.14 · [200-page PDF](Data-Center-Grid-Integration-2.11.pdf)
+Book 2.12 and Course 2.15 · [206-page PDF](Data-Center-Grid-Integration-2.12.pdf)
 
-Previous edition · [Book 2.10 and Course 2.13](https://doi.org/10.5281/zenodo.25688018)
+Previous edition · [Book 2.11 and Course 2.14](https://doi.org/10.5281/zenodo.25722344)
 
 Archived Book 2.5 and Course 2.8 · December 22, 2026 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25516140) · [Previous edition](https://doi.org/10.5281/zenodo.25489257)
 
 [Read the book](https://mshams8.github.io/data-center-grid-integration/) · [Open the course](https://mshams8.github.io/data-center-grid-integration/course/) · [45 experiments](https://mshams8.github.io/data-center-grid-integration/labs/) · [300 MW connection project](https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html)
 
-The 200-page book includes ten single-line studies. Follow changes at the meter during disturbances, try two recovery experiments and evaluate an import agreement using an hourly demand profile.
+The 206-page book includes ten single-line studies. Follow changes at the meter during disturbances, try two recovery experiments and evaluate an import agreement using an hourly demand profile.
 
 © Mohamed Shamseldein. All rights reserved for original material. The Dominion Energy load-return slide appears with permission in the book only. Source publications and third-party components retain their own terms. [Skulpt licence](assets/Skulpt-LICENSE.txt).
 
@@ -37,4 +37,8 @@ The automatic checks exclude WebDriver, common headless and crawler signatures a
 - return-day counts an opted-in browser visiting again on a later UTC day. returning-learner counts that browser opening a course lesson or lab workbench on another UTC day after a previous such visit. Each event counts at most once a day per browser under normal use. These are return days, not unique people. Neither event sends the stored dates or a learner identifier.
 - Events begin when the page uses this tracking code. Do not divide completions by starts in the same week to estimate a cohort completion rate.
 
-[Book 2.11 and Course 2.14 on Zenodo](https://doi.org/10.5281/zenodo.25722344)
+[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504)
+
+Advanced SSTI workshop · Book 2.12, pp. 201–206 · Lesson 4
+https://mshams8.github.io/data-center-grid-integration/ssti/
+Nine PSCAD projects and Python verification · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-practice.zip
