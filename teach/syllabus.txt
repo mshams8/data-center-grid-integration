@@ -2,7 +2,7 @@ Data Center Grid Integration — free book and interactive course
 Mohamed Shamseldein
 
 Suggested reading
-Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.12 with Course 2.15). https://mshams8.github.io/data-center-grid-integration/
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.12 with Course 2.15). https://doi.org/10.5281/zenodo.25749504
 
 Read online  https://mshams8.github.io/data-center-grid-integration/
 Study online  https://mshams8.github.io/data-center-grid-integration/course/

@@ -1,6 +1,6 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-Zenodo DOI reserved · 10.5281/zenodo.25749504 (publication pending) · [Six engineering challenges](https://mshams8.github.io/data-center-grid-integration/challenges/)
+[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504) · [Six engineering challenges](https://mshams8.github.io/data-center-grid-integration/challenges/)
 
 [Book 2.12 and Course 2.15 online](https://mshams8.github.io/data-center-grid-integration/)
 
@@ -112,7 +112,7 @@ Cite individual web supplements by URL. The edition DOI identifies the archived 
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-Zenodo DOI reserved · 10.5281/zenodo.25749504 (publication pending)
+[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504)
 
 Advanced SSTI workshop · Book 2.12, pp. 201–206 · Lesson 4
 https://mshams8.github.io/data-center-grid-integration/ssti/
