@@ -7,7 +7,7 @@
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published",
-  "citation": "Cite the Book 2.12 and Course 2.15 archive at https://doi.org/10.5281/zenodo.25749504. Include the URL for the specific chapter, lesson or experiment.",
+  "citation": "Cite the web edition with its version and the relevant page URL. Zenodo DOI reserved · 10.5281/zenodo.25749504 (publication pending).",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "labs/index.html",
@@ -1981,11 +1981,11 @@
   "lastReviewed": "2026-12-24",
   "pdf_pages": 206,
   "public_archive": {
-    "edition": "2.12",
-    "book": "2.12",
-    "course": "2.15",
-    "doi": "10.5281/zenodo.25749504",
-    "datePublished": "2026-12-29"
+    "edition": "2.11",
+    "book": "2.11",
+    "course": "2.14",
+    "doi": "10.5281/zenodo.25722344",
+    "datePublished": "2026-12-28"
   },
   "chapters": 13,
   "lessons": 13,
@@ -2692,6 +2692,6 @@
   },
   "assessment": "course/harbor/index.html",
   "datePublished": "2026-12-29",
-  "edition_doi": "10.5281/zenodo.25749504",
-  "archive_doi": "10.5281/zenodo.25749504"
+  "edition_doi": null,
+  "archive_doi": null
 }

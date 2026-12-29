@@ -37,7 +37,7 @@ The automatic checks exclude WebDriver, common headless and crawler signatures a
 - return-day counts an opted-in browser visiting again on a later UTC day. returning-learner counts that browser opening a course lesson or lab workbench on another UTC day after a previous such visit. Each event counts at most once a day per browser under normal use. These are return days, not unique people. Neither event sends the stored dates or a learner identifier.
 - Events begin when the page uses this tracking code. Do not divide completions by starts in the same week to estimate a cohort completion rate.
 
-[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504)
+Zenodo DOI reserved · 10.5281/zenodo.25749504 (publication pending)
 
 Advanced SSTI workshop · Book 2.12, pp. 201–206 · Lesson 4
 https://mshams8.github.io/data-center-grid-integration/ssti/
