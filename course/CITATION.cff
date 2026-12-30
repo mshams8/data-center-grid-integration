@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite Course 2.16 using the edition and page URL."
+message: "Cite Course 2.16 using the edition and shared Zenodo DOI."
 title: "Data Center Grid Integration"
 authors:
   - &author
@@ -26,3 +26,5 @@ references:
       - *author
 
     edition: "2.13"
+    doi: 10.5281/zenodo.25781779
+

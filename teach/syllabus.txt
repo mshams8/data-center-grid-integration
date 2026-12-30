@@ -2,7 +2,7 @@ Data Center Grid Integration — free book and interactive course
 Mohamed Shamseldein
 
 Suggested reading
-Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.13 with Course 2.16).
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.13 with Course 2.16). https://doi.org/10.5281/zenodo.25781779
 
 Read online  https://mshams8.github.io/data-center-grid-integration/
 Study online  https://mshams8.github.io/data-center-grid-integration/course/
@@ -15,7 +15,7 @@ Compare retained UPS input and battery duty in Lab 02. State the current limit, 
 https://mshams8.github.io/data-center-grid-integration/experiments/02-dip/
 https://mshams8.github.io/data-center-grid-integration/experiments/39-recovery-balance/
 
-Current web edition · https://mshams8.github.io/data-center-grid-integration/
+Use the specific page URL and access date when referring to an online supplement. The edition DOI identifies the archived book and course.
 
 Six formative engineering challenges
 Use the diagram first. Request one record, obtain missing evidence if needed, calculate the margin and defend a recommendation. Complete the worksheet before reading the worked decision. In step 4, predict the effect of one change before opening the explanation. Use the eight-point rubric as feedback. These exercises carry no additional assessment weight.

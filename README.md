@@ -6,7 +6,7 @@ Book 2.13 and Course 2.16 · [211-page PDF](Data-Center-Grid-Integration-2.13.pd
 
 Previous edition · [Book 2.12 and Course 2.15](https://doi.org/10.5281/zenodo.25749504)
 
-Current web edition · https://mshams8.github.io/data-center-grid-integration/
+Archived Book 2.5 and Course 2.8 · December 22, 2026 · [Zenodo DOI](https://doi.org/10.5281/zenodo.25516140) · [Previous edition](https://doi.org/10.5281/zenodo.25489257)
 
 [Read the book](https://mshams8.github.io/data-center-grid-integration/) · [Open the course](https://mshams8.github.io/data-center-grid-integration/course/) · [48 experiments](https://mshams8.github.io/data-center-grid-integration/labs/) · [300 MW connection project](https://mshams8.github.io/data-center-grid-integration/course/capstone-300.html)
 
@@ -37,7 +37,7 @@ The automatic checks exclude WebDriver, common headless and crawler signatures a
 - return-day counts an opted-in browser visiting again on a later UTC day. returning-learner counts that browser opening a course lesson or lab workbench on another UTC day after a previous such visit. Each event counts at most once a day per browser under normal use. These are return days, not unique people. Neither event sends the stored dates or a learner identifier.
 - Events begin when the page uses this tracking code. Do not divide completions by starts in the same week to estimate a cohort completion rate.
 
-Current web edition · https://mshams8.github.io/data-center-grid-integration/
+[Book 2.13 and Course 2.16 on Zenodo](https://doi.org/10.5281/zenodo.25781779)
 
 Advanced SSTI workshop · Book 2.13, pp. 201–211 · Lesson 4
 https://mshams8.github.io/data-center-grid-integration/ssti/

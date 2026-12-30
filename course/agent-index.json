@@ -7,7 +7,7 @@
     "orcid": "https://orcid.org/0000-0001-9062-2329"
   },
   "status": "published",
-  "citation": "Cite Book 2.13 or Course 2.16 with the specific page URL.",
+  "citation": "Cite Book 2.13 or Course 2.16 with the specific page URL. Archive https://doi.org/10.5281/zenodo.25781779",
   "home": "index.html",
   "resources": {
     "Laboratory catalogue": "../labs/index.html",
@@ -1250,11 +1250,11 @@
   "reader_pdf": "../Data-Center-Grid-Integration-2.13.pdf",
   "pdf_pages": 211,
   "public_archive": {
-    "edition": "2.12",
-    "book": "2.12",
-    "course": "2.15",
-    "doi": "10.5281/zenodo.25749504",
-    "datePublished": "2026-12-29"
+    "edition": "2.13",
+    "book": "2.13",
+    "course": "2.16",
+    "doi": "10.5281/zenodo.25781779",
+    "datePublished": "2026-12-30"
   },
   "chapters": 13,
   "lessons": 13,
@@ -1397,11 +1397,11 @@
     "model_testing": "../pscad/Model-testing.zip"
   },
   "previous_archive": {
-    "edition": "2.11",
-    "book": "2.11",
-    "course": "2.14",
-    "doi": "10.5281/zenodo.25722344",
-    "datePublished": "2026-12-28"
+    "edition": "2.12",
+    "book": "2.12",
+    "course": "2.15",
+    "doi": "10.5281/zenodo.25749504",
+    "datePublished": "2026-12-29"
   },
   "reader_pdf_edition": "2.13",
   "citation_record_scope": "Course 2.16",
@@ -1961,6 +1961,6 @@
   },
   "assessment": "harbor/index.html",
   "datePublished": "2026-12-30",
-  "edition_doi": null,
-  "archive_doi": null
+  "edition_doi": "10.5281/zenodo.25781779",
+  "archive_doi": "10.5281/zenodo.25781779"
 }

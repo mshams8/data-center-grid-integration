@@ -1,6 +1,6 @@
 # Data Center Grid Integration
 
-Current web edition · https://mshams8.github.io/data-center-grid-integration/
+[Book 2.13 and Course 2.16 on Zenodo](https://doi.org/10.5281/zenodo.25781779) · [Six engineering challenges](https://mshams8.github.io/data-center-grid-integration/challenges/)
 
 [Book 2.13 and Course 2.16 online](https://mshams8.github.io/data-center-grid-integration/)
 
@@ -51,11 +51,11 @@ Course 2.16 · [Citation metadata](CITATION.cff)
 - [Experiment limits](https://mshams8.github.io/data-center-grid-integration/experiments/index.md)
 - [Paired numerical cases](https://mshams8.github.io/data-center-grid-integration/experiments/index.json)
 
-Current web edition · https://mshams8.github.io/data-center-grid-integration/
+Cite individual web supplements by URL. The edition DOI identifies the archived release.
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-Current web edition · https://mshams8.github.io/data-center-grid-integration/
+[Book 2.13 and Course 2.16 on Zenodo](https://doi.org/10.5281/zenodo.25781779)
 
 Advanced SSTI workshop · Book 2.13, pp. 201–211 · Lesson 4
 https://mshams8.github.io/data-center-grid-integration/ssti/

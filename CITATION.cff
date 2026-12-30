@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite Book 2.13 using the edition and page URL."
+message: "Cite Book 2.13 using the edition and shared Zenodo DOI."
 title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
 authors:
   - &author
@@ -8,13 +8,14 @@ authors:
     orcid: "https://orcid.org/0000-0001-9062-2329"
 date-released: 2026-12-30
 version: "2.13"
-
+doi: 10.5281/zenodo.25781779
 url: "https://mshams8.github.io/data-center-grid-integration/"
 
 
 preferred-citation:
   year: 2026
   type: book
+  doi: 10.5281/zenodo.25781779
 
   title: "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks"
   authors:
