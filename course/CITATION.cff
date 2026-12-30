@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "Cite Course 2.15 using the edition and shared Zenodo DOI."
+message: "Cite Course 2.16 using the edition and page URL."
 title: "Data Center Grid Integration"
 authors:
   - &author
     family-names: Shamseldein
     given-names: Mohamed
     orcid: "https://orcid.org/0000-0001-9062-2329"
-date-released: 2026-12-29
-version: "2.15"
+date-released: 2026-12-30
+version: "2.16"
 url: "https://mshams8.github.io/data-center-grid-integration/course/"
 
 preferred-citation:
@@ -16,7 +16,7 @@ preferred-citation:
   title: "Data Center Grid Integration"
   authors:
     - *author
-  edition: "Self-paced course 2.15"
+  edition: "Self-paced course 2.16"
   url: "https://mshams8.github.io/data-center-grid-integration/course/"
 
 references:
@@ -25,6 +25,4 @@ references:
     authors:
       - *author
 
-    edition: "2.12"
-    doi: 10.5281/zenodo.25749504
-
+    edition: "2.13"

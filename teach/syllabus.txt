@@ -2,7 +2,7 @@ Data Center Grid Integration — free book and interactive course
 Mohamed Shamseldein
 
 Suggested reading
-Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.12 with Course 2.15). https://doi.org/10.5281/zenodo.25749504
+Shamseldein, M. (2026). Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks (Book 2.13 with Course 2.16).
 
 Read online  https://mshams8.github.io/data-center-grid-integration/
 Study online  https://mshams8.github.io/data-center-grid-integration/course/
@@ -15,7 +15,7 @@ Compare retained UPS input and battery duty in Lab 02. State the current limit, 
 https://mshams8.github.io/data-center-grid-integration/experiments/02-dip/
 https://mshams8.github.io/data-center-grid-integration/experiments/39-recovery-balance/
 
-Use the specific page URL and access date when referring to an online supplement. The edition DOI identifies the archived book and course.
+Current web edition · https://mshams8.github.io/data-center-grid-integration/
 
 Six formative engineering challenges
 Use the diagram first. Request one record, obtain missing evidence if needed, calculate the margin and defend a recommendation. Complete the worksheet before reading the worked decision. In step 4, predict the effect of one change before opening the explanation. Use the eight-point rubric as feedback. These exercises carry no additional assessment weight.
@@ -28,6 +28,10 @@ Use the diagram first. Request one record, obtain missing evidence if needed, ca
 
 Keep the six exercises separate from the 40 MW example, Cedar practice and independent Harbor assessment.
 
-Advanced SSTI workshop · Book 2.12, pp. 201–206 · Lesson 4
+Advanced SSTI workshop · Book 2.13, pp. 201–211 · Lesson 4
 https://mshams8.github.io/data-center-grid-integration/ssti/
 Nine PSCAD projects and Python verification · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-practice.zip
+
+Labs 46–48 · UPS tuning, staggered workloads and active support · Chapters 4 and 6
+https://mshams8.github.io/data-center-grid-integration/ssti/mitigation.html
+25 PSCAD teaching projects and Python checks · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-25-projects.zip

@@ -1,0 +1,29 @@
+[
+  {
+    "type": "chapter",
+    "author": [
+      {
+        "given": "Mohamed",
+        "family": "Shamseldein"
+      }
+    ],
+    "title": "Preface — Reading a connection request",
+    "publisher": "Mohamed Shamseldein",
+    "language": "en",
+    "container-title": "Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks",
+    "chapter-number": "Preface",
+    "id": "book-2-13-preface",
+    "edition": "Illustrated web edition 2.13",
+    "URL": "https://mshams8.github.io/data-center-grid-integration/preface.html",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          30
+        ]
+      ]
+    },
+    "note": "Book 2.13 and Course 2.16 web edition"
+  }
+]

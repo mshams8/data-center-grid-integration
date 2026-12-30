@@ -1,14 +1,14 @@
 # Data Center Grid Integration: Assessing and Mitigating Reliability and Affordability Risks
 
-[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504) · [Six engineering challenges](https://mshams8.github.io/data-center-grid-integration/challenges/)
+Current web edition · https://mshams8.github.io/data-center-grid-integration/
 
-[Book 2.12 and Course 2.15 online](https://mshams8.github.io/data-center-grid-integration/)
+[Book 2.13 and Course 2.16 online](https://mshams8.github.io/data-center-grid-integration/)
 
-Book 2.12 · [Citation metadata](CITATION.cff)
+Book 2.13 · [Citation metadata](CITATION.cff)
 
-- [Book 2.12 PDF · 206 pages](Data-Center-Grid-Integration-2.12.pdf)
+- [Book 2.13 PDF · 211 pages](Data-Center-Grid-Integration-2.13.pdf)
 - [Structured index](agent-index.json)
-- [Archived Book 2.11 and Course 2.14](https://doi.org/10.5281/zenodo.25722344)
+- [Archived Book 2.12 and Course 2.15](https://doi.org/10.5281/zenodo.25749504)
 
 - [Preface · Reading a connection request](preface.html)
 - [Chapter 1 · Data centers, workloads and demand growth](chapter-01.html)
@@ -108,12 +108,16 @@ Book 2.12 · [Citation metadata](CITATION.cff)
 - [Experiment limits](https://mshams8.github.io/data-center-grid-integration/experiments/index.md)
 - [Paired numerical cases](https://mshams8.github.io/data-center-grid-integration/experiments/index.json)
 
-Cite individual web supplements by URL. The edition DOI identifies the archived release.
+Current web edition · https://mshams8.github.io/data-center-grid-integration/
 
 - [Live Model Explorer · Labs 41–45](https://mshams8.github.io/data-center-grid-integration/models/)
 
-[Book 2.12 and Course 2.15 on Zenodo](https://doi.org/10.5281/zenodo.25749504)
+Current web edition · https://mshams8.github.io/data-center-grid-integration/
 
-Advanced SSTI workshop · Book 2.12, pp. 201–206 · Lesson 4
+Advanced SSTI workshop · Book 2.13, pp. 201–211 · Lesson 4
 https://mshams8.github.io/data-center-grid-integration/ssti/
 Nine PSCAD projects and Python verification · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-practice.zip
+
+Labs 46–48 · UPS tuning, staggered workloads and active support · Chapters 4 and 6
+https://mshams8.github.io/data-center-grid-integration/ssti/mitigation.html
+25 PSCAD teaching projects and Python checks · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-25-projects.zip

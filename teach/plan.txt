@@ -1,4 +1,4 @@
-Book 2.12 / Course 2.15   •   Teaching plan
+Book 2.13 / Course 2.16   •   Teaching plan
 Prerequisites: three-phase power, per-unit quantities, algebra and discounting. Check 60 MW at 0.95 power factor in MVA and discount one payment before starting. Review Appendix A if needed. Browser labs require no PSCAD. Python 3 is optional for reproducing calculations. Allow 1 h discussion, 1 h practical and 2 h independent work per week, adjustable for self-study.
 
 Three applications
@@ -31,6 +31,10 @@ Use the diagram first. Request one record, obtain missing evidence if needed, ca
 
 Keep the six exercises separate from the 40 MW example, Cedar practice and independent Harbor assessment.
 
-Advanced SSTI workshop · Book 2.12, pp. 201–206 · Lesson 4
+Advanced SSTI workshop · Book 2.13, pp. 201–211 · Lesson 4
 https://mshams8.github.io/data-center-grid-integration/ssti/
 Nine PSCAD projects and Python verification · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-practice.zip
+
+Labs 46–48 · UPS tuning, staggered workloads and active support · Chapters 4 and 6
+https://mshams8.github.io/data-center-grid-integration/ssti/mitigation.html
+25 PSCAD teaching projects and Python checks · https://mshams8.github.io/data-center-grid-integration/ssti/SSTI-25-projects.zip

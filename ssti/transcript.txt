@@ -1,0 +1,10 @@
+00:00  Repeated torque cycles can contribute to shaft fatigue. The animation exaggerates relative twist.
+00:07  Screen the network under credible outages and compare load frequencies with the turbine-generator shaft modes.
+00:14  The IT load fluctuates by up to 12 MW around 240 MW from 1 to 3 s. Both runs use a 15.8 Hz burst and a 300 MW campus with one circuit already out.
+00:21  A local UPS controller changes the current request in response to voltage changes. The design frequency of the DC voltage controller is 18 Hz in the first case and 3 Hz in the second.
+00:29  The dashed trace shows the IT power command. Solid lines show simulated UPS input power. Teal shading indicates DC capacitor discharge and purple indicates charging. Conversion losses are neglected.
+00:34  At 2.025 seconds the capacitor supplies 0.8 MW with faster control and 12.1 MW with slower control. IT demand is 251.3 MW in each case.
+00:45  The same three cycles replay with campus demand and DC voltage. Slower control reduces the grid power swing while allowing more variation in DC voltage.
+00:56  Both shaft oscillations decay after the IT oscillation ends. The peak change in torque between the low-pressure turbine B and generator is smaller at 3 Hz.
+01:09  Peak absolute shaft torque deviation falls from 20.86% to 5.15% of base torque, a relative reduction of approximately 75%. Peak absolute DC voltage deviation increases from 0.35% to 0.64% of nominal. These results apply to the simulated cases. Check equipment limits and performance before applying changes.
+01:21  Explore Labs 46–48 in the SSTI workshop. Download 25 PSCAD projects and try the three new mitigation experiments.
