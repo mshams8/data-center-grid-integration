@@ -34,6 +34,7 @@
    if(d.event==='case-focus'&&Number.isFinite(d.y))window.scrollBy(0,f.getBoundingClientRect().top+d.y-116);
    if(d.event==='case-complete'){
      const id=f.dataset.study;
+     if(!completed(id)) document.dispatchEvent(new Event('dcgi:challenge'));
      let message='Completion saved in this browser for the book and course.';
      try{localStorage.setItem(prefix+id,'yes')}catch{memory.add(id);message='Storage unavailable. Completion lasts only on this page.'}
      paint();f.contentWindow.postMessage({event:'case-response',message},location.origin);

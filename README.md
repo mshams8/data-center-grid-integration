@@ -32,9 +32,18 @@ The automatic checks exclude WebDriver, common headless and crawler signatures a
 
 ### Interpreting Umami events
 
+From the reference-first update, use these definitions for new traffic only.
+
+- course-start requires selection of a path launch or a deliberate learning action on the first lesson with that path selected. Deduplicated per path per tab session when storage is available. Earlier starts included passive first-lesson loads.
+- experiment-start counts a control change, replay or valid calculation request once per lab or embedded activity category on a page. Predictions alone do not qualify. experiment-result confirms a successful Python workbench calculation. Some embedded activities have no lab number.
+- path-complete records a selected short path when the last outstanding lesson is marked, once per path and edition in this browser.
+- search-used counts a nonempty search on the results page, including suggested links. search-result-open counts a selected result once per category per page. Only fixed categories are allowed. No terms, answers, inputs or learner identifiers are sent.
+- lesson-open, chapter-open and lab-open are page loads and may include previews. Lab pages include the model explorer and SSTI workshop. Test with ?qa=1 and block external requests during automated checks.
+
+- challenge-complete counts a new challenge completion on a chapter or lesson page, excluding saved progress and answers.
 - lesson-complete counts a new manual or quiz-based completion once per page load. Undo and reloading saved answers do not create completions.
 - course-complete counts the first time all 13 lessons are marked complete for this course edition in this browser. It does not certify an exam pass. A short path alone does not qualify. Clearing browser storage or changing devices can count a learner again.
-- return-day counts an opted-in browser visiting again on a later UTC day. returning-learner counts that browser opening a course lesson or lab workbench on another UTC day after a previous such visit. Each event counts at most once a day per browser under normal use. These are return days, not unique people. Neither event sends the stored dates or a learner identifier.
+- return-day counts an opted-in browser visiting again on a later UTC day. returning-learner counts that browser opening a course lesson, lab workbench, model or SSTI workshop on another UTC day after a previous such visit. Each event counts at most once a day per browser under normal use. These are return days, not unique people. Neither event sends the stored dates or a learner identifier.
 - Events begin when the page uses this tracking code. Do not divide completions by starts in the same week to estimate a cohort completion rate.
 
 [Book 2.13 and Course 2.16 on Zenodo](https://doi.org/10.5281/zenodo.25781779)

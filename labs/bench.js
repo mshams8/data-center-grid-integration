@@ -313,6 +313,16 @@
     explanation.replaceChildren();view.clear();last=null;
     el('metrics').replaceChildren();el('plot').replaceChildren();el('legend').replaceChildren();
   }
+  // Distinguish an intentional run from the automatic preview of a shared case.
+  let requested=false;
+  function markRequest(e){
+    if(e.isTrusted && (e.type==='submit' || e.target.closest('#calculate,#run,#explore,#skip,#more,#fields input,#fields select,#presets button')))
+      requested=true;
+  }
+  for (const type of ['click','input','submit']) document.addEventListener(type,markRequest,true);
+  function report(result){
+    document.dispatchEvent(new CustomEvent('dcgi:bench',{detail:{id,result}}));
+  }
   function schedule(){
     cancel();
     let invalid=false;
@@ -329,6 +339,7 @@
     if(guided&&!submitted){
       clear();el('result').hidden=true;el('status').textContent='';return;
     }
+    if(requested)report(false);
     el('status').textContent='Calculating…';timer=setTimeout(run,80);
   }
   function change(){
@@ -372,6 +383,7 @@
         if(guided)el('response-title').focus({preventScroll:false});
         if(el("code").value===cfg.source_code)describe(q,params);view.draw(params,q);exportBtn.disabled=false;paths(params,q,code===cfg.source_code);
         el("status").textContent="Calculation complete.";
+        if(requested)report(true);
       };
       timeout=setTimeout(()=>{stop();el("status").textContent="Calculation timed out. Reset the model or shorten its loops."},12000);
       worker.postMessage(code+"\ncase = "+JSON.stringify(params)+"\nresult = solve(case)\n");

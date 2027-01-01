@@ -3,7 +3,7 @@
   const el=id=>document.getElementById(id);
   const input=el("query"), results=el("results"), more=el("load-more");
   const {parse,norm,match,rows}=window.labLookup;
-  const scopes={all:"All",question:"Questions",guide:"Worked guides",lab:"Run labs",book:"Book",course:"Lessons",resource:"Resources"};
+  const scopes={all:"All",question:"Questions",guide:"Worked guides",lab:"Run labs",book:"Book",course:"Lessons",resource:"Resources",publication:"Publications"};
   const buttons=new Map();
   const {lessons,paths}=window.studyDirectory;
   const requested=new URLSearchParams(location.search).get("path");
@@ -31,8 +31,20 @@
   }
   input.addEventListener("keydown",e=>{if(e.key==="Escape"&&suggest.children.length){e.preventDefault();suggest.replaceChildren()}});
 
-  let resources=[];
-  const resourceNorm = s => norm(s.replace(/pss[®/ -]*e\b/gi,'PSSE')).replace(/\bchallenges\b/g,'challenge');
+  const localResources=[
+    ['Assessment','Harbor connection case','course/harbor/index.html','Decide whether a 180 MW connection can proceed.','harbor campus assessment'],
+    ['Replay','What has recovered at 100 MW?','replay.html','Track IT, cooling and battery charging after a disturbance.','recovery replay'],
+    ['Replay','What does the meter miss?','replay.html#meter','Compare interval readings with the actual recovery trace.','metering settlement interval'],
+    ['Study','Which model captures a campus voltage dip?','research/model-comparison/index.html','Compare the models against the same disturbance.','model comparison numerical benchmark'],
+    ['Workshop','SSTI assessment in PSCAD','ssti/index.html','Screen for torsional interaction, then examine simulated shaft torque and UPS controls.','subsynchronous torsional interaction generator oscillation UIF AFL'],
+    ['Workshop','SSTI mitigation studies','ssti/mitigation.html','Compare UPS tuning, workload timing and active support in Labs 46–48.','PSCAD shaft torque'],
+    ['Reference','International requirements tracker','requirements/compare/','Compare jurisdictions and open the public sources.','rules standards grid codes'],
+    ['Reference','Engineering questions','questions/','Browse answers with calculations and experiments.','questions answers'],
+    ['Reference','Teaching resources','teach/','Find material for a class or assignment.','instructors teaching'],
+    ['Reference','Interactive experiments','labs/','Choose a problem and change the inputs.','labs laboratory simulations']
+  ];
+  let resources=localResources;
+  const resourceNorm = s => norm(s.replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').replace(/pss[®/ -]*e\b/gi,'PSSE')).replace(/\bchallenges\b/g,'challenge').replace(/\bcentres?\b/g,'center').replace(/\bpublications?\b/g,'publication');
   const passages=[];
   for(const [type,data] of [["book",window.bookPassages],["course",window.lessonPassages]]){
     for(const [url,label,title,passage] of data||[]){
@@ -79,9 +91,10 @@
         const heading=resourceNorm(title);
         const index=resourceNorm([label,title,passage,tags].join(' '));
         if(!text.split(' ').every(word=>index.includes(word)))continue;
-        const score=heading===text ? 115 : resourceNorm(label)===text ? 110 :
+        const score=label==='Workshop' && heading.startsWith(text+' ') ? 105 :
+          heading===text ? 115 : resourceNorm(label)===text ? 110 :
           heading.includes(text) ? 82 : resourceNorm(tags).includes(text) ? 72 : 22;
-        hits.push({type:'resource',url,label,title,passage,score,first:0});
+        hits.push({type:label==='Publication'?'publication':'resource',url,label,title,passage,score,first:0});
       }
       const seen=new Map();
       for(const row of passages){
@@ -146,8 +159,9 @@
     shown=0;results.replaceChildren();
     el("suggestions").hidden=!!raw&&!!filtered.length;
     el("count").textContent=!raw?"":filtered.length?filtered.length+(filtered.length===1?" result":" results"):
-      hits.length?"No matches in this category. Choose All to see other results.":"No matches. Try a shorter term or a lab number from 1 to 45.";
+      hits.length?"No matches in this category. Choose All to see other results.":"No matches. Try a shorter term or a lab number from 1 to "+rows.length+".";
     render(false);
+    if(raw)document.dispatchEvent(new Event('dcgi:search'));
   }
   function restore(){
     const params=new URLSearchParams(location.hash.slice(1));
@@ -159,17 +173,20 @@
   input.addEventListener("input",()=>search(true));
   el("search-form").onsubmit=e=>{e.preventDefault();search(true)};
   window.addEventListener("hashchange",restore);
-  buttons.get('resource').hidden=true;
+  buttons.get('publication').hidden=true;
   restore();
   // Read only the public catalogue. Search terms and learner state stay local.
-  if (location.protocol!=='file:') {
+  if (location.protocol==='file:')el('catalogue-note').hidden=false;
+  else {
     fetch('/assets/resource-index.json',{credentials:'omit',referrerPolicy:'no-referrer'})
       .then(r=>r.ok?r.json():[])
       .then(data=>{
         if(!Array.isArray(data) || !data.length)return;
-        resources=data.filter(row=>Array.isArray(row)&&row.length===5&&row.every(x=>typeof x==='string')&&/^\/[a-z]/.test(row[2]));
-        buttons.get('resource').hidden=false;
+        resources=localResources.concat(data.filter(row=>Array.isArray(row)&&row.length===5&&row.every(x=>typeof x==='string')&&/^\/[a-z]/.test(row[2])));
+        buttons.get('publication').hidden=!resources.some(r=>r[0]==='Publication');
         if(input.value.trim())search(false);
-      }).catch(()=>{ /* Existing book and course search remains available offline. */ });
+      }).catch(()=>{}).finally(()=>{
+        if(resources.length===localResources.length) el('catalogue-note').hidden=false;
+      });
   }
 })();

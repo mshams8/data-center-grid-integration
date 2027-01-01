@@ -16,7 +16,11 @@ main.search h1{font:normal clamp(2.15rem,5vw,3.65rem)/1.08 var(--ms-serif);color
 #main.search :focus-visible{outline:3px solid #a03c04;outline-offset:3px}
 #main.search [hidden]{display:none!important}
 @media(max-width:480px){#scopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#scopes button{padding:.32rem .2rem;font-size:.91rem}#main.search{padding-top:1.3rem}#main.search h1{font-size:2rem;margin-block:.55em}}
-@media(max-width:420px){#main.search .search-box input{flex-basis:100%}#main.search .search-box button{width:100%}}
+@media(max-width:480px){
+ #main.search .search-box{flex-wrap:nowrap}
+ #main.search .search-box input{flex:1 1 0;width:0;padding-inline:.55rem}
+ #main.search .search-box button{width:auto;padding-inline:.75rem}
+}
 
 #topic-suggestions{display:flex;flex-wrap:wrap;gap:.35rem}
 #topic-suggestions:not(:empty){margin-top:.55rem}

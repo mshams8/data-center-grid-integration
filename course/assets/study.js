@@ -208,7 +208,9 @@
     if (course && thisUnit && state.done.includes(thisUnit) && (event.isTrusted || checkedBoth)) {
       const lessons = entries.filter(e=>e.number);
       const fullCourse = persistent && lessons.length === 13 && lessons.every(e=>state.done.includes(e.number));
-      document.dispatchEvent(new CustomEvent('dcgi:completed',{detail:{fullCourse}}));
+      const pathIds = paths.find(p=>p[0]===safeBranch)?.[3];
+      const pathDone = persistent && pathIds?.includes(thisUnit) && pathIds.every(n=>state.done.includes(n));
+      document.dispatchEvent(new CustomEvent('dcgi:completed',{detail:{fullCourse,pathDone}}));
     }
   });
   window.addEventListener("storage",ev=>{if(ev.key===storeKey){load();showState()}});

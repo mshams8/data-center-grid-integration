@@ -1,0 +1,30 @@
+/* Shared search and task links. Keep the controls usable inside each site's hero. */
+.ref-finder, .ref-ways { color:#0c3040; font: 1rem/1.45 system-ui,sans-serif; box-sizing:border-box; }
+.ref-finder {width:100%; max-width:42rem; margin:1.1rem 0; text-align:left;}
+.ref-finder label {display:block; color:#123643; font-size:.95rem; font-weight:650; margin-bottom:.38rem;}
+.ref-box {display:flex; width:100%; border:1px solid #557973; background:white; border-radius:.35rem; box-sizing:border-box;}
+.ref-box input[type=search] {font:inherit; flex:1; box-sizing:border-box; width:0; min-width:0; padding:.7rem .75rem; margin:0; background:white; border:0; border-radius:.35rem; color:#112e38;}
+.ref-box input::placeholder {color:#526768; opacity:1;}
+.ref-box button {border:0; border-radius:0 .28rem .28rem 0; margin:0; padding:.6rem 1rem; width:auto; min-height:48px; font:inherit; font-weight:650; color:white; cursor:pointer; background:#005d55;}
+.ref-box button:hover {background:#003d38;}
+.ref-finder :focus-visible, .ref-ways a:focus-visible {outline:3px solid #ac4907; outline-offset:3px;}
+nav.ref-ways {width:92%; max-width:77rem; margin:1.1rem auto 1.45rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; text-align:left;}
+nav.ref-ways a {border-top:3px solid #00766b; background:#ecf4f0; display:block; padding:.9rem 1rem; text-decoration:none; color:#102d3c; min-height:44px; box-sizing:border-box; overflow-wrap:anywhere;}
+nav.ref-ways a:hover {background:#dfede7;}
+nav.ref-ways strong {display:block; font-weight:700; font-size:1.08rem; margin-bottom:.25rem;}
+nav.ref-ways span {display:block; color:#005750; text-decoration:underline; text-underline-offset:.2em; font-size:.97rem;}
+.hero + nav.ref-ways {max-width:1176px;}
+.hero .hero-actions {column-gap:1.1rem; row-gap:.3rem;}
+.hero .hero-actions .hero-practice {margin-inline:0; padding-inline:0;}
+.hero .hero-actions .under {margin-inline:0;}
+#main > nav.ref-ways {width:100%;}
+@media(max-width:800px){
+ nav.ref-ways {grid-template-columns:1fr; gap:.5rem;}
+ nav.ref-ways a {padding:.55rem .85rem; border-top:0; border-left:3px solid #00766b;}
+ nav.ref-ways strong {margin:0; font-size:1rem;}
+}
+@media(max-width:480px){
+ .ref-box button {padding:.55rem .78rem;}
+ .ref-box input[type=search] {padding:.55rem;}
+ .ref-finder label {font-size:.9rem;}
+}
